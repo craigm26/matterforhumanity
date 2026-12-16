@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Matter for Humanity — Open Materials Compute Commons</title>
-<meta name="description" content="Donate spare Google AI Pro/Ultra Colab units or CPU time to independently verify open Quantum ESPRESSO materials science across superconductors, batteries, climate catalysts, clean magnets, and clean solar. Zero breakthroughs claimed; public-benefit licensing.">
+<meta name="description" content="Donate spare Google AI Pro/Ultra Colab units or CPU time to independently verify open Quantum ESPRESSO materials science, or collaborate to define kill gates and dry-run benchmarks across superconductors, clean magnets, batteries, clean solar, and climate catalysts.">
 <link rel="canonical" href="https://matterforhumanity.org/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Matter for Humanity">
 <meta property="og:title" content="Matter for Humanity — Open Materials Compute Commons">
-<meta property="og:description" content="Donate spare Google AI Pro/Ultra Colab units or CPU time to independently verify open Quantum ESPRESSO materials science across superconductors, batteries, climate catalysts, clean magnets, and clean solar. Zero breakthroughs claimed; public-benefit licensing.">
+<meta property="og:description" content="Donate spare Google AI Pro/Ultra Colab units or CPU time to independently verify open Quantum ESPRESSO materials science, or collaborate to define kill gates and dry-run benchmarks across superconductors, clean magnets, batteries, clean solar, and climate catalysts.">
 <meta property="og:url" content="https://matterforhumanity.org/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Matter for Humanity — Open Materials Compute Commons">
-<meta name="twitter:description" content="Donate spare Google AI Pro/Ultra Colab units or CPU time to independently verify open Quantum ESPRESSO materials science across superconductors, batteries, climate catalysts, clean magnets, and clean solar. Zero breakthroughs claimed; public-benefit licensing.">
+<meta name="twitter:description" content="Donate spare Google AI Pro/Ultra Colab units or CPU time to independently verify open Quantum ESPRESSO materials science, or collaborate to define kill gates and dry-run benchmarks across superconductors, clean magnets, batteries, clean solar, and climate catalysts.">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/AlegreyaSans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/AlegreyaSans-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -30,7 +30,7 @@
    <span class="brand-text"><b>Matter for Humanity</b><span>Open Materials Compute Commons</span></span>
   </a>
   <nav class="nav" aria-label="Primary navigation">
-   <a href="/tracks/">Tracks</a><a href="/donate/">Donate Compute</a><a href="/board/">Live Board</a><a href="/partners/">Partner Labs</a><a href="/mission/">Mission</a><a class="nav-cta" href="/donate/">Donate a Run</a>
+   <a href="/tracks/">Tracks</a><a href="/collaborate/">Collaborate</a><a href="/donate/">Donate Compute</a><a href="/board/">Live Board</a><a href="/partners/">Partner Labs</a><a href="/mission/">Mission</a><a class="nav-cta" href="/donate/">Donate a Run</a>
   </nav>
  </div>
 </header>
@@ -40,15 +40,15 @@
  <div class="wrap">
   <p class="kicker">Open science &middot; Published crystals only &middot; Zero hype, zero experimental claims</p>
   <h1>Open materials science, powered by spare compute, dedicated to humanity.</h1>
-  <p class="hero-lead"><strong>Matter for Humanity</strong> turns unused cloud CPU credits (including expiring <strong>Google AI Pro</strong>, <strong>Google AI Ultra</strong>, and <strong>Colab Pro</strong> units) and volunteer machines into independently double-checked Quantum ESPRESSO physics calculations &mdash; starting with our flagship room-temperature superconductivity track (<strong>RT Lab</strong>) and expanding across batteries, clean catalysts, rare-earth-free magnets, and lead-free solar.</p>
+  <p class="hero-lead"><strong>Matter for Humanity</strong> turns unused cloud CPU credits (including expiring <strong>Google AI Pro</strong>, <strong>Google AI Ultra</strong>, and <strong>Colab Pro</strong> units) and volunteer machines into independently double-checked Quantum ESPRESSO physics calculations &mdash; active today in room-temperature superconductivity (<strong>RT Lab</strong>), with a <strong>Clean Magnets</strong> pilot dry-run and three open research drafts actively seeking domain Track Leads.</p>
   <div class="hero-cta">
    <a class="btn btn-primary" href="/donate/">Donate Spare Compute (10 min)</a>
-   <a class="btn" href="#tracks">Choose a Research Track</a>
+   <a class="btn" href="/collaborate/">Help Define Tracks &amp; Dry-Runs</a>
    <a class="btn" href="/board/">View Live Run Board</a>
   </div>
 
   <div class="pulse-strip" aria-label="Platform snapshot">
-   <div class="pulse-item"><span>Humanitarian Tracks</span><strong>5 missions</strong><small>Superconductors active; 4 tracks open for proposals</small></div>
+   <div class="pulse-item"><span>Humanitarian Tracks</span><strong>1 active &middot; 4 dry-runs</strong><small>Superconductors live; Magnets pilot; 3 seeking Leads</small></div>
    <div class="pulse-item"><span>Published Board Jobs</span><strong id="pulse-jobs">6 jobs</strong><small id="pulse-sync">Synced from rtlab-runs board.json</small></div>
    <div class="pulse-item"><span>Typical Browser Run</span><strong>~0.03&ndash;0.15 u</strong><small>CPU-only, auto-disconnects, zero coding</small></div>
    <div class="pulse-item"><span>Experimental Claims</span><strong>0 found</strong><small>Computed models only &middot; 100% open CC BY 4.0</small></div>
@@ -63,35 +63,37 @@
 <section class="band band-alt" id="tracks" aria-labelledby="h-tracks">
  <div class="wrap">
   <div class="band-head">
-   <h2 id="h-tracks">Five materials research tracks that benefit humanity</h2>
-   <p>Every calculation uses pre-registered, SHA-256-pinned Quantum ESPRESSO recipes on already-published crystals. Select any track to inspect what donated CPU runs compute, what the honest caveats are, and how to donate or propose a job.</p>
+   <h2 id="h-tracks">Five materials research tracks &mdash; honest about what is live vs. draft</h2>
+   <p>Only <strong>Superconductors (RT Lab)</strong> has reconciled kill gates and active donor jobs today. <strong>Clean Magnets</strong> is our pilot dry-run track, and <strong>Batteries</strong>, <strong>Climate Catalysts</strong>, and <strong>Clean Solar</strong> publish transparent draft goals, physics gaps, and calibration dry-runs so domain scientists can tear them apart and help lead them.</p>
   </div>
 
   <div class="track-grid" role="group" aria-label="Select a humanitarian materials research track">
-   <button type="button" class="track-card" data-home-track="superconductors" aria-pressed="true"><div class="track-top"><span class="track-ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="10"/><path d="M8 16c3-4 5-4 8 0s5 4 8 0"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/><circle cx="20" cy="16" r="1.6" fill="currentColor"/></svg></span><span class="badge badge-active" data-track-badge="superconductors">Active &middot; 6 open runs</span></div><h3>Room-Temperature Superconductors</h3><p>Lossless clean power grids, helium-free hospital MRIs, and compact fusion magnets.</p><span class="track-more">Inspect track &rarr;</span></button><button type="button" class="track-card" data-home-track="batteries" aria-pressed="false"><div class="track-top"><span class="track-ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="18" height="12" rx="2.5"/><path d="M24 14h2.5v4H24M11 16h4M13 14v4M18 16h3"/></svg></span><span class="badge" data-track-badge="batteries">Accepting proposals</span></div><h3>Cobalt-Free &amp; Solid-State Batteries</h3><p>Safer, earth-abundant sodium-ion and iron-based grid storage without cobalt mining bottlenecks.</p><span class="track-more">Inspect track &rarr;</span></button><button type="button" class="track-card" data-home-track="climate-catalysts" aria-pressed="false"><div class="track-top"><span class="track-ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6c-5 5-8 9-8 13a8 8 0 0 0 16 0c0-4-3-8-8-13Z"/><path d="M13 20c1.2 1.4 3.6 1.4 5 0"/></svg></span><span class="badge" data-track-badge="climate-catalysts">Accepting proposals</span></div><h3>Green Hydrogen &amp; Carbon Capture</h3><p>Platinum-free water-splitting electrocatalysts and durable sorbents for clean fuels and emissions capture.</p><span class="track-more">Inspect track &rarr;</span></button><button type="button" class="track-card" data-home-track="clean-magnets" aria-pressed="false"><div class="track-top"><span class="track-ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9v9a7 7 0 0 0 14 0V9"/><path d="M9 13h4M19 13h4M9 9h4v4H9zM19 9h4v4h-4z"/></svg></span><span class="badge" data-track-badge="clean-magnets">Accepting proposals</span></div><h3>Rare-Earth-Free Wind &amp; EV Magnets</h3><p>Iron-nitride and manganese-based permanent magnets for wind turbines and electric motors.</p><span class="track-more">Inspect track &rarr;</span></button><button type="button" class="track-card" data-home-track="clean-solar" aria-pressed="false"><div class="track-top"><span class="track-ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="5"/><path d="M16 5v3M16 24v3M5 16h3M24 16h3M8.2 8.2l2.1 2.1M21.7 21.7l2.1 2.1M23.8 8.2l-2.1 2.1M10.3 21.7l-2.1 2.1"/></svg></span><span class="badge" data-track-badge="clean-solar">Accepting proposals</span></div><h3>Lead-Free Solar &amp; Power Electronics</h3><p>Non-toxic tandem photovoltaics and wide-bandgap semiconductors for efficient power conversion.</p><span class="track-more">Inspect track &rarr;</span></button>
+   <button type="button" class="track-card" data-home-track="superconductors" aria-pressed="true"><div class="track-top"><span class="track-ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="10"/><path d="M8 16c3-4 5-4 8 0s5 4 8 0"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/><circle cx="20" cy="16" r="1.6" fill="currentColor"/></svg></span><span class="badge badge-active" data-track-badge="superconductors">Active Flagship &middot; 6 open runs</span></div><h3>Room-Temperature Superconductors</h3><p>Lossless clean power grids, helium-free hospital MRIs, and compact fusion magnets.</p><span class="track-more">Inspect goals &amp; dry-run &rarr;</span></button><button type="button" class="track-card" data-home-track="batteries" aria-pressed="false"><div class="track-top"><span class="track-ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="18" height="12" rx="2.5"/><path d="M24 14h2.5v4H24M11 16h4M13 14v4M18 16h3"/></svg></span><span class="badge badge-draft" data-track-badge="batteries">Open Draft · Seeking Track Lead</span></div><h3>Cobalt-Free &amp; Solid-State Batteries</h3><p>Safer, earth-abundant sodium-ion and iron-based grid storage without cobalt mining bottlenecks.</p><span class="track-more">Inspect goals &amp; dry-run &rarr;</span></button><button type="button" class="track-card" data-home-track="climate-catalysts" aria-pressed="false"><div class="track-top"><span class="track-ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6c-5 5-8 9-8 13a8 8 0 0 0 16 0c0-4-3-8-8-13Z"/><path d="M13 20c1.2 1.4 3.6 1.4 5 0"/></svg></span><span class="badge badge-draft" data-track-badge="climate-catalysts">Open Draft · Seeking Track Lead + HPC</span></div><h3>Green Hydrogen &amp; Carbon Capture</h3><p>Platinum-free water-splitting electrocatalysts and durable sorbents for clean fuels and emissions capture.</p><span class="track-more">Inspect goals &amp; dry-run &rarr;</span></button><button type="button" class="track-card" data-home-track="clean-magnets" aria-pressed="false"><div class="track-top"><span class="track-ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9v9a7 7 0 0 0 14 0V9"/><path d="M9 13h4M19 13h4M9 9h4v4H9zM19 9h4v4h-4z"/></svg></span><span class="badge badge-pilot" data-track-badge="clean-magnets">Pilot Dry-Run · Seeking Magnetics Co-Lead</span></div><h3>Rare-Earth-Free Wind &amp; EV Magnets</h3><p>Iron-nitride and manganese-based permanent magnets for wind turbines and electric motors.</p><span class="track-more">Inspect goals &amp; dry-run &rarr;</span></button><button type="button" class="track-card" data-home-track="clean-solar" aria-pressed="false"><div class="track-top"><span class="track-ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="5"/><path d="M16 5v3M16 24v3M5 16h3M24 16h3M8.2 8.2l2.1 2.1M21.7 21.7l2.1 2.1M23.8 8.2l-2.1 2.1M10.3 21.7l-2.1 2.1"/></svg></span><span class="badge badge-draft" data-track-badge="clean-solar">Open Draft · Seeking Track Lead</span></div><h3>Lead-Free Solar &amp; Power Electronics</h3><p>Non-toxic tandem photovoltaics and wide-bandgap semiconductors for efficient power conversion.</p><span class="track-more">Inspect goals &amp; dry-run &rarr;</span></button>
   </div>
 
   <div class="mission-detail" id="home-track-detail" aria-live="polite">
    <div class="md-head">
     <div>
-     <span class="badge badge-active" id="hd-status">Active &middot; 6 open runs</span>
+     <span class="badge badge-active" id="hd-status">Active Flagship &middot; 6 open runs</span>
      <h3 id="hd-title">Room-Temperature Superconductors</h3>
     </div>
-    <span class="badge" id="hd-recipe">QE recipes: mgb2, crystal</span>
+    <span class="badge" id="hd-recipe">QE recipes: mgb2, crystal &middot; Benchmark: mgb2-grid-16</span>
    </div>
    <div class="md-cols">
     <div><h4>Why it matters to humanity</h4><p id="hd-why">Every confirmed ambient-pressure superconductor stops working far below room temperature, locking MRI magnets and power demos inside expensive liquid-helium or liquid-nitrogen cryostats. Testing published electron-phonon and hydride claims honestly in public helps separate real paths from hype.</p></div>
     <div><h4>What Quantum ESPRESSO computes</h4><p id="hd-qe">Electron-phonon coupling spectra (alpha2F), phonon stability (soft modes in cm-1), and isotropic Eliashberg transition temperatures on published crystals.</p><div class="obs-row" id="hd-obs"><span>lambda</span><span>lowest_cm1</span></div></div>
     <div><h4>Honest scientific caveat</h4><p id="hd-caveat">No room-temperature superconductor is claimed as found. Strong literature counter-evidence (Gao et al. 2025, over 20,000 metals) shows conventional ambient-pressure room-temperature superconductivity is extremely unlikely, and real wires still face critical-current and fabrication hurdles.</p></div>
    </div>
+   <p class="help-note"><strong>How you can help:</strong> <span id="hd-help">Volunteer CPU donors to confirm all 6 open jobs, plus superconductivity theorists to critique our pre-registered EPW / SSCHA / SCDFT roadmap and propose new published crystal checks.</span></p>
    <div class="cli-strip">
-    <span>CLI / Colab command:</span>
+    <span id="hd-cli-label">CLI / Colab command:</span>
     <code id="hd-cli">rtlab-donate auto --track superconductors --max-runs 3 --budget-units 0.5</code>
     <button type="button" class="btn btn-sm" data-copy-target="hd-cli">Copy</button>
    </div>
    <div class="action-row">
-    <a class="btn btn-primary" id="hd-track-page" href="/tracks/superconductors/">Open Superconductors Track Page</a>
-    <a class="btn" id="hd-donate" href="/donate/?track=superconductors">Donate Compute to This Track</a>
+    <a class="btn btn-primary" id="hd-track-page" href="/tracks/superconductors/">Inspect Superconductors Goals &amp; Dry-Run</a>
+    <a class="btn" id="hd-feedback" href="https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml&title=Track+feedback+%5Bsuperconductors%5D%3A+critique+roadmap+%26+gates" target="_blank" rel="noopener">Critique Roadmap / Propose Job</a>
+    <a class="btn" id="hd-donate" href="/donate/?track=superconductors">Donate Compute</a>
     <a class="btn" id="hd-propose" href="https://github.com/craigm26/rtlab-runs/issues/new?template=propose-job.yml&title=Job+proposal%3A+%5Bsuperconductors%5D+" target="_blank" rel="noopener">Propose a Published Job</a>
    </div>
   </div>
@@ -129,6 +131,41 @@
  </div>
 </section>
 
+<section class="band band-alt" aria-labelledby="h-collab-home">
+ <div class="wrap">
+  <div class="band-head">
+   <h2 id="h-collab-home">Are you a scientist, PhD student, or lab? Help define the tracks.</h2>
+   <p>We do not pretend one person can be a superconductivity theorist, magnetics physicist, battery electrochemist, solar researcher, and catalysis specialist all at once. Matter for Humanity provides the SHA-256 verification engine and public donor pool &mdash; we need domain collaborators to define the physics honestly.</p>
+  </div>
+  <div class="grid-3">
+   <article class="card">
+    <span class="badge badge-pilot">Pilot Track #2</span>
+    <h3>Co-lead Rare-Earth-Free Magnets</h3>
+    <p class="muted">Our 2-atom <code>L1<sub>0</sub>-FeNi</code> tetrataenite calibration dry-run is live for testing. Help us validate a spin-orbit coupling MAE recipe and permanent-magnet kill gates before promoting Track #2 to active donor jobs.</p>
+    <div class="action-row" style="margin-top:auto">
+     <a class="btn btn-sm btn-primary" href="/tracks/clean-magnets/">Inspect Clean Magnets Pilot</a>
+    </div>
+   </article>
+   <article class="card">
+    <span class="badge badge-draft">3 Open Drafts</span>
+    <h3>Adopt Batteries, Solar, or Catalysts</h3>
+    <p class="muted">Inspect our draft target figures of merit, explicit bulk-PBE physics gaps (DFT+U, HSE06/GW, surface slabs), and calibration dry-runs (<code>alpha-NaFeO<sub>2</sub></code>, <code>Si</code>, <code>Pt</code>) &mdash; tell us what to fix or adopt a track.</p>
+    <div class="action-row" style="margin-top:auto">
+     <a class="btn btn-sm btn-primary" href="/collaborate/">See Open Track Lead Roles</a>
+    </div>
+   </article>
+   <article class="card">
+    <span class="badge badge-active">Open Peer Critique</span>
+    <h3>Tear apart any draft gate or dry-run</h3>
+    <p class="muted">Blunt, quantitative critique makes the science stronger. Every track page includes 1-click feedback links to challenge pseudopotentials, k-meshes, kill-gate thresholds, or benchmark crystal choices.</p>
+    <div class="action-row" style="margin-top:auto">
+     <a class="btn btn-sm btn-primary" href="https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml" target="_blank" rel="noopener">Submit Track / Dry-Run Feedback</a>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
 </main>
 <footer class="foot">
  <div class="wrap">
@@ -151,9 +188,10 @@
     <h4>Participate</h4>
     <ul>
      <li><a href="/donate/">Donate Spare Compute</a></li>
+     <li><a href="/collaborate/">Help Define Tracks &amp; Dry-Runs</a></li>
      <li><a href="/board/">Live Verification Board</a></li>
      <li><a href="https://submit.craigmerry.com" target="_blank" rel="noopener" data-dropbox-link>Upload Result (.tgz)</a></li>
-     <li><a href="https://github.com/craigm26/rtlab-runs/issues/new?template=propose-job.yml" target="_blank" rel="noopener">Propose a Published Job</a></li>
+     <li><a href="https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml" target="_blank" rel="noopener">Review Kill Gates / Track Lead</a></li>
      <li><a href="/partners/">University &amp; HPC Partners</a></li>
     </ul>
    </div>

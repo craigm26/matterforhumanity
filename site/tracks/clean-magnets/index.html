@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rare-Earth-Free Wind &amp; EV Magnets — Matter for Humanity</title>
-<meta name="description" content="Iron-nitride and manganese-based permanent magnets for wind turbines and electric motors. Open Quantum ESPRESSO verification track on Matter for Humanity. Published crystals only; zero breakthroughs claimed.">
+<meta name="description" content="Iron-nitride and manganese-based permanent magnets for wind turbines and electric motors. Inspect research goals, draft kill gates, honest physics gaps, and calibration dry-run benchmarks on Matter for Humanity.">
 <link rel="canonical" href="https://matterforhumanity.org/tracks/clean-magnets/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Matter for Humanity">
 <meta property="og:title" content="Rare-Earth-Free Wind &amp; EV Magnets — Matter for Humanity">
-<meta property="og:description" content="Iron-nitride and manganese-based permanent magnets for wind turbines and electric motors. Open Quantum ESPRESSO verification track on Matter for Humanity. Published crystals only; zero breakthroughs claimed.">
+<meta property="og:description" content="Iron-nitride and manganese-based permanent magnets for wind turbines and electric motors. Inspect research goals, draft kill gates, honest physics gaps, and calibration dry-run benchmarks on Matter for Humanity.">
 <meta property="og:url" content="https://matterforhumanity.org/tracks/clean-magnets/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Rare-Earth-Free Wind &amp; EV Magnets — Matter for Humanity">
-<meta name="twitter:description" content="Iron-nitride and manganese-based permanent magnets for wind turbines and electric motors. Open Quantum ESPRESSO verification track on Matter for Humanity. Published crystals only; zero breakthroughs claimed.">
+<meta name="twitter:description" content="Iron-nitride and manganese-based permanent magnets for wind turbines and electric motors. Inspect research goals, draft kill gates, honest physics gaps, and calibration dry-run benchmarks on Matter for Humanity.">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/AlegreyaSans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/AlegreyaSans-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -30,7 +30,7 @@
    <span class="brand-text"><b>Matter for Humanity</b><span>Open Materials Compute Commons</span></span>
   </a>
   <nav class="nav" aria-label="Primary navigation">
-   <a href="/tracks/" aria-current="page">Tracks</a><a href="/donate/">Donate Compute</a><a href="/board/">Live Board</a><a href="/partners/">Partner Labs</a><a href="/mission/">Mission</a><a class="nav-cta" href="/donate/">Donate a Run</a>
+   <a href="/tracks/" aria-current="page">Tracks</a><a href="/collaborate/">Collaborate</a><a href="/donate/">Donate Compute</a><a href="/board/">Live Board</a><a href="/partners/">Partner Labs</a><a href="/mission/">Mission</a><a class="nav-cta" href="/donate/">Donate a Run</a>
   </nav>
  </div>
 </header>
@@ -39,14 +39,18 @@
 <section class="page-head">
  <div class="wrap">
   <div class="filter-group" style="margin-bottom:1rem" aria-label="Switch research track"><a class="pill" href="/tracks/superconductors/" aria-pressed="false" style="text-decoration:none">Superconductors</a><a class="pill" href="/tracks/batteries/" aria-pressed="false" style="text-decoration:none">Batteries</a><a class="pill" href="/tracks/climate-catalysts/" aria-pressed="false" style="text-decoration:none">Climate Catalysts</a><a class="pill" href="/tracks/clean-magnets/" aria-pressed="true" style="text-decoration:none">Clean Magnets</a><a class="pill" href="/tracks/clean-solar/" aria-pressed="false" style="text-decoration:none">Clean Solar</a></div>
-  <p class="kicker"><span class="badge" data-track-badge="clean-magnets">Accepting published proposals &middot; QE property recipe live</span> <span>QE recipes: <code>property</code></span></p>
+  <p class="kicker"><span class="badge badge-pilot" data-track-badge="clean-magnets">Pilot Dry-Run · Seeking Magnetics Co-Lead</span> <span>QE recipes: <code>property</code></span></p>
   <h1>Rare-Earth-Free Wind &amp; EV Magnets</h1>
   <p class="hero-lead">Iron-nitride and manganese-based permanent magnets for wind turbines and electric motors.</p>
-  <div class="hero-cta">
-   <a class="btn btn-primary" href="/donate/?track=clean-magnets">Donate Compute to Clean Magnets</a>
-   <a class="btn" href="https://github.com/craigm26/rtlab-runs/issues/new?template=propose-job.yml&title=Job+proposal%3A+%5Bclean-magnets%5D+" target="_blank" rel="noopener">Propose a Published Crystal Job</a>
-   <a class='btn' href='/board/'>View All Active Board Jobs</a>
-  </div>
+  <aside class="collab-strip" aria-label="Call for collaborators and track feedback">
+   <p><strong>Seeking scientific collaborators &amp; peer review:</strong> Seeking a computational magnetics researcher, PhD student, or partner lab to co-lead Track #2: review our L10-FeNi dry-run, validate a spin-orbit MAE recipe (noncolin=.true., lspinorb=.true.), and lock in permanent-magnet kill gates.</p>
+   <div class="action-row">
+    <a class="btn btn-sm btn-primary" href="https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml&title=Track+feedback+%5Bclean-magnets%5D%3A+volunteer+as+Track+Lead+%2F+Co-Lead" target="_blank" rel="noopener">Volunteer as Track Lead / Co-Lead</a>
+    <a class="btn btn-sm" href="https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml&title=Track+feedback+%5Bclean-magnets%5D%3A+critique+draft+kill+gates" target="_blank" rel="noopener">Critique Kill Gates &amp; Goals</a>
+    <a class="btn btn-sm" href="#dry-run">Inspect Calibration Dry-Run</a>
+    <a class="btn btn-sm" href="/donate/?track=clean-magnets">Donate Compute</a>
+   </div>
+  </aside>
  </div>
 </section>
 
@@ -58,28 +62,123 @@
     <p class="muted">Direct-drive wind generators and high-efficiency electric motors rely heavily on rare-earth elements whose mining and refining carry severe environmental and supply-chain risks. Abundant iron- and manganese-based magnetic phases offer a cleaner path.</p>
    </article>
    <article class="card">
-    <h3>What Quantum ESPRESSO computes</h3>
-    <p class="muted">Spin-polarized total and absolute magnetic moments (Bohr magnetons per cell), total energy differences between magnetic orderings, and stress on published magnetic crystal phases (property recipe).</p>
+    <h3>What Quantum ESPRESSO computes today</h3>
+    <p class="muted">Collinear spin-polarized magnetic moments (Bohr magnetons/cell), total energy differences between magnetic orderings, and stress via run_property.py today; planned Stage-2 extension adds spin-orbit coupling for uniaxial magnetocrystalline anisotropy (MAE).</p>
     <div class="obs-row"><span>tot_mag_bohr</span><span>abs_mag_bohr</span><span>total_energy_ry</span><span>pressure_kbar</span></div>
    </article>
    <article class="card">
     <h3>Honest scientific caveat</h3>
-    <p class="muted">Collinear magnetization is an initial screening metric; commercial permanent magnets also require strong magnetocrystalline anisotropy (spin-orbit coupling), high Curie temperature, and coercivity.</p>
+    <p class="muted">Collinear magnetization alone only screens for strong magnetic moments — without uniaxial magnetocrystalline anisotropy (MAE), high Curie temperature, and coercivity, a crystal is just a soft magnet rather than a permanent magnet.</p>
    </article>
-  </div>
-  <div class="cli-strip" style="margin-top:1.15rem">
-   <span>Donate directly to this track from CLI:</span>
-   <code id="track-cli">rtlab-donate auto --track clean-magnets --max-runs 3 --budget-units 0.5</code>
-   <button type="button" class="btn btn-sm" data-copy-target="track-cli">Copy</button>
   </div>
  </div>
 </section>
 
+<section class="band band-alt" id="goals" aria-labelledby="h-goals">
+ <div class="wrap">
+  <div class="band-head">
+   <h2 id="h-goals">Research goals: what we are looking for</h2>
+   <p>Concrete physical figures of merit that separate genuinely useful materials from uninteresting crystals. Think these targets are off or incomplete? Tell us directly.</p>
+  </div>
+  <div class="grid-2"><article class="card"><h3>Saturation magnetization Ms</h3><p><strong>Target:</strong> <code>&gt;= 1.0 - 1.6 T (high mu_B / cell volume)</code></p><p class="small">Sets maximum theoretical energy product (BH)_max for compact wind generators and EV motors.</p></article><article class="card"><h3>Uniaxial magnetocrystalline anisotropy (MAE / K1)</h3><p><strong>Target:</strong> <code>&gt;= 1.0 - 2.0 MJ/m^3 (non-cubic uniaxial lattice)</code></p><p class="small">Essential to resist demagnetization; cubic phases have near-zero uniaxial MAE and act as soft magnets.</p></article><article class="card"><h3>Curie temperature Tc</h3><p><strong>Target:</strong> <code>&gt;= 550 K</code></p><p class="small">Motor rotors and offshore generators run hot (120-180 C); magnets must retain moment at operating temperature.</p></article><article class="card"><h3>Phase stability &amp; element abundance</h3><p><strong>Target:</strong> <code>E_above_hull &lt;= 50 meV/atom; zero Nd/Dy/Tb/Pr/Sm/Co</code></p><p class="small">Eliminates rare-earth and cobalt supply-chain bottlenecks while staying realistically synthesizable.</p></article></div>
+ </div>
+</section>
+
+<section class="band" id="gates" aria-labelledby="h-gates">
+ <div class="wrap">
+  <div class="band-head">
+   <div>
+    <span class="badge badge-draft">DRAFT &middot; SEEKING DOMAIN REVIEW</span>
+    <h2 id="h-gates" style="margin-top:.45rem">Screening kill gates (5 stages)</h2>
+   </div>
+   <p>Draft screening criteria posted openly for blunt domain critique. We will NOT launch large donor sweeps in this track until qualified scientists review and refine these gates.</p>
+  </div>
+  <ol class="gate-list"><li class="gate-row"><span class="gate-step" aria-hidden="true">0</span><div class="gate-main"><h3>abundant_non_cubic</h3><p>Zero rare-earth / Co elements AND non-cubic uniaxial symmetry (tetragonal, hexagonal, or rhombohedral)</p><p class="small">Immediate structural pre-filter; cubic lattices cannot deliver uniaxial permanent-magnet anisotropy.</p></div><span class="badge badge-draft">draft for review</span></li><li class="gate-row"><span class="gate-step" aria-hidden="true">1</span><div class="gate-main"><h3>relaxed_hull</h3><p>|stress| &lt;= 20 kbar AND PBE E_above_hull &lt;= 50 meV/atom (or validated metastable ordering)</p><p class="small">Seeking domain feedback on acceptable metastability window (e.g. L10-FeNi and Fe16N2 are metastable).</p></div><span class="badge badge-draft">draft for review</span></li><li class="gate-row"><span class="gate-step" aria-hidden="true">2</span><div class="gate-main"><h3>strong_moment</h3><p>Collinear saturation magnetization Ms &gt;= 1.0 T (computed from tot_mag_bohr / cell volume)</p><p class="small">Already testable today on Colab CPU with run_property.py (nspin=2).</p></div><span class="badge badge-draft">draft for review</span></li><li class="gate-row"><span class="gate-step" aria-hidden="true">3</span><div class="gate-main"><h3>ferromagnetic_ground_state</h3><p>FM energy lower than competing AFM ordering (Delta E_FM-AFM &gt; 25 meV/magnetic atom proxy for Tc)</p><p class="small">Requires paired FM + AFM jobs; seeking magnetics review on exchange-coupling proxy thresholds.</p></div><span class="badge badge-draft">draft for review</span></li><li class="gate-row"><span class="gate-step" aria-hidden="true">4</span><div class="gate-main"><h3>uniaxial_mae</h3><p>Spin-orbit MAE K1 &gt;= 1.0 MJ/m^3 along easy axis (requires Stage-2 SOC recipe)</p><p class="small">Not yet in run_property.py — needs a community-reviewed noncolin=.true. + lspinorb=.true. force-theorem or total-energy recipe.</p></div><span class="badge badge-heat">needs new QE recipe</span></li></ol>
+  <div class="card" style="margin-top:1.15rem">
+   <h3>Honest physics gaps: what bulk Quantum ESPRESSO cannot do yet</h3>
+   <ul class="gap-list"><li>run_property.py currently runs scalar-relativistic collinear PBE (nspin=2), which gives magnetization Ms but NOT magnetocrystalline anisotropy (MAE).</li><li>MAE is tiny (~0.1-1 meV/atom) and demands fully relativistic pseudopotentials, spin-orbit coupling, and dense k-mesh convergence checks.</li><li>True coercivity depends on microstructure, grain boundaries, and pinning — DFT screens intrinsic upper bounds only.</li></ul>
+   <div class="action-row" style="margin-top:.85rem">
+    <a class="btn btn-sm btn-primary" href="https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml&title=Track+feedback+%5Bclean-magnets%5D%3A+critique+draft+kill+gates" target="_blank" rel="noopener">Critique or Tighten These Gates</a>
+    <a class="btn btn-sm" href="https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml&title=Track+feedback+%5Bclean-magnets%5D%3A+propose+missing+QE+recipe" target="_blank" rel="noopener">Propose a Missing QE Recipe</a>
+    <a class="btn btn-sm" href="https://github.com/craigm26/rtlab-runs/issues/new?template=propose-job.yml&title=Job+proposal%3A+%5Bclean-magnets%5D+" target="_blank" rel="noopener">Propose a Published Crystal Job</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band band-alt" id="dry-run" aria-labelledby="h-dr">
+ <div class="wrap">
+  <div class="band-head">
+   <h2 id="h-dr">Calibration dry-run benchmark: L10-FeNi (tetrataenite)</h2>
+   <p>Not yet on the active donor board. We publish this complete, SHA-256-UPF-pinned dry-run spec so scientists and volunteers can test timings, inspect every Quantum ESPRESSO input line, and critique it before we promote jobs to active donor runs.</p>
+  </div>
+  <div class="dryrun-box">
+   <div class="md-head">
+    <div>
+     <span class="badge badge-pilot">Calibration Dry-Run · Open for Review</span>
+     <h3><code>feni-l10-dryrun</code> &mdash; L10-FeNi (tetrataenite)</h3>
+    </div>
+    <span class="badge">P4/mmm (#123, 2 atoms/cell)</span>
+   </div>
+   <dl class="dryrun-meta">
+    <div><dt>Measured Reference</dt><dd>Ms ~ 1.48 T (~3.2 mu_B/f.u.), uniaxial MAE ~ 1.1-1.3 MJ/m^3, Tc ~ 820 K</dd></div>
+    <div><dt>Literature Source / DOI</dt><dd><a href="https://doi.org/10.1088/0953-8984/26/6/064213" target="_blank" rel="noopener">10.1088/0953-8984/26/6/064213</a></dd></div>
+    <div><dt>Est. Colab CPU Time</dt><dd>~5-15 min (unmeasured dry-run estimate)</dd></div>
+   </dl>
+   <p class="muted"><strong>What this dry-run tests:</strong> Stage-1 collinear spin-polarized magnetization &amp; stress reproducibility across independent donors; establishes baseline before adding Stage-2 spin-orbit MAE.</p>
+   <p class="small"><strong>Honest PBE / calibration note:</strong> Fast 2-atom Colab CPU dry-run calibrating collinear magnetization and stress via PSlibrary 1.0.0 PAW UPFs. Open for magnetics researchers to test and critique before promoting to jobs/.</p>
+   <div class="cli-strip">
+    <span>Run this calibration locally / Colab:</span>
+    <code id="dr-cmd">python3 run_property.py dryruns/feni-l10-dryrun.json ./dryrun-out</code>
+    <button type="button" class="btn btn-sm" data-copy-target="dr-cmd">Copy</button>
+   </div>
+   
+   <details class="dryrun-details">
+    <summary>Inspect exact generated Quantum ESPRESSO <code>scf.in</code> &amp; SHA-256 UPF pins</summary>
+    <pre class="code-block"><code>&amp;control
+ calculation=&#x27;scf&#x27;, prefix=&#x27;feni&#x27;, pseudo_dir=&#x27;.&#x27;, outdir=&#x27;./tmp&#x27;, tstress=.true., tprnfor=.true.
+/
+&amp;system
+ ibrav=0, nat=2, ntyp=2, ecutwfc=60, ecutrho=480,
+ occupations=&#x27;smearing&#x27;, smearing=&#x27;methfessel-paxton&#x27;, degauss=0.02,
+ nspin=2, starting_magnetization(1)=0.6, starting_magnetization(2)=0.3
+/
+&amp;electrons
+ conv_thr=1.0d-9, mixing_beta=0.3
+/
+ATOMIC_SPECIES
+Fe 55.845 Fe.pbe-spn-kjpaw_psl.1.0.0.UPF
+Ni 58.6934 Ni.pbe-spn-kjpaw_psl.1.0.0.UPF
+CELL_PARAMETERS angstrom
+2.53285649 0.00000000 0.00000000
+0.00000000 2.53285649 0.00000000
+0.00000000 0.00000000 3.58200000
+ATOMIC_POSITIONS crystal
+Fe 0.00000000 0.00000000 0.00000000
+Ni 0.50000000 0.50000000 0.50000000
+K_POINTS automatic
+10 10 8 0 0 0
+</code></pre>
+    <p class="small" style="margin-top:.65rem"><strong>Pinned official PSlibrary 1.0.0 PAW pseudopotentials:</strong></p>
+    <pre class="code-block"><code>Fe.pbe-spn-kjpaw_psl.1.0.0.UPF: sha256=a8c4ca198bc91c217b6b05670605b6d0c7865e8d36eb0d2154e9c33ba58e279a
+Ni.pbe-spn-kjpaw_psl.1.0.0.UPF: sha256=f06a3d4b3c29540dd0455c0e4dc99a7021cd5ba36458bc0e13ab9cd3a27efc5a</code></pre>
+   </details>
+   <div class="action-row">
+    <a class="btn btn-sm btn-primary" href="https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml&title=Track+feedback+%5Bclean-magnets%5D%3A+dry-run+timing+%26+review+%28feni-l10-dryrun%29" target="_blank" rel="noopener">Report Dry-Run Timing or Critique Inputs</a>
+    <a class="btn btn-sm" href="https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml&title=Track+feedback+%5Bclean-magnets%5D%3A+suggest+better+benchmark+crystal" target="_blank" rel="noopener">Suggest a Better Benchmark Crystal</a>
+    <a class="btn btn-sm" href="https://github.com/craigm26/rtlab-runs/blob/main/dryruns/feni-l10-dryrun.json" target="_blank" rel="noopener">View Spec JSON on GitHub</a>
+    <a class="btn btn-sm" href="/data/dryruns/feni-l10-dryrun.json">Download Raw JSON</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+
 <section class="band" id="track-board" aria-labelledby="h-tb">
  <div class="wrap">
   <div class="band-head">
-   <h2 id="h-tb">Live jobs in Clean Magnets</h2>
-   <p>Synced live from <code>board.json</code> in <code>craigm26/rtlab-runs</code>. Every result requires two independent donor accounts agreeing within pre-registered tolerances before it is marked confirmed.</p>
+   <h2 id="h-tb">Live active jobs in Clean Magnets</h2>
+   <p>Synced live from <code>board.json</code> in <code>craigm26/rtlab-runs</code>. Every active job requires two independent donor accounts agreeing within pre-registered tolerances before it is marked confirmed.</p>
   </div>
   <ul class="job-grid" id="track-job-list" data-fixed-track="clean-magnets"></ul>
  </div>
@@ -107,9 +206,10 @@
     <h4>Participate</h4>
     <ul>
      <li><a href="/donate/">Donate Spare Compute</a></li>
+     <li><a href="/collaborate/">Help Define Tracks &amp; Dry-Runs</a></li>
      <li><a href="/board/">Live Verification Board</a></li>
      <li><a href="https://submit.craigmerry.com" target="_blank" rel="noopener" data-dropbox-link>Upload Result (.tgz)</a></li>
-     <li><a href="https://github.com/craigm26/rtlab-runs/issues/new?template=propose-job.yml" target="_blank" rel="noopener">Propose a Published Job</a></li>
+     <li><a href="https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml" target="_blank" rel="noopener">Review Kill Gates / Track Lead</a></li>
      <li><a href="/partners/">University &amp; HPC Partners</a></li>
     </ul>
    </div>

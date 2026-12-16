@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Room-Temperature Superconductors — Matter for Humanity</title>
-<meta name="description" content="Lossless clean power grids, helium-free hospital MRIs, and compact fusion magnets. Open Quantum ESPRESSO verification track on Matter for Humanity. Published crystals only; zero breakthroughs claimed.">
+<meta name="description" content="Lossless clean power grids, helium-free hospital MRIs, and compact fusion magnets. Inspect research goals, draft kill gates, honest physics gaps, and calibration dry-run benchmarks on Matter for Humanity.">
 <link rel="canonical" href="https://matterforhumanity.org/tracks/superconductors/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Matter for Humanity">
 <meta property="og:title" content="Room-Temperature Superconductors — Matter for Humanity">
-<meta property="og:description" content="Lossless clean power grids, helium-free hospital MRIs, and compact fusion magnets. Open Quantum ESPRESSO verification track on Matter for Humanity. Published crystals only; zero breakthroughs claimed.">
+<meta property="og:description" content="Lossless clean power grids, helium-free hospital MRIs, and compact fusion magnets. Inspect research goals, draft kill gates, honest physics gaps, and calibration dry-run benchmarks on Matter for Humanity.">
 <meta property="og:url" content="https://matterforhumanity.org/tracks/superconductors/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Room-Temperature Superconductors — Matter for Humanity">
-<meta name="twitter:description" content="Lossless clean power grids, helium-free hospital MRIs, and compact fusion magnets. Open Quantum ESPRESSO verification track on Matter for Humanity. Published crystals only; zero breakthroughs claimed.">
+<meta name="twitter:description" content="Lossless clean power grids, helium-free hospital MRIs, and compact fusion magnets. Inspect research goals, draft kill gates, honest physics gaps, and calibration dry-run benchmarks on Matter for Humanity.">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/AlegreyaSans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/AlegreyaSans-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -30,7 +30,7 @@
    <span class="brand-text"><b>Matter for Humanity</b><span>Open Materials Compute Commons</span></span>
   </a>
   <nav class="nav" aria-label="Primary navigation">
-   <a href="/tracks/" aria-current="page">Tracks</a><a href="/donate/">Donate Compute</a><a href="/board/">Live Board</a><a href="/partners/">Partner Labs</a><a href="/mission/">Mission</a><a class="nav-cta" href="/donate/">Donate a Run</a>
+   <a href="/tracks/" aria-current="page">Tracks</a><a href="/collaborate/">Collaborate</a><a href="/donate/">Donate Compute</a><a href="/board/">Live Board</a><a href="/partners/">Partner Labs</a><a href="/mission/">Mission</a><a class="nav-cta" href="/donate/">Donate a Run</a>
   </nav>
  </div>
 </header>
@@ -39,14 +39,18 @@
 <section class="page-head">
  <div class="wrap">
   <div class="filter-group" style="margin-bottom:1rem" aria-label="Switch research track"><a class="pill" href="/tracks/superconductors/" aria-pressed="true" style="text-decoration:none">Superconductors</a><a class="pill" href="/tracks/batteries/" aria-pressed="false" style="text-decoration:none">Batteries</a><a class="pill" href="/tracks/climate-catalysts/" aria-pressed="false" style="text-decoration:none">Climate Catalysts</a><a class="pill" href="/tracks/clean-magnets/" aria-pressed="false" style="text-decoration:none">Clean Magnets</a><a class="pill" href="/tracks/clean-solar/" aria-pressed="false" style="text-decoration:none">Clean Solar</a></div>
-  <p class="kicker"><span class="badge badge-active" data-track-badge="superconductors">Active flagship track &middot; 6 open runs</span> <span>QE recipes: <code>mgb2, crystal</code></span></p>
+  <p class="kicker"><span class="badge badge-active" data-track-badge="superconductors">Active Flagship &middot; 6 open runs</span> <span>QE recipes: <code>mgb2, crystal</code></span></p>
   <h1>Room-Temperature Superconductors</h1>
   <p class="hero-lead">Lossless clean power grids, helium-free hospital MRIs, and compact fusion magnets.</p>
-  <div class="hero-cta">
-   <a class="btn btn-primary" href="/donate/?track=superconductors">Donate Compute to Superconductors</a>
-   <a class="btn" href="https://github.com/craigm26/rtlab-runs/issues/new?template=propose-job.yml&title=Job+proposal%3A+%5Bsuperconductors%5D+" target="_blank" rel="noopener">Propose a Published Crystal Job</a>
-   <a class='btn' href='https://craigmerry.com/rtlab/' target='_blank' rel='noopener'>Full RT Lab Physics Notebook</a>
-  </div>
+  <aside class="collab-strip" aria-label="Call for collaborators and track feedback">
+   <p><strong>Seeking scientific collaborators &amp; peer review:</strong> Volunteer CPU donors to confirm all 6 open jobs, plus superconductivity theorists to critique our pre-registered EPW / SSCHA / SCDFT roadmap and propose new published crystal checks.</p>
+   <div class="action-row">
+    <a class="btn btn-sm btn-primary" href="https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml&title=Track+feedback+%5Bsuperconductors%5D%3A+volunteer+as+Track+Lead+%2F+Co-Lead" target="_blank" rel="noopener">Critique Roadmap / Propose Calculation</a>
+    <a class="btn btn-sm" href="https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml&title=Track+feedback+%5Bsuperconductors%5D%3A+critique+draft+kill+gates" target="_blank" rel="noopener">Critique Kill Gates &amp; Goals</a>
+    <a class="btn btn-sm" href="#dry-run">Inspect Calibration Dry-Run</a>
+    <a class="btn btn-sm" href="/donate/?track=superconductors">Donate Compute</a>
+   </div>
+  </aside>
  </div>
 </section>
 
@@ -58,7 +62,7 @@
     <p class="muted">Every confirmed ambient-pressure superconductor stops working far below room temperature, locking MRI magnets and power demos inside expensive liquid-helium or liquid-nitrogen cryostats. Testing published electron-phonon and hydride claims honestly in public helps separate real paths from hype.</p>
    </article>
    <article class="card">
-    <h3>What Quantum ESPRESSO computes</h3>
+    <h3>What Quantum ESPRESSO computes today</h3>
     <p class="muted">Electron-phonon coupling spectra (alpha2F), phonon stability (soft modes in cm-1), and isotropic Eliashberg transition temperatures on published crystals.</p>
     <div class="obs-row"><span>lambda</span><span>lowest_cm1</span></div>
    </article>
@@ -67,15 +71,80 @@
     <p class="muted">No room-temperature superconductor is claimed as found. Strong literature counter-evidence (Gao et al. 2025, over 20,000 metals) shows conventional ambient-pressure room-temperature superconductivity is extremely unlikely, and real wires still face critical-current and fabrication hurdles.</p>
    </article>
   </div>
-  <div class="cli-strip" style="margin-top:1.15rem">
-   <span>Donate directly to this track from CLI:</span>
-   <code id="track-cli">rtlab-donate auto --track superconductors --max-runs 3 --budget-units 0.5</code>
-   <button type="button" class="btn btn-sm" data-copy-target="track-cli">Copy</button>
+ </div>
+</section>
+
+<section class="band band-alt" id="goals" aria-labelledby="h-goals">
+ <div class="wrap">
+  <div class="band-head">
+   <h2 id="h-goals">Research goals: what we are looking for</h2>
+   <p>Concrete physical figures of merit that separate genuinely useful materials from uninteresting crystals. Think these targets are off or incomplete? Tell us directly.</p>
+  </div>
+  <div class="grid-2"><article class="card"><h3>Transition temperature Tc at 1 bar</h3><p><strong>Target:</strong> <code>&gt;= 293 K (ambient air pressure)</code></p><p class="small">Eliminates liquid-helium and liquid-nitrogen cryostats; confirmed ambient record stops at 133 K (Hg-1223).</p></article><article class="card"><h3>High-frequency coupling (omega_log &amp; H-share)</h3><p><strong>Target:</strong> <code>lambda &gt;= 1.5, omega_log &gt;= 80 meV, H participation &gt;= 50%</code></p><p class="small">Isotropic Eliashberg requires strong coupling in fast light-atom modes (&gt;= 100 meV) to climb toward 293 K.</p></article><article class="card"><h3>Thermodynamic &amp; dynamical stability</h3><p><strong>Target:</strong> <code>PBE hull check + no soft phonons (&lt; -0.5 THz) + anharmonic/ZPE check</code></p><p class="small">PBEsol-only hulls miss competing hydride phases; harmonic stability alone is insufficient for hydrogen-rich crystals.</p></article></div>
+ </div>
+</section>
+
+<section class="band" id="gates" aria-labelledby="h-gates">
+ <div class="wrap">
+  <div class="band-head">
+   <div>
+    <span class="badge badge-active">RECONCILED &middot; IN FORCE</span>
+    <h2 id="h-gates" style="margin-top:.45rem">Screening kill gates (6 stages)</h2>
+   </div>
+   <p>These 6 criteria_rule gates are reconciled with RT Lab's public bench-policy.json and score_cells.py. Passing all 6 only earns a harder calculation — never a superconductor claim.</p>
+  </div>
+  <ol class="gate-list"><li class="gate-row"><span class="gate-step" aria-hidden="true">0</span><div class="gate-main"><h3>metal</h3><p>DOS(E_F) &gt; 0.01 states/spin/Ry/cell</p><p class="small">Must be metallic at 1 bar.</p></div><span class="badge badge-active">in force</span></li><li class="gate-row"><span class="gate-step" aria-hidden="true">1</span><div class="gate-main"><h3>relaxed</h3><p>|final stress| &lt;= 20 kbar</p><p class="small">Unrelaxed cells produce spurious soft modes and inflated lambda (see withdrawn SrNH4B6C6).</p></div><span class="badge badge-active">in force</span></li><li class="gate-row"><span class="gate-step" aria-hidden="true">2</span><div class="gate-main"><h3>stable</h3><p>lowest phonon &gt;= -0.5 THz across computed q-points</p><p class="small">Acoustic sum rule at Gamma; soft modes &lt; -20 cm-1 flag harmonic instability.</p></div><span class="badge badge-active">in force</span></li><li class="gate-row"><span class="gate-step" aria-hidden="true">3</span><div class="gate-main"><h3>spectrum_valid</h3><p>mode-sum vs tabulated lambda gap &lt;= 25%</p><p class="small">Rejects numerically inconsistent alpha2F integrations.</p></div><span class="badge badge-active">in force</span></li><li class="gate-row"><span class="gate-step" aria-hidden="true">4</span><div class="gate-main"><h3>hydrogen_carries</h3><p>hydrogen participation &gt;= 50%</p><p class="small">Tests whether light-atom vibrations actually carry the coupling.</p></div><span class="badge badge-active">in force</span></li><li class="gate-row"><span class="gate-step" aria-hidden="true">5</span><div class="gate-main"><h3>strong_coupling</h3><p>lambda &gt;= 1.5 AND omega_log &gt;= 80 meV</p><p class="small">Passing all 6 gates only earns a harder calculation (dense k/q, EPW, SSCHA), never a superconductor claim.</p></div><span class="badge badge-active">in force</span></li></ol>
+  <div class="card" style="margin-top:1.15rem">
+   <h3>Honest physics gaps: what bulk Quantum ESPRESSO cannot do yet</h3>
+   <ul class="gap-list"><li>Harmonic DFPT (ph.x) omits anharmonicity and zero-point energy (ZPE), which strongly shift hydride stability (SSCHA required for real verdicts).</li><li>Isotropic Eliashberg misses multi-gap anisotropy (e.g. MgB2&#x27;s two gaps; anisotropic EPW required) and non-phonon pairing mechanisms.</li><li>PBEsol convex hulls omit competing PBE hydride phases — every hydride candidate must be cross-checked on the PBE hull.</li></ul>
+   <div class="action-row" style="margin-top:.85rem">
+    <a class="btn btn-sm btn-primary" href="https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml&title=Track+feedback+%5Bsuperconductors%5D%3A+critique+draft+kill+gates" target="_blank" rel="noopener">Critique or Tighten These Gates</a>
+    <a class="btn btn-sm" href="https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml&title=Track+feedback+%5Bsuperconductors%5D%3A+propose+missing+QE+recipe" target="_blank" rel="noopener">Propose a Missing QE Recipe</a>
+    <a class="btn btn-sm" href="https://github.com/craigm26/rtlab-runs/issues/new?template=propose-job.yml&title=Job+proposal%3A+%5Bsuperconductors%5D+" target="_blank" rel="noopener">Propose a Published Crystal Job</a>
+   </div>
   </div>
  </div>
 </section>
 
-<section class="band band-alt" aria-labelledby="h-sim">
+<section class="band band-alt" id="dry-run" aria-labelledby="h-dr">
+ <div class="wrap">
+  <div class="band-head">
+   <h2 id="h-dr">Calibration dry-run benchmark: MgB2 (hexagonal benchmark)</h2>
+   <p>Live known-answer calibration job on the donor board today.</p>
+  </div>
+  <div class="dryrun-box">
+   <div class="md-head">
+    <div>
+     <span class="badge badge-active">Live Known-Answer Benchmark</span>
+     <h3><code>mgb2-grid-16</code> &mdash; MgB2 (hexagonal benchmark)</h3>
+    </div>
+    <span class="badge">P6/mmm (#191, 3 atoms/cell)</span>
+   </div>
+   <dl class="dryrun-meta">
+    <div><dt>Measured Reference</dt><dd>39 K measured at ambient pressure (two-gap conventional superconductor)</dd></div>
+    <div><dt>Literature Source / DOI</dt><dd><a href="https://doi.org/10.1038/35065039" target="_blank" rel="noopener">10.1038/35065039</a></dd></div>
+    <div><dt>Est. Colab CPU Time</dt><dd>8 min High-RAM / 18 min CPU</dd></div>
+   </dl>
+   <p class="muted"><strong>What this dry-run tests:</strong> Verifies end-to-end Quantum ESPRESSO 7.4 electron-phonon installation and independent donor reproducibility.</p>
+   <p class="small"><strong>Honest PBE / calibration note:</strong> Known-answer calibration job live on the board today: reproduces the lab&#x27;s isotropic QE lambda table within 0.002 (~44 K isotropic Eliashberg).</p>
+   <div class="cli-strip">
+    <span>Run this calibration locally / Colab:</span>
+    <code id="dr-cmd">rtlab-donate mgb2-grid-16 --local</code>
+    <button type="button" class="btn btn-sm" data-copy-target="dr-cmd">Copy</button>
+   </div>
+   
+   <div class="action-row">
+    <a class="btn btn-sm btn-primary" href="https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml&title=Track+feedback+%5Bsuperconductors%5D%3A+dry-run+timing+%26+review+%28mgb2-grid-16%29" target="_blank" rel="noopener">Report Dry-Run Timing or Critique Inputs</a>
+    <a class="btn btn-sm" href="https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml&title=Track+feedback+%5Bsuperconductors%5D%3A+suggest+better+benchmark+crystal" target="_blank" rel="noopener">Suggest a Better Benchmark Crystal</a>
+    <a class="btn btn-sm" href="https://github.com/craigm26/rtlab-runs/blob/main/jobs/mgb2-grid-16.json" target="_blank" rel="noopener">View Spec JSON on GitHub</a>
+    
+   </div>
+  </div>
+ </div>
+</section>
+
+
+<section class="band" aria-labelledby="h-sim">
  <div class="wrap">
   <div class="band-head">
    <h2 id="h-sim">Why cold is the wall: copper wire vs. a superconductor</h2>
@@ -111,8 +180,8 @@
 <section class="band" id="track-board" aria-labelledby="h-tb">
  <div class="wrap">
   <div class="band-head">
-   <h2 id="h-tb">Live jobs in Superconductors</h2>
-   <p>Synced live from <code>board.json</code> in <code>craigm26/rtlab-runs</code>. Every result requires two independent donor accounts agreeing within pre-registered tolerances before it is marked confirmed.</p>
+   <h2 id="h-tb">Live active jobs in Superconductors</h2>
+   <p>Synced live from <code>board.json</code> in <code>craigm26/rtlab-runs</code>. Every active job requires two independent donor accounts agreeing within pre-registered tolerances before it is marked confirmed.</p>
   </div>
   <ul class="job-grid" id="track-job-list" data-fixed-track="superconductors"></ul>
  </div>
@@ -140,9 +209,10 @@
     <h4>Participate</h4>
     <ul>
      <li><a href="/donate/">Donate Spare Compute</a></li>
+     <li><a href="/collaborate/">Help Define Tracks &amp; Dry-Runs</a></li>
      <li><a href="/board/">Live Verification Board</a></li>
      <li><a href="https://submit.craigmerry.com" target="_blank" rel="noopener" data-dropbox-link>Upload Result (.tgz)</a></li>
-     <li><a href="https://github.com/craigm26/rtlab-runs/issues/new?template=propose-job.yml" target="_blank" rel="noopener">Propose a Published Job</a></li>
+     <li><a href="https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml" target="_blank" rel="noopener">Review Kill Gates / Track Lead</a></li>
      <li><a href="/partners/">University &amp; HPC Partners</a></li>
     </ul>
    </div>

@@ -15,6 +15,7 @@
     liveTimesUrl: 'https://raw.githubusercontent.com/craigm26/rtlab-runs/main/times.json',
     autoDonorUrl: 'https://colab.research.google.com/github/craigm26/rtlab-runs/blob/main/notebooks/auto-donor.ipynb',
     proposeJobUrl: 'https://github.com/craigm26/rtlab-runs/issues/new?template=propose-job.yml',
+    defineTrackUrl: 'https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml',
   };
 
   const $ = (s) => document.querySelector(s);
@@ -22,6 +23,7 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const colabNb = (job) => `https://colab.research.google.com/github/${CFG.runsRepo}/blob/main/notebooks/${encodeURIComponent(job)}.ipynb`;
   const proposeFor = (trackId) => `${CFG.proposeJobUrl}&title=${encodeURIComponent(`Job proposal: [${trackId}] `)}`;
+  const feedbackFor = (trackId, topic) => `${CFG.defineTrackUrl || 'https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml'}&title=${encodeURIComponent(`Track feedback [${trackId}]: ${topic || 'gates & dry-run review'}`)}`;
   const isConfirmed = (st) => st === 'confirmed' || st === 'confirmed unstable';
   const BOARD_ORDER = { 'needs a second run': 0, open: 1, disputed: 2, confirmed: 3, 'confirmed unstable': 3 };
 
@@ -53,19 +55,28 @@
     return { total, open, confirmed };
   }
 
+  function maturityBadge(tr, st) {
+    if (st.total > 0) {
+      return {
+        cls: 'badge badge-active',
+        txt: st.open > 0
+          ? `Active Flagship · ${st.open} open ${st.open === 1 ? 'run' : 'runs'}`
+          : `Active Flagship · ${st.confirmed} confirmed`,
+      };
+    }
+    if (tr.maturity === 'pilot_dry_run') {
+      return { cls: 'badge badge-pilot', txt: tr.maturity_label || 'Pilot Dry-Run · Seeking Co-Lead' };
+    }
+    return { cls: 'badge badge-draft', txt: tr.maturity_label || 'Open Draft · Seeking Track Lead' };
+  }
+
   function updateAllBadges() {
     state.tracks.forEach((tr) => {
       const st = trackStats(tr.id);
+      const mb = maturityBadge(tr, st);
       $$(`[data-track-badge="${tr.id}"]`).forEach((el) => {
-        if (st.total > 0) {
-          el.textContent = st.open > 0
-            ? `Active · ${st.open} open ${st.open === 1 ? 'run' : 'runs'}`
-            : `Active · ${st.confirmed} confirmed`;
-          el.classList.add('badge-active');
-        } else {
-          el.textContent = 'Accepting proposals';
-          el.classList.remove('badge-active');
-        }
+        el.textContent = mb.txt;
+        el.className = mb.cls;
       });
     });
     const pulseJobs = $('#pulse-jobs');
@@ -86,32 +97,42 @@
     const tr = getTrack(state.homeTrack);
     if (!tr) return;
     const st = trackStats(tr.id);
+    const mb = maturityBadge(tr, st);
     $$('[data-home-track]').forEach((b) => {
       b.setAttribute('aria-pressed', String(b.dataset.homeTrack === tr.id));
     });
     const stEl = $('#hd-status');
     if (stEl) {
-      if (st.total > 0) {
-        stEl.textContent = st.open > 0
-          ? `Active · ${st.open} open ${st.open === 1 ? 'run' : 'runs'} (${st.confirmed} confirmed)`
-          : `Active · ${st.confirmed} confirmed`;
-        stEl.className = 'badge badge-active';
-      } else {
-        stEl.textContent = 'Accepting published proposals · QE property recipe ready';
-        stEl.className = 'badge';
-      }
+      stEl.textContent = mb.txt;
+      stEl.className = mb.cls;
     }
     if ($('#hd-title')) $('#hd-title').textContent = tr.name;
-    if ($('#hd-recipe')) $('#hd-recipe').textContent = 'QE recipes: ' + (tr.recipes || ['property']).join(', ');
+    if ($('#hd-recipe')) {
+      const dr = tr.dry_run ? ` · Dry-run: ${tr.dry_run.id}` : '';
+      $('#hd-recipe').textContent = 'QE recipes: ' + (tr.recipes || ['property']).join(', ') + dr;
+    }
     if ($('#hd-why')) $('#hd-why').textContent = tr.why_humanity || tr.tagline;
     if ($('#hd-qe')) $('#hd-qe').textContent = tr.what_qe_computes || '';
     if ($('#hd-obs')) $('#hd-obs').innerHTML = (tr.key_observables || []).map((k) => `<span>${esc(k)}</span>`).join('');
     if ($('#hd-caveat')) $('#hd-caveat').textContent = tr.honest_caveat || '';
-    if ($('#hd-cli')) $('#hd-cli').textContent = `rtlab-donate auto --track ${tr.id} --max-runs 3 --budget-units 0.5`;
+    if ($('#hd-help')) $('#hd-help').textContent = tr.seeking_help || '';
+    if ($('#hd-cli')) {
+      $('#hd-cli').textContent = st.total > 0
+        ? `rtlab-donate auto --track ${tr.id} --max-runs 3 --budget-units 0.5`
+        : (tr.dry_run ? `python3 run_property.py ${tr.dry_run.spec_path} ./dryrun-out` : `rtlab-donate auto --track ${tr.id}`);
+    }
+    if ($('#hd-cli-label')) {
+      $('#hd-cli-label').textContent = st.total > 0 ? 'CLI / Colab command:' : 'Calibration dry-run command:';
+    }
     const tp = $('#hd-track-page');
     if (tp) {
       tp.href = `/tracks/${encodeURIComponent(tr.id)}/`;
-      tp.textContent = `Open ${tr.short_name} Track Page`;
+      tp.textContent = `Inspect ${tr.short_name} Goals & Dry-Run`;
+    }
+    const fb = $('#hd-feedback');
+    if (fb) {
+      fb.href = feedbackFor(tr.id, 'review draft gates & dry-run');
+      fb.textContent = st.total > 0 ? 'Critique Roadmap / Propose Job' : 'Review Gates / Co-Lead Track';
     }
     const dn = $('#hd-donate');
     if (dn) dn.href = `/donate/?track=${encodeURIComponent(tr.id)}`;
@@ -151,18 +172,29 @@
 
     if (!entries.length) {
       const tr = trackFilter !== 'all' ? getTrack(trackFilter) : null;
+      const dr = tr && tr.dry_run ? tr.dry_run : null;
       const title = tr
-        ? `${tr.name} is open for published crystal proposals`
+        ? `${tr.name} has no active board jobs yet (${tr.maturity_label || 'Open Draft'})`
         : (statusFilter === 'confirmed' ? 'No jobs have two confirming independent runs yet' : 'No jobs match this filter');
       const desc = tr
-        ? 'The general Quantum ESPRESSO property runner (run_property.py) and automated verifier (judge.py) are live for this track. Propose the first published crystal benchmark with a DOI or database ID, or view active jobs across all tracks.'
+        ? (dr
+          ? `Calibration dry-run ${dr.id} (${dr.material}) is open for domain review and test timings before we promote jobs to the active board. ${tr.seeking_help || ''}`
+          : 'The general Quantum ESPRESSO property runner (run_property.py) is ready. Help us define the kill gates or propose the first published benchmark.')
         : 'Be the second independent donor on any open job to move it to confirmed.';
+      const drLink = tr && dr
+        ? `<a class="btn btn-sm btn-primary" href="/tracks/${encodeURIComponent(tr.id)}/#dry-run">Inspect Calibration Dry-Run (${esc(dr.id)})</a>`
+        : '';
+      const fbLink = tr
+        ? `<a class="btn btn-sm" href="${feedbackFor(tr.id, 'review draft gates & dry-run')}" target="_blank" rel="noopener">Review Draft Gates / Co-Lead Track</a>`
+        : '';
       ul.innerHTML = `<li class="empty-box">`
         + `<h3>${esc(title)}</h3>`
         + `<p class="muted">${esc(desc)}</p>`
         + `<div class="action-row">`
-        + `<a class="btn btn-sm btn-primary" href="${proposeFor(trackFilter !== 'all' ? trackFilter : 'batteries')}" target="_blank" rel="noopener">Propose a Published Crystal Job</a>`
-        + `<a class="btn btn-sm" href="/board/">View All Active Jobs</a>`
+        + drLink
+        + fbLink
+        + `<a class="btn btn-sm" href="${proposeFor(trackFilter !== 'all' ? trackFilter : 'clean-magnets')}" target="_blank" rel="noopener">Propose a Published Job</a>`
+        + `<a class="btn btn-sm" href="/board/">View Active Superconductors Jobs</a>`
         + `</div></li>`;
       return;
     }
@@ -302,7 +334,9 @@
       const [b, t] = await Promise.all([fetchJson(CFG.liveBoardUrl), fetchJson(CFG.liveTimesUrl)]);
       if (b && b.jobs) {
         state.board = b;
-        if (Array.isArray(b.tracks) && b.tracks.length) state.tracks = b.tracks;
+        if (Array.isArray(b.tracks) && b.tracks.length && b.tracks[0] && b.tracks[0].seeking_help) {
+          state.tracks = b.tracks;
+        }
         if (t && t.jobs) state.times = t;
         state.liveSynced = true;
         const badge = $('#board-sync-badge');

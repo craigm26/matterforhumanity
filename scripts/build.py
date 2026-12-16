@@ -28,6 +28,8 @@ RUNS_REPO = 'https://github.com/craigm26/rtlab-runs'
 AUTO_DONOR_URL = 'https://colab.research.google.com/github/craigm26/rtlab-runs/blob/main/notebooks/auto-donor.ipynb'
 DROPBOX_URL = 'https://submit.craigmerry.com'
 PROPOSE_URL = 'https://github.com/craigm26/rtlab-runs/issues/new?template=propose-job.yml'
+DEFINE_TRACK_URL = 'https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml'
+CRITIQUE_URL = 'https://github.com/craigm26/rtlab-runs/issues/new?template=critique.yml'
 RTLAB_URL = 'https://craigmerry.com/rtlab/'
 PLUGIN_URL = 'https://github.com/craigm26/antigravity-plugins'
 
@@ -84,9 +86,79 @@ def propose_url_for(track_id):
     return f'{PROPOSE_URL}&title={title}'
 
 
+def define_track_url(track_id, topic):
+    title = urllib.parse.quote_plus(f'Track feedback [{track_id}]: {topic}')
+    return f'{DEFINE_TRACK_URL}&title={title}'
+
+
+def maturity_badge(track, tot, open_n, conf):
+    if tot > 0:
+        txt = f'Active Flagship &middot; {open_n} open runs' if open_n > 0 else f'Active Flagship &middot; {conf} confirmed'
+        return 'badge badge-active', txt
+    label = H.escape(track.get('maturity_label') or 'Open Draft · Seeking Track Lead')
+    if track.get('maturity') == 'pilot_dry_run':
+        return 'badge badge-pilot', label
+    return 'badge badge-draft', label
+
+
+def preview_property_scf(spec):
+    """Render exact scf.in matching rtlab-runs/run_property.py inputs() for public inspection."""
+    n = lambda v: ' '.join(map(str, v))
+    sp, pos, cell = spec['species'], spec['positions'], spec['cell_angstrom']
+    pre = spec['prefix']
+    occ = spec.get('occupations', 'smearing')
+    sys_lines = [
+        f" ibrav=0, nat={len(pos)}, ntyp={len(sp)}, ecutwfc={spec['ecutwfc']}, ecutrho={spec['ecutrho']},",
+    ]
+    if occ == 'fixed':
+        nbnd_part = f", nbnd={int(spec['nbnd'])}" if spec.get('nbnd') else ''
+        sys_lines.append(f" occupations='fixed'{nbnd_part},")
+    else:
+        sm = spec.get('smearing', 'methfessel-paxton')
+        sys_lines.append(f" occupations='smearing', smearing='{sm}', degauss={spec.get('degauss', 0.02)},")
+    if int(spec.get('nspin', 1)) == 2:
+        mags = spec.get('starting_magnetization') or {}
+        mag_terms = []
+        for idx, (el, _, _) in enumerate(sp, 1):
+            val = mags.get(el, mags.get(str(idx)))
+            if val is not None:
+                mag_terms.append(f"starting_magnetization({idx})={val}")
+        mag_str = (', ' + ', '.join(mag_terms)) if mag_terms else ''
+        sys_lines.append(f" nspin=2{mag_str},")
+    sys_lines[-1] = sys_lines[-1].rstrip(',')
+    sys_block = '\n'.join(sys_lines)
+    conv_thr = spec.get('conv_thr', '1.0d-9')
+    mixing_beta = spec.get('mixing_beta', 0.4)
+    return (
+        f"&control\n calculation='scf', prefix='{pre}', pseudo_dir='.', outdir='./tmp', "
+        "tstress=.true., tprnfor=.true.\n/\n"
+        f"&system\n{sys_block}\n/\n"
+        f"&electrons\n conv_thr={conv_thr}, mixing_beta={mixing_beta}\n/\n"
+        "ATOMIC_SPECIES\n"
+        + ''.join(f'{el} {m} {upf}\n' for el, m, upf in sp)
+        + "CELL_PARAMETERS angstrom\n"
+        + ''.join(' '.join(f'{x:.8f}' for x in v) + '\n' for v in cell)
+        + "ATOMIC_POSITIONS crystal\n"
+        + ''.join(f'{el} ' + ' '.join(f'{x:.8f}' for x in xyz) + '\n' for el, *xyz in pos)
+        + f"K_POINTS automatic\n{n(spec['kscf'])} 0 0 0\n"
+    )
+
+
+def load_dryrun_spec(track):
+    dr = track.get('dry_run') or {}
+    rel = dr.get('spec_path') or ''
+    if not rel.startswith('dryruns/'):
+        return None
+    p = SITE / 'data' / rel
+    if p.is_file():
+        return json.loads(p.read_text(encoding='utf-8'))
+    return None
+
+
 def shell(title, description, canonical_path, active_nav, body_html, *, extra_scripts=()):
     nav_items = [
         ('/tracks/', 'Tracks', 'tracks'),
+        ('/collaborate/', 'Collaborate', 'collaborate'),
         ('/donate/', 'Donate Compute', 'donate'),
         ('/board/', 'Live Board', 'board'),
         ('/partners/', 'Partner Labs', 'partners'),
@@ -163,9 +235,10 @@ def shell(title, description, canonical_path, active_nav, body_html, *, extra_sc
     <h4>Participate</h4>
     <ul>
      <li><a href="/donate/">Donate Spare Compute</a></li>
+     <li><a href="/collaborate/">Help Define Tracks &amp; Dry-Runs</a></li>
      <li><a href="/board/">Live Verification Board</a></li>
      <li><a href="{DROPBOX_URL}" target="_blank" rel="noopener" data-dropbox-link>Upload Result (.tgz)</a></li>
-     <li><a href="{PROPOSE_URL}" target="_blank" rel="noopener">Propose a Published Job</a></li>
+     <li><a href="{DEFINE_TRACK_URL}" target="_blank" rel="noopener">Review Kill Gates / Track Lead</a></li>
      <li><a href="/partners/">University &amp; HPC Partners</a></li>
     </ul>
    </div>
@@ -197,8 +270,7 @@ def build_home(tracks_doc, board_doc):
     cards = []
     for idx, t in enumerate(tracks):
         tot, open_n, conf = track_stats(board_doc, t['id'])
-        badge_cls = 'badge badge-active' if tot > 0 else 'badge'
-        badge_txt = f'Active &middot; {open_n} open runs' if open_n > 0 else (f'Active &middot; {conf} confirmed' if tot > 0 else 'Accepting proposals')
+        badge_cls, badge_txt = maturity_badge(t, tot, open_n, conf)
         pressed = 'true' if idx == 0 else 'false'
         ico = TRACK_ICONS.get(t['id'], '')
         cards.append(
@@ -207,25 +279,27 @@ def build_home(tracks_doc, board_doc):
             f'<span class="{badge_cls}" data-track-badge="{H.escape(t["id"])}">{badge_txt}</span></div>'
             f'<h3>{H.escape(t["name"])}</h3>'
             f'<p>{H.escape(t["tagline"])}</p>'
-            f'<span class="track-more">Inspect track &rarr;</span>'
+            f'<span class="track-more">Inspect goals &amp; dry-run &rarr;</span>'
             f'</button>'
         )
     first = tracks[0]
     first_obs = ''.join(f'<span>{H.escape(o)}</span>' for o in first['key_observables'])
+    first_dr = first.get('dry_run') or {}
+    first_dr_txt = f' &middot; Benchmark: {H.escape(first_dr["id"])}' if first_dr.get('id') else ''
     body = f'''
 <section class="hero">
  <div class="wrap">
   <p class="kicker">Open science &middot; Published crystals only &middot; Zero hype, zero experimental claims</p>
   <h1>Open materials science, powered by spare compute, dedicated to humanity.</h1>
-  <p class="hero-lead"><strong>Matter for Humanity</strong> turns unused cloud CPU credits (including expiring <strong>Google AI Pro</strong>, <strong>Google AI Ultra</strong>, and <strong>Colab Pro</strong> units) and volunteer machines into independently double-checked Quantum ESPRESSO physics calculations &mdash; starting with our flagship room-temperature superconductivity track (<strong>RT Lab</strong>) and expanding across batteries, clean catalysts, rare-earth-free magnets, and lead-free solar.</p>
+  <p class="hero-lead"><strong>Matter for Humanity</strong> turns unused cloud CPU credits (including expiring <strong>Google AI Pro</strong>, <strong>Google AI Ultra</strong>, and <strong>Colab Pro</strong> units) and volunteer machines into independently double-checked Quantum ESPRESSO physics calculations &mdash; active today in room-temperature superconductivity (<strong>RT Lab</strong>), with a <strong>Clean Magnets</strong> pilot dry-run and three open research drafts actively seeking domain Track Leads.</p>
   <div class="hero-cta">
    <a class="btn btn-primary" href="/donate/">Donate Spare Compute (10 min)</a>
-   <a class="btn" href="#tracks">Choose a Research Track</a>
+   <a class="btn" href="/collaborate/">Help Define Tracks &amp; Dry-Runs</a>
    <a class="btn" href="/board/">View Live Run Board</a>
   </div>
 
   <div class="pulse-strip" aria-label="Platform snapshot">
-   <div class="pulse-item"><span>Humanitarian Tracks</span><strong>{len(tracks)} missions</strong><small>Superconductors active; 4 tracks open for proposals</small></div>
+   <div class="pulse-item"><span>Humanitarian Tracks</span><strong>1 active &middot; 4 dry-runs</strong><small>Superconductors live; Magnets pilot; 3 seeking Leads</small></div>
    <div class="pulse-item"><span>Published Board Jobs</span><strong id="pulse-jobs">{total_jobs} jobs</strong><small id="pulse-sync">Synced from rtlab-runs board.json</small></div>
    <div class="pulse-item"><span>Typical Browser Run</span><strong>~0.03&ndash;0.15 u</strong><small>CPU-only, auto-disconnects, zero coding</small></div>
    <div class="pulse-item"><span>Experimental Claims</span><strong>0 found</strong><small>Computed models only &middot; 100% open CC BY 4.0</small></div>
@@ -240,8 +314,8 @@ def build_home(tracks_doc, board_doc):
 <section class="band band-alt" id="tracks" aria-labelledby="h-tracks">
  <div class="wrap">
   <div class="band-head">
-   <h2 id="h-tracks">Five materials research tracks that benefit humanity</h2>
-   <p>Every calculation uses pre-registered, SHA-256-pinned Quantum ESPRESSO recipes on already-published crystals. Select any track to inspect what donated CPU runs compute, what the honest caveats are, and how to donate or propose a job.</p>
+   <h2 id="h-tracks">Five materials research tracks &mdash; honest about what is live vs. draft</h2>
+   <p>Only <strong>Superconductors (RT Lab)</strong> has reconciled kill gates and active donor jobs today. <strong>Clean Magnets</strong> is our pilot dry-run track, and <strong>Batteries</strong>, <strong>Climate Catalysts</strong>, and <strong>Clean Solar</strong> publish transparent draft goals, physics gaps, and calibration dry-runs so domain scientists can tear them apart and help lead them.</p>
   </div>
 
   <div class="track-grid" role="group" aria-label="Select a humanitarian materials research track">
@@ -251,24 +325,26 @@ def build_home(tracks_doc, board_doc):
   <div class="mission-detail" id="home-track-detail" aria-live="polite">
    <div class="md-head">
     <div>
-     <span class="badge badge-active" id="hd-status">Active &middot; {total_jobs} open runs</span>
+     <span class="badge badge-active" id="hd-status">Active Flagship &middot; {total_jobs} open runs</span>
      <h3 id="hd-title">{H.escape(first["name"])}</h3>
     </div>
-    <span class="badge" id="hd-recipe">QE recipes: {", ".join(first["recipes"])}</span>
+    <span class="badge" id="hd-recipe">QE recipes: {", ".join(first["recipes"])}{first_dr_txt}</span>
    </div>
    <div class="md-cols">
     <div><h4>Why it matters to humanity</h4><p id="hd-why">{H.escape(first["why_humanity"])}</p></div>
     <div><h4>What Quantum ESPRESSO computes</h4><p id="hd-qe">{H.escape(first["what_qe_computes"])}</p><div class="obs-row" id="hd-obs">{first_obs}</div></div>
     <div><h4>Honest scientific caveat</h4><p id="hd-caveat">{H.escape(first["honest_caveat"])}</p></div>
    </div>
+   <p class="help-note"><strong>How you can help:</strong> <span id="hd-help">{H.escape(first.get("seeking_help", ""))}</span></p>
    <div class="cli-strip">
-    <span>CLI / Colab command:</span>
+    <span id="hd-cli-label">CLI / Colab command:</span>
     <code id="hd-cli">rtlab-donate auto --track superconductors --max-runs 3 --budget-units 0.5</code>
     <button type="button" class="btn btn-sm" data-copy-target="hd-cli">Copy</button>
    </div>
    <div class="action-row">
-    <a class="btn btn-primary" id="hd-track-page" href="/tracks/superconductors/">Open Superconductors Track Page</a>
-    <a class="btn" id="hd-donate" href="/donate/?track=superconductors">Donate Compute to This Track</a>
+    <a class="btn btn-primary" id="hd-track-page" href="/tracks/superconductors/">Inspect Superconductors Goals &amp; Dry-Run</a>
+    <a class="btn" id="hd-feedback" href="{define_track_url("superconductors", "critique roadmap & gates")}" target="_blank" rel="noopener">Critique Roadmap / Propose Job</a>
+    <a class="btn" id="hd-donate" href="/donate/?track=superconductors">Donate Compute</a>
     <a class="btn" id="hd-propose" href="{propose_url_for("superconductors")}" target="_blank" rel="noopener">Propose a Published Job</a>
    </div>
   </div>
@@ -305,10 +381,45 @@ def build_home(tracks_doc, board_doc):
   </div>
  </div>
 </section>
+
+<section class="band band-alt" aria-labelledby="h-collab-home">
+ <div class="wrap">
+  <div class="band-head">
+   <h2 id="h-collab-home">Are you a scientist, PhD student, or lab? Help define the tracks.</h2>
+   <p>We do not pretend one person can be a superconductivity theorist, magnetics physicist, battery electrochemist, solar researcher, and catalysis specialist all at once. Matter for Humanity provides the SHA-256 verification engine and public donor pool &mdash; we need domain collaborators to define the physics honestly.</p>
+  </div>
+  <div class="grid-3">
+   <article class="card">
+    <span class="badge badge-pilot">Pilot Track #2</span>
+    <h3>Co-lead Rare-Earth-Free Magnets</h3>
+    <p class="muted">Our 2-atom <code>L1<sub>0</sub>-FeNi</code> tetrataenite calibration dry-run is live for testing. Help us validate a spin-orbit coupling MAE recipe and permanent-magnet kill gates before promoting Track #2 to active donor jobs.</p>
+    <div class="action-row" style="margin-top:auto">
+     <a class="btn btn-sm btn-primary" href="/tracks/clean-magnets/">Inspect Clean Magnets Pilot</a>
+    </div>
+   </article>
+   <article class="card">
+    <span class="badge badge-draft">3 Open Drafts</span>
+    <h3>Adopt Batteries, Solar, or Catalysts</h3>
+    <p class="muted">Inspect our draft target figures of merit, explicit bulk-PBE physics gaps (DFT+U, HSE06/GW, surface slabs), and calibration dry-runs (<code>alpha-NaFeO<sub>2</sub></code>, <code>Si</code>, <code>Pt</code>) &mdash; tell us what to fix or adopt a track.</p>
+    <div class="action-row" style="margin-top:auto">
+     <a class="btn btn-sm btn-primary" href="/collaborate/">See Open Track Lead Roles</a>
+    </div>
+   </article>
+   <article class="card">
+    <span class="badge badge-active">Open Peer Critique</span>
+    <h3>Tear apart any draft gate or dry-run</h3>
+    <p class="muted">Blunt, quantitative critique makes the science stronger. Every track page includes 1-click feedback links to challenge pseudopotentials, k-meshes, kill-gate thresholds, or benchmark crystal choices.</p>
+    <div class="action-row" style="margin-top:auto">
+     <a class="btn btn-sm btn-primary" href="{DEFINE_TRACK_URL}" target="_blank" rel="noopener">Submit Track / Dry-Run Feedback</a>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
 '''
     return shell(
         'Matter for Humanity — Open Materials Compute Commons',
-        'Donate spare Google AI Pro/Ultra Colab units or CPU time to independently verify open Quantum ESPRESSO materials science across superconductors, batteries, climate catalysts, clean magnets, and clean solar. Zero breakthroughs claimed; public-benefit licensing.',
+        'Donate spare Google AI Pro/Ultra Colab units or CPU time to independently verify open Quantum ESPRESSO materials science, or collaborate to define kill gates and dry-run benchmarks across superconductors, clean magnets, batteries, clean solar, and climate catalysts.',
         '/',
         'home',
         body,
@@ -513,10 +624,14 @@ def build_tracks_index(tracks_doc, board_doc):
     cards = []
     for t in tracks_doc['tracks']:
         tot, open_n, conf = track_stats(board_doc, t['id'])
-        badge_cls = 'badge badge-active' if tot > 0 else 'badge'
-        badge_txt = f'Active &middot; {open_n} open runs' if open_n > 0 else (f'Active &middot; {conf} confirmed' if tot > 0 else 'Accepting proposals')
+        badge_cls, badge_txt = maturity_badge(t, tot, open_n, conf)
         ico = TRACK_ICONS.get(t['id'], '')
         obs = ''.join(f'<span>{H.escape(o)}</span>' for o in t['key_observables'])
+        dr = t.get('dry_run') or {}
+        dr_line = (
+            f'<p class="small"><strong>Calibration benchmark:</strong> <code>{H.escape(dr["id"])}</code> &mdash; {H.escape(dr["material"])} ({H.escape(dr.get("est_colab_minutes", ""))}).</p>'
+            if dr else ''
+        )
         cards.append(f'''
 <article class="card">
  <div class="track-top">
@@ -525,21 +640,26 @@ def build_tracks_index(tracks_doc, board_doc):
  </div>
  <h3><a href="/tracks/{H.escape(t["id"])}/" style="text-decoration:none">{H.escape(t["name"])}</a></h3>
  <p class="muted">{H.escape(t["why_humanity"])}</p>
- <p class="small"><strong>Quantum ESPRESSO computes:</strong> {H.escape(t["what_qe_computes"])}</p>
+ {dr_line}
+ <p class="small"><strong>Seeking support:</strong> {H.escape(t.get("seeking_help", ""))}</p>
  <div class="obs-row">{obs}</div>
  <p class="small"><strong>Honest caveat:</strong> {H.escape(t["honest_caveat"])}</p>
  <div class="action-row" style="margin-top:auto;padding-top:.55rem">
-  <a class="btn btn-sm btn-primary" href="/tracks/{H.escape(t["id"])}/">Explore Track</a>
+  <a class="btn btn-sm btn-primary" href="/tracks/{H.escape(t["id"])}/">Goals, Gates &amp; Dry-Run</a>
+  <a class="btn btn-sm" href="{define_track_url(t["id"], "review draft gates & dry-run")}" target="_blank" rel="noopener">Give Feedback / Co-Lead</a>
   <a class="btn btn-sm" href="/donate/?track={H.escape(t["id"])}">Donate</a>
-  <a class="btn btn-sm" href="{propose_url_for(t["id"])}" target="_blank" rel="noopener">Propose Job</a>
  </div>
 </article>''')
     body = f'''
 <section class="page-head">
  <div class="wrap">
-  <p class="kicker">5 humanitarian &amp; environmental tracks &middot; Published crystals only</p>
-  <h1>Materials research tracks</h1>
-  <p class="hero-lead">Every track uses the same transparent infrastructure: pre-registered pass/fail rules, SHA-256-pinned Quantum ESPRESSO recipes (<code>run.py</code> for electron-phonon coupling and <code>run_property.py</code> for general SCF/NSCF/DOS/magnetism/band-gap benchmarks), and Two-Independent-Donors confirmation.</p>
+  <p class="kicker">1 active flagship &middot; 1 pilot dry-run &middot; 3 open drafts seeking Domain Track Leads</p>
+  <h1>Materials research tracks &amp; open dry-runs</h1>
+  <p class="hero-lead">Radical transparency on where each track actually stands: <strong>Superconductors (RT Lab)</strong> runs 6 active jobs against reconciled kill gates; <strong>Clean Magnets</strong> is our pilot calibration track; and <strong>Batteries</strong>, <strong>Climate Catalysts</strong>, and <strong>Clean Solar</strong> publish honest draft goals, physics gaps, and runnable dry-runs inviting domain scientists to shape and lead them.</p>
+  <div class="hero-cta">
+   <a class="btn btn-primary" href="/collaborate/">See Open Track Lead Roles &amp; Dry-Run Matrix</a>
+   <a class="btn" href="{DEFINE_TRACK_URL}" target="_blank" rel="noopener">Critique Draft Gates or Adopt a Track</a>
+  </div>
  </div>
 </section>
 <section class="band">
@@ -549,8 +669,8 @@ def build_tracks_index(tracks_doc, board_doc):
 </section>
 '''
     return shell(
-        'Research Tracks — Matter for Humanity',
-        'Explore all 5 humanitarian and environmental materials research tracks powered by open Quantum ESPRESSO donor compute: superconductors, batteries, climate catalysts, clean magnets, and clean solar.',
+        'Research Tracks & Dry-Runs — Matter for Humanity',
+        'Inspect all 5 Matter for Humanity research tracks, draft kill gates, honest physics gaps, and calibration dry-run benchmarks. Seeking domain Track Leads and peer feedback.',
         '/tracks/',
         'tracks',
         body,
@@ -560,8 +680,7 @@ def build_tracks_index(tracks_doc, board_doc):
 def build_track_detail(track, tracks_doc, board_doc):
     tid = track['id']
     tot, open_n, conf = track_stats(board_doc, tid)
-    badge_cls = 'badge badge-active' if tot > 0 else 'badge'
-    badge_txt = f'Active flagship track &middot; {open_n} open runs' if tot > 0 else 'Accepting published proposals &middot; QE property recipe live'
+    badge_cls, badge_txt = maturity_badge(track, tot, open_n, conf)
     obs = ''.join(f'<span>{H.escape(o)}</span>' for o in track['key_observables'])
     recipes = ', '.join(track['recipes'])
     other_links = ''.join(
@@ -569,12 +688,111 @@ def build_track_detail(track, tracks_doc, board_doc):
         for o in tracks_doc['tracks']
     )
 
+    # Target figures of merit cards
+    goal_cards = ''.join(
+        f'<article class="card"><h3>{H.escape(g["metric"])}</h3>'
+        f'<p><strong>Target:</strong> <code>{H.escape(g["target"])}</code></p>'
+        f'<p class="small">{H.escape(g["why"])}</p></article>'
+        for g in track.get('target_goals', [])
+    )
+
+    # Kill gates (in force vs draft seeking review)
+    is_reconciled = track.get('gates_status') == 'reconciled_in_force'
+    gates_badge = (
+        '<span class="badge badge-active">RECONCILED &middot; IN FORCE</span>'
+        if is_reconciled
+        else '<span class="badge badge-draft">DRAFT &middot; SEEKING DOMAIN REVIEW</span>'
+    )
+    gate_rows = []
+    for g in track.get('draft_kill_gates', []):
+        gst = g.get('status', 'draft')
+        g_cls = 'badge badge-active' if gst == 'in_force' else ('badge badge-heat' if gst == 'needs_recipe' else 'badge badge-draft')
+        g_lbl = 'in force' if gst == 'in_force' else ('needs new QE recipe' if gst == 'needs_recipe' else 'draft for review')
+        gate_rows.append(
+            f'<li class="gate-row">'
+            f'<span class="gate-step" aria-hidden="true">{int(g["step"])}</span>'
+            f'<div class="gate-main"><h3>{H.escape(g["name"])}</h3>'
+            f'<p>{H.escape(g["rule"])}</p>'
+            f'<p class="small">{H.escape(g.get("notes", ""))}</p></div>'
+            f'<span class="{g_cls}">{g_lbl}</span>'
+            f'</li>'
+        )
+
+    # Physics gaps
+    gap_items = ''.join(f'<li>{H.escape(item)}</li>' for item in track.get('physics_gaps', []))
+
+    # Calibration dry-run block
+    dr = track.get('dry_run') or {}
+    dr_spec = load_dryrun_spec(track)
+    dr_cmd = (
+        f'rtlab-donate {dr["id"]} --local'
+        if tid == 'superconductors'
+        else f'python3 run_property.py {dr.get("spec_path", "")} ./dryrun-out'
+    )
+    dr_github_url = f'{RUNS_REPO}/blob/main/{dr.get("spec_path", "")}'
+    dr_local_json = f'/data/{dr.get("spec_path", "")}' if dr_spec else ''
+    dr_doi = dr.get('doi', '')
+    dr_doi_html = (
+        f'<a href="https://doi.org/{H.escape(dr_doi)}" target="_blank" rel="noopener">{H.escape(dr_doi)}</a>'
+        if dr_doi else H.escape(dr.get('source_ref', ''))
+    )
+    scf_preview_html = ''
+    if dr_spec:
+        scf_txt = preview_property_scf(dr_spec)
+        upf_lines = '\n'.join(f'{fname}: sha256={sha}' for fname, sha in dr_spec.get('upf', {}).items())
+        scf_preview_html = f'''
+   <details class="dryrun-details">
+    <summary>Inspect exact generated Quantum ESPRESSO <code>scf.in</code> &amp; SHA-256 UPF pins</summary>
+    <pre class="code-block"><code>{H.escape(scf_txt)}</code></pre>
+    <p class="small" style="margin-top:.65rem"><strong>Pinned official PSlibrary 1.0.0 PAW pseudopotentials:</strong></p>
+    <pre class="code-block"><code>{H.escape(upf_lines)}</code></pre>
+   </details>'''
+
+    dryrun_section = f'''
+<section class="band band-alt" id="dry-run" aria-labelledby="h-dr">
+ <div class="wrap">
+  <div class="band-head">
+   <h2 id="h-dr">Calibration dry-run benchmark: {H.escape(dr.get("material", ""))}</h2>
+   <p>{"Live known-answer calibration job on the donor board today." if tid == "superconductors" else "Not yet on the active donor board. We publish this complete, SHA-256-UPF-pinned dry-run spec so scientists and volunteers can test timings, inspect every Quantum ESPRESSO input line, and critique it before we promote jobs to active donor runs."}</p>
+  </div>
+  <div class="dryrun-box">
+   <div class="md-head">
+    <div>
+     <span class="badge {"badge-active" if tid == "superconductors" else "badge-pilot"}">{"Live Known-Answer Benchmark" if tid == "superconductors" else "Calibration Dry-Run · Open for Review"}</span>
+     <h3><code>{H.escape(dr.get("id", ""))}</code> &mdash; {H.escape(dr.get("material", ""))}</h3>
+    </div>
+    <span class="badge">{H.escape(dr.get("space_group", ""))}</span>
+   </div>
+   <dl class="dryrun-meta">
+    <div><dt>Measured Reference</dt><dd>{H.escape(dr.get("measured_reference", ""))}</dd></div>
+    <div><dt>Literature Source / DOI</dt><dd>{dr_doi_html}</dd></div>
+    <div><dt>Est. Colab CPU Time</dt><dd>{H.escape(dr.get("est_colab_minutes", ""))}</dd></div>
+   </dl>
+   <p class="muted"><strong>What this dry-run tests:</strong> {H.escape(dr.get("what_it_tests", ""))}</p>
+   <p class="small"><strong>Honest PBE / calibration note:</strong> {H.escape(dr.get("expected_pbe_note", ""))}</p>
+   <div class="cli-strip">
+    <span>Run this calibration locally / Colab:</span>
+    <code id="dr-cmd">{H.escape(dr_cmd)}</code>
+    <button type="button" class="btn btn-sm" data-copy-target="dr-cmd">Copy</button>
+   </div>
+   {scf_preview_html}
+   <div class="action-row">
+    <a class="btn btn-sm btn-primary" href="{define_track_url(tid, f'dry-run timing & review ({dr.get("id", "")})')}" target="_blank" rel="noopener">Report Dry-Run Timing or Critique Inputs</a>
+    <a class="btn btn-sm" href="{define_track_url(tid, 'suggest better benchmark crystal')}" target="_blank" rel="noopener">Suggest a Better Benchmark Crystal</a>
+    <a class="btn btn-sm" href="{dr_github_url}" target="_blank" rel="noopener">View Spec JSON on GitHub</a>
+    {f'<a class="btn btn-sm" href="{H.escape(dr_local_json)}">Download Raw JSON</a>' if dr_local_json else ''}
+   </div>
+  </div>
+ </div>
+</section>
+'''
+
     super_extra = ''
     extra_scripts = ()
     if tid == 'superconductors':
         extra_scripts = ('/assets/wire-sim.js',)
         super_extra = f'''
-<section class="band band-alt" aria-labelledby="h-sim">
+<section class="band" aria-labelledby="h-sim">
  <div class="wrap">
   <div class="band-head">
    <h2 id="h-sim">Why cold is the wall: copper wire vs. a superconductor</h2>
@@ -615,11 +833,15 @@ def build_track_detail(track, tracks_doc, board_doc):
   <p class="kicker"><span class="{badge_cls}" data-track-badge="{H.escape(tid)}">{badge_txt}</span> <span>QE recipes: <code>{H.escape(recipes)}</code></span></p>
   <h1>{H.escape(track["name"])}</h1>
   <p class="hero-lead">{H.escape(track["tagline"])}</p>
-  <div class="hero-cta">
-   <a class="btn btn-primary" href="/donate/?track={H.escape(tid)}">Donate Compute to {H.escape(track["short_name"])}</a>
-   <a class="btn" href="{propose_url_for(tid)}" target="_blank" rel="noopener">Propose a Published Crystal Job</a>
-   {"<a class='btn' href='" + RTLAB_URL + "' target='_blank' rel='noopener'>Full RT Lab Physics Notebook</a>" if tid == "superconductors" else "<a class='btn' href='/board/'>View All Active Board Jobs</a>"}
-  </div>
+  <aside class="collab-strip" aria-label="Call for collaborators and track feedback">
+   <p><strong>Seeking scientific collaborators &amp; peer review:</strong> {H.escape(track.get("seeking_help", ""))}</p>
+   <div class="action-row">
+    <a class="btn btn-sm btn-primary" href="{define_track_url(tid, 'volunteer as Track Lead / Co-Lead')}" target="_blank" rel="noopener">{"Critique Roadmap / Propose Calculation" if tid == "superconductors" else "Volunteer as Track Lead / Co-Lead"}</a>
+    <a class="btn btn-sm" href="{define_track_url(tid, 'critique draft kill gates')}" target="_blank" rel="noopener">Critique Kill Gates &amp; Goals</a>
+    <a class="btn btn-sm" href="#dry-run">Inspect Calibration Dry-Run</a>
+    <a class="btn btn-sm" href="/donate/?track={H.escape(tid)}">Donate Compute</a>
+   </div>
+  </aside>
  </div>
 </section>
 
@@ -631,7 +853,7 @@ def build_track_detail(track, tracks_doc, board_doc):
     <p class="muted">{H.escape(track["why_humanity"])}</p>
    </article>
    <article class="card">
-    <h3>What Quantum ESPRESSO computes</h3>
+    <h3>What Quantum ESPRESSO computes today</h3>
     <p class="muted">{H.escape(track["what_qe_computes"])}</p>
     <div class="obs-row">{obs}</div>
    </article>
@@ -640,19 +862,47 @@ def build_track_detail(track, tracks_doc, board_doc):
     <p class="muted">{H.escape(track["honest_caveat"])}</p>
    </article>
   </div>
-  <div class="cli-strip" style="margin-top:1.15rem">
-   <span>Donate directly to this track from CLI:</span>
-   <code id="track-cli">rtlab-donate auto --track {H.escape(tid)} --max-runs 3 --budget-units 0.5</code>
-   <button type="button" class="btn btn-sm" data-copy-target="track-cli">Copy</button>
+ </div>
+</section>
+
+<section class="band band-alt" id="goals" aria-labelledby="h-goals">
+ <div class="wrap">
+  <div class="band-head">
+   <h2 id="h-goals">Research goals: what we are looking for</h2>
+   <p>Concrete physical figures of merit that separate genuinely useful materials from uninteresting crystals. Think these targets are off or incomplete? Tell us directly.</p>
+  </div>
+  <div class="grid-2">{goal_cards}</div>
+ </div>
+</section>
+
+<section class="band" id="gates" aria-labelledby="h-gates">
+ <div class="wrap">
+  <div class="band-head">
+   <div>
+    {gates_badge}
+    <h2 id="h-gates" style="margin-top:.45rem">Screening kill gates ({len(track.get("draft_kill_gates", []))} stages)</h2>
+   </div>
+   <p>{"These 6 criteria_rule gates are reconciled with RT Lab's public bench-policy.json and score_cells.py. Passing all 6 only earns a harder calculation — never a superconductor claim." if is_reconciled else "Draft screening criteria posted openly for blunt domain critique. We will NOT launch large donor sweeps in this track until qualified scientists review and refine these gates."}</p>
+  </div>
+  <ol class="gate-list">{"".join(gate_rows)}</ol>
+  <div class="card" style="margin-top:1.15rem">
+   <h3>Honest physics gaps: what bulk Quantum ESPRESSO cannot do yet</h3>
+   <ul class="gap-list">{gap_items}</ul>
+   <div class="action-row" style="margin-top:.85rem">
+    <a class="btn btn-sm btn-primary" href="{define_track_url(tid, 'critique draft kill gates')}" target="_blank" rel="noopener">Critique or Tighten These Gates</a>
+    <a class="btn btn-sm" href="{define_track_url(tid, 'propose missing QE recipe')}" target="_blank" rel="noopener">Propose a Missing QE Recipe</a>
+    <a class="btn btn-sm" href="{propose_url_for(tid)}" target="_blank" rel="noopener">Propose a Published Crystal Job</a>
+   </div>
   </div>
  </div>
 </section>
+{dryrun_section}
 {super_extra}
 <section class="band" id="track-board" aria-labelledby="h-tb">
  <div class="wrap">
   <div class="band-head">
-   <h2 id="h-tb">Live jobs in {H.escape(track["short_name"])}</h2>
-   <p>Synced live from <code>board.json</code> in <code>craigm26/rtlab-runs</code>. Every result requires two independent donor accounts agreeing within pre-registered tolerances before it is marked confirmed.</p>
+   <h2 id="h-tb">Live active jobs in {H.escape(track["short_name"])}</h2>
+   <p>Synced live from <code>board.json</code> in <code>craigm26/rtlab-runs</code>. Every active job requires two independent donor accounts agreeing within pre-registered tolerances before it is marked confirmed.</p>
   </div>
   <ul class="job-grid" id="track-job-list" data-fixed-track="{H.escape(tid)}"></ul>
  </div>
@@ -660,11 +910,138 @@ def build_track_detail(track, tracks_doc, board_doc):
 '''
     return shell(
         f'{track["name"]} — Matter for Humanity',
-        f'{track["tagline"]} Open Quantum ESPRESSO verification track on Matter for Humanity. Published crystals only; zero breakthroughs claimed.',
+        f'{track["tagline"]} Inspect research goals, draft kill gates, honest physics gaps, and calibration dry-run benchmarks on Matter for Humanity.',
         f'/tracks/{tid}/',
         'tracks',
         body,
         extra_scripts=extra_scripts,
+    )
+
+
+def build_collaborate(tracks_doc, board_doc):
+    matrix_rows = []
+    dryrun_rows = []
+    for t in tracks_doc['tracks']:
+        tid = t['id']
+        tot, open_n, conf = track_stats(board_doc, tid)
+        b_cls, b_txt = maturity_badge(t, tot, open_n, conf)
+        dr = t.get('dry_run') or {}
+        gaps = t.get('physics_gaps') or []
+        top_gap = gaps[0] if gaps else ''
+        matrix_rows.append(
+            f'<tr>'
+            f'<td><strong><a href="/tracks/{H.escape(tid)}/">{H.escape(t["name"])}</a></strong></td>'
+            f'<td><span class="{b_cls}">{b_txt}</span></td>'
+            f'<td><code>{H.escape(dr.get("id", ""))}</code><br><span class="small">{H.escape(dr.get("material", ""))}</span></td>'
+            f'<td class="small">{H.escape(top_gap)}</td>'
+            f'<td><a class="btn btn-sm" href="{define_track_url(tid, "track collaboration & review")}" target="_blank" rel="noopener">Review / Co-Lead</a></td>'
+            f'</tr>'
+        )
+        if tid != 'superconductors' and dr:
+            dryrun_rows.append(
+                f'<tr>'
+                f'<td><strong><a href="/tracks/{H.escape(tid)}/#dry-run">{H.escape(t["short_name"])}</a></strong></td>'
+                f'<td><code>{H.escape(dr["id"])}</code><br><span class="small">{H.escape(dr["material"])}</span></td>'
+                f'<td class="small">{H.escape(dr.get("measured_reference", ""))}</td>'
+                f'<td><code>python3 run_property.py {H.escape(dr.get("spec_path", ""))} ./dryrun-out</code></td>'
+                f'<td><a class="btn btn-sm btn-primary" href="{define_track_url(tid, f"dry-run test ({dr["id"]})")}" target="_blank" rel="noopener">Post Feedback</a></td>'
+                f'</tr>'
+            )
+
+    body = f'''
+<section class="page-head">
+ <div class="wrap">
+  <p class="kicker">Open scientific collaboration &middot; Seeking Domain Track Leads &middot; Radical honesty</p>
+  <h1>Help define the science behind Matter for Humanity</h1>
+  <p class="hero-lead">We already have an open SHA-256 verification engine, automated judge, and volunteer compute pool running live for <strong>Room-Temperature Superconductors (RT Lab)</strong>. Rather than guessing outside our expertise, we are inviting computational physicists, materials scientists, PhD students, and partner labs to <strong>critique our draft kill gates, run calibration dry-runs, and co-lead or adopt the other four tracks</strong>.</p>
+  <div class="hero-cta">
+   <a class="btn btn-primary" href="{DEFINE_TRACK_URL}" target="_blank" rel="noopener">Open Track Feedback / Track Lead Form</a>
+   <a class="btn" href="/tracks/clean-magnets/">Inspect Clean Magnets Pilot Track (#2)</a>
+   <a class="btn" href="/partners/">University &amp; HPC Cluster Guide</a>
+  </div>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="h-matrix">
+ <div class="wrap">
+  <div class="band-head">
+   <h2 id="h-matrix">Honest maturity matrix across all 5 tracks</h2>
+   <p>Every track states plainly what is live today, what is only a calibration dry-run, and which missing physics recipes we need domain scientists to help design.</p>
+  </div>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>Track</th><th>Current Status</th><th>Calibration Benchmark</th><th>Primary Missing Physics / Next Step</th><th>Contribute</th></tr></thead>
+    <tbody>{"".join(matrix_rows)}</tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section class="band band-alt" aria-labelledby="h-ways">
+ <div class="wrap">
+  <div class="band-head">
+   <h2 id="h-ways">Four high-impact ways to collaborate right now</h2>
+   <p>Every piece of feedback goes into public GitHub records under CC BY 4.0 / MIT. Credit is given transparently by name, institution, or anonymously &mdash; your choice.</p>
+  </div>
+  <div class="grid-2">
+   <article class="card">
+    <span class="badge badge-pilot">Highest Impact</span>
+    <h3>1. Adopt or co-lead a materials track</h3>
+    <p class="muted">Own the scientific rigor for <strong>Clean Magnets</strong> (pilot #2), <strong>Batteries</strong>, <strong>Clean Solar</strong>, or <strong>Climate Catalysts</strong>: define kill gates, select published calibration crystals, and review donor job proposals while Matter for Humanity handles verification CI, dropbox hosting, and volunteer compute.</p>
+    <div class="action-row" style="margin-top:auto">
+     <a class="btn btn-sm btn-primary" href="{define_track_url("clean-magnets", "volunteer as Track Lead / Co-Lead")}" target="_blank" rel="noopener">Volunteer as Track Lead / Co-Lead</a>
+    </div>
+   </article>
+   <article class="card">
+    <span class="badge badge-draft">Domain Peer Review</span>
+    <h3>2. Tear apart our draft kill gates</h3>
+    <p class="muted">Tell us where our draft thresholds, pseudopotentials, functionals, or k-meshes are naive. For example: what Hubbard <em>U</em> convention should we standardize for Na-ion cathodes? Which spin-orbit MAE protocol works best for <code>L1<sub>0</sub>-FeNi</code>?</p>
+    <div class="action-row" style="margin-top:auto">
+     <a class="btn btn-sm btn-primary" href="{DEFINE_TRACK_URL}" target="_blank" rel="noopener">Critique Draft Kill Gates</a>
+    </div>
+   </article>
+   <article class="card">
+    <span class="badge badge-active">Hands-On Testing</span>
+    <h3>3. Test a calibration dry-run &amp; report timings</h3>
+    <p class="muted">Run any of our 4 SHA-256-UPF-pinned dry-run benchmarks in <code>dryruns/</code> on Colab CPU or local Quantum ESPRESSO 7.4 and post your wall time, convergence notes, and output numbers so we can promote calibrated jobs to <code>jobs/</code>.</p>
+    <div class="action-row" style="margin-top:auto">
+     <a class="btn btn-sm btn-primary" href="#dryrun-table">Jump to All 4 Dry-Run Benchmarks</a>
+    </div>
+   </article>
+   <article class="card">
+    <span class="badge">Code &amp; HPC</span>
+    <h3>4. Contribute a new QE recipe or HPC partner runs</h3>
+    <p class="muted">Help extend <code>run_property.py</code> with verified recipes for spin-orbit MAE (<code>lspinorb=.true.</code>), DFT+U (<code>HUBBARD</code>), band paths (<code>bands.x</code>), or partner-HPC surface slabs / HSE06 / EPW / SSCHA.</p>
+    <div class="action-row" style="margin-top:auto">
+     <a class="btn btn-sm btn-primary" href="{RUNS_REPO}/tree/main/dryruns" target="_blank" rel="noopener">Browse dryruns/ on GitHub</a>
+     <a class="btn btn-sm" href="{CRITIQUE_URL}" target="_blank" rel="noopener">File a Scientific Critique</a>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="dryrun-table" aria-labelledby="h-drt">
+ <div class="wrap">
+  <div class="band-head">
+   <h2 id="h-drt">All 4 calibration dry-run benchmarks (open for testing)</h2>
+   <p>Every dry-run spec uses published crystal structures and SHA-256-verified official Quantum ESPRESSO PSlibrary 1.0.0 PAW pseudopotentials. Clone <code>craigm26/rtlab-runs</code>, run one command, and share your findings.</p>
+  </div>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>Track</th><th>Dry-Run Benchmark</th><th>Measured Reference</th><th>Run Locally / Colab</th><th>Feedback</th></tr></thead>
+    <tbody>{"".join(dryrun_rows)}</tbody>
+   </table>
+  </div>
+ </div>
+</section>
+'''
+    return shell(
+        'Collaborate & Define Tracks — Matter for Humanity',
+        'Help define kill gates, test calibration dry-run benchmarks, or co-lead Clean Magnets, Batteries, Clean Solar, and Climate Catalysts on Matter for Humanity.',
+        '/collaborate/',
+        'collaborate',
+        body,
     )
 
 
@@ -871,12 +1248,12 @@ def build_mission():
 
 def build_llms(tracks_doc):
     tlines = '\n'.join(
-        f'- `{t["id"]}` ({t["name"]}, status: {t["status"]}, recipes: {", ".join(t["recipes"])}): {t["tagline"]} Caveat: {t["honest_caveat"]}'
+        f'- `{t["id"]}` ({t["name"]}, maturity: {t.get("maturity_label", t["status"])}, dry-run: {(t.get("dry_run") or {}).get("id", "none")}, recipes: {", ".join(t["recipes"])}): {t["tagline"]} Seeking: {t.get("seeking_help", "")} Caveat: {t["honest_caveat"]}'
         for t in tracks_doc['tracks']
     )
     return f'''# Matter for Humanity ({ORIGIN})
 
-> Open materials compute commons powered by spare cloud CPU credits (including expiring Google AI Pro / Ultra Colab units), volunteer hardware, and partner HPC clusters — dedicated to benefiting humanity. Flagship active track: RT Lab (room-temperature superconductivity at 293 K and 1 bar).
+> Open materials compute commons powered by spare cloud CPU credits (including expiring Google AI Pro / Ultra Colab units), volunteer hardware, and partner HPC clusters — dedicated to benefiting humanity. Flagship active track: RT Lab (room-temperature superconductivity at 293 K and 1 bar). Clean Magnets is our pilot calibration track (`feni-l10-dryrun`), and Batteries, Clean Solar, and Climate Catalysts publish draft kill gates, honest physics gaps, and calibration dry-runs seeking Domain Track Leads.
 
 {MISSION_STATEMENT}
 
@@ -885,25 +1262,27 @@ def build_llms(tracks_doc):
 
 ## Pages
 - Home & 5-track mission selector: {ORIGIN}/
+- Collaborate, Track Lead roles & dry-run calibration matrix: {ORIGIN}/collaborate/
 - Donate spare compute (Colab 1-click, `rtlab-donate` CLI, Docker): {ORIGIN}/donate/
-- All research tracks: {ORIGIN}/tracks/
+- All research tracks (with draft goals, kill gates, physics gaps & dry-run QE inputs): {ORIGIN}/tracks/
 - Live multi-track verification board: {ORIGIN}/board/
 - University & HPC partner playbook: {ORIGIN}/partners/
 - Scientific honesty & public-benefit charter: {ORIGIN}/mission/
 - Flagship RT Lab interactive physics notebook & 27,187-spectrum Atlas: {RTLAB_URL}
 
 ## Compute & Verification Infrastructure
-- Public runs repo (runners `run.py` + `run_property.py`, verifier `judge.py`, intake CI): {RUNS_REPO}
+- Public runs repo (runners `run.py` + `run_property.py`, verifier `judge.py`, `dryruns/`, intake CI): {RUNS_REPO}
 - Live board JSON: https://raw.githubusercontent.com/craigm26/rtlab-runs/main/board.json
 - 1-click Colab Auto-Donor notebook: {AUTO_DONOR_URL}
 - Upload dropbox: {DROPBOX_URL}
+- Track feedback / dry-run review / Track Lead form: {DEFINE_TRACK_URL}
 - Propose a published crystal job: {PROPOSE_URL}
 - Agents: draft proposals and critiques for human review; never submit unattended; published crystals only.
 '''
 
 
 def build_sitemap(tracks_doc):
-    urls = ['/', '/donate/', '/tracks/', '/board/', '/partners/', '/mission/']
+    urls = ['/', '/collaborate/', '/donate/', '/tracks/', '/board/', '/partners/', '/mission/']
     for t in tracks_doc['tracks']:
         urls.append(f'/tracks/{t["id"]}/')
     entries = '\n'.join(f'  <url><loc>{ORIGIN}{u}</loc></url>' for u in urls)
@@ -919,6 +1298,7 @@ def generate_all():
     tracks_doc, board_doc, _ = load_data()
     out = {
         'index.html': build_home(tracks_doc, board_doc),
+        'collaborate/index.html': build_collaborate(tracks_doc, board_doc),
         'donate/index.html': build_donate(tracks_doc),
         'tracks/index.html': build_tracks_index(tracks_doc, board_doc),
         'board/index.html': build_board(tracks_doc),

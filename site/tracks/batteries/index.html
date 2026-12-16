@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cobalt-Free &amp; Solid-State Batteries — Matter for Humanity</title>
-<meta name="description" content="Safer, earth-abundant sodium-ion and iron-based grid storage without cobalt mining bottlenecks. Open Quantum ESPRESSO verification track on Matter for Humanity. Published crystals only; zero breakthroughs claimed.">
+<meta name="description" content="Safer, earth-abundant sodium-ion and iron-based grid storage without cobalt mining bottlenecks. Inspect research goals, draft kill gates, honest physics gaps, and calibration dry-run benchmarks on Matter for Humanity.">
 <link rel="canonical" href="https://matterforhumanity.org/tracks/batteries/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Matter for Humanity">
 <meta property="og:title" content="Cobalt-Free &amp; Solid-State Batteries — Matter for Humanity">
-<meta property="og:description" content="Safer, earth-abundant sodium-ion and iron-based grid storage without cobalt mining bottlenecks. Open Quantum ESPRESSO verification track on Matter for Humanity. Published crystals only; zero breakthroughs claimed.">
+<meta property="og:description" content="Safer, earth-abundant sodium-ion and iron-based grid storage without cobalt mining bottlenecks. Inspect research goals, draft kill gates, honest physics gaps, and calibration dry-run benchmarks on Matter for Humanity.">
 <meta property="og:url" content="https://matterforhumanity.org/tracks/batteries/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Cobalt-Free &amp; Solid-State Batteries — Matter for Humanity">
-<meta name="twitter:description" content="Safer, earth-abundant sodium-ion and iron-based grid storage without cobalt mining bottlenecks. Open Quantum ESPRESSO verification track on Matter for Humanity. Published crystals only; zero breakthroughs claimed.">
+<meta name="twitter:description" content="Safer, earth-abundant sodium-ion and iron-based grid storage without cobalt mining bottlenecks. Inspect research goals, draft kill gates, honest physics gaps, and calibration dry-run benchmarks on Matter for Humanity.">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/AlegreyaSans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/AlegreyaSans-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -30,7 +30,7 @@
    <span class="brand-text"><b>Matter for Humanity</b><span>Open Materials Compute Commons</span></span>
   </a>
   <nav class="nav" aria-label="Primary navigation">
-   <a href="/tracks/" aria-current="page">Tracks</a><a href="/donate/">Donate Compute</a><a href="/board/">Live Board</a><a href="/partners/">Partner Labs</a><a href="/mission/">Mission</a><a class="nav-cta" href="/donate/">Donate a Run</a>
+   <a href="/tracks/" aria-current="page">Tracks</a><a href="/collaborate/">Collaborate</a><a href="/donate/">Donate Compute</a><a href="/board/">Live Board</a><a href="/partners/">Partner Labs</a><a href="/mission/">Mission</a><a class="nav-cta" href="/donate/">Donate a Run</a>
   </nav>
  </div>
 </header>
@@ -39,14 +39,18 @@
 <section class="page-head">
  <div class="wrap">
   <div class="filter-group" style="margin-bottom:1rem" aria-label="Switch research track"><a class="pill" href="/tracks/superconductors/" aria-pressed="false" style="text-decoration:none">Superconductors</a><a class="pill" href="/tracks/batteries/" aria-pressed="true" style="text-decoration:none">Batteries</a><a class="pill" href="/tracks/climate-catalysts/" aria-pressed="false" style="text-decoration:none">Climate Catalysts</a><a class="pill" href="/tracks/clean-magnets/" aria-pressed="false" style="text-decoration:none">Clean Magnets</a><a class="pill" href="/tracks/clean-solar/" aria-pressed="false" style="text-decoration:none">Clean Solar</a></div>
-  <p class="kicker"><span class="badge" data-track-badge="batteries">Accepting published proposals &middot; QE property recipe live</span> <span>QE recipes: <code>property, crystal</code></span></p>
+  <p class="kicker"><span class="badge badge-draft" data-track-badge="batteries">Open Draft · Seeking Track Lead</span> <span>QE recipes: <code>property, crystal</code></span></p>
   <h1>Cobalt-Free &amp; Solid-State Batteries</h1>
   <p class="hero-lead">Safer, earth-abundant sodium-ion and iron-based grid storage without cobalt mining bottlenecks.</p>
-  <div class="hero-cta">
-   <a class="btn btn-primary" href="/donate/?track=batteries">Donate Compute to Batteries</a>
-   <a class="btn" href="https://github.com/craigm26/rtlab-runs/issues/new?template=propose-job.yml&title=Job+proposal%3A+%5Bbatteries%5D+" target="_blank" rel="noopener">Propose a Published Crystal Job</a>
-   <a class='btn' href='/board/'>View All Active Board Jobs</a>
-  </div>
+  <aside class="collab-strip" aria-label="Call for collaborators and track feedback">
+   <p><strong>Seeking scientific collaborators &amp; peer review:</strong> Seeking a computational battery electrochemist or lab group to adopt this track: standardize Hubbard U (DFT+U) parameters, paired charged/discharged cathode voltage workflows, and realistic volume-change / stability gates.</p>
+   <div class="action-row">
+    <a class="btn btn-sm btn-primary" href="https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml&title=Track+feedback+%5Bbatteries%5D%3A+volunteer+as+Track+Lead+%2F+Co-Lead" target="_blank" rel="noopener">Volunteer as Track Lead / Co-Lead</a>
+    <a class="btn btn-sm" href="https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml&title=Track+feedback+%5Bbatteries%5D%3A+critique+draft+kill+gates" target="_blank" rel="noopener">Critique Kill Gates &amp; Goals</a>
+    <a class="btn btn-sm" href="#dry-run">Inspect Calibration Dry-Run</a>
+    <a class="btn btn-sm" href="/donate/?track=batteries">Donate Compute</a>
+   </div>
+  </aside>
  </div>
 </section>
 
@@ -58,28 +62,127 @@
     <p class="muted">Affordable, fire-resistant energy storage is essential to pair solar and wind power with round-the-clock electricity grids and electric transport without relying on scarce or ethically fraught cobalt supply chains.</p>
    </article>
    <article class="card">
-    <h3>What Quantum ESPRESSO computes</h3>
-    <p class="muted">Total energies, hydrostatic stress, spin-polarized electronic structure, and density of states (property recipe) on published sodium-ion cathodes, iron-phosphate frameworks, and solid electrolytes.</p>
+    <h3>What Quantum ESPRESSO computes today</h3>
+    <p class="muted">Total energies, hydrostatic stress, spin-polarized electronic structure, and density of states (run_property.py) on published sodium-ion cathodes, iron-phosphate frameworks, and solid electrolytes.</p>
     <div class="obs-row"><span>total_energy_ry</span><span>pressure_kbar</span><span>tot_mag_bohr</span><span>band_gap_ev</span></div>
    </article>
    <article class="card">
     <h3>Honest scientific caveat</h3>
-    <p class="muted">Zero-kelvin DFT energies and bulk electronic structure are baseline screening benchmarks; practical batteries depend heavily on electrolyte interfaces, dendrite growth, and synthesis.</p>
+    <p class="muted">Plain PBE misses transition-metal cathode redox voltages by ~0.5-1.0 V (DFT+U is required), and static 0 K bulk energies cannot predict electrolyte interfaces, dendrite growth, or cycling degradation.</p>
    </article>
-  </div>
-  <div class="cli-strip" style="margin-top:1.15rem">
-   <span>Donate directly to this track from CLI:</span>
-   <code id="track-cli">rtlab-donate auto --track batteries --max-runs 3 --budget-units 0.5</code>
-   <button type="button" class="btn btn-sm" data-copy-target="track-cli">Copy</button>
   </div>
  </div>
 </section>
 
+<section class="band band-alt" id="goals" aria-labelledby="h-goals">
+ <div class="wrap">
+  <div class="band-head">
+   <h2 id="h-goals">Research goals: what we are looking for</h2>
+   <p>Concrete physical figures of merit that separate genuinely useful materials from uninteresting crystals. Think these targets are off or incomplete? Tell us directly.</p>
+  </div>
+  <div class="grid-2"><article class="card"><h3>Average intercalation voltage (cathodes)</h3><p><strong>Target:</strong> <code>3.0 - 4.2 V vs Na/Na+ (or Li/Li+)</code></p><p class="small">High energy density while staying inside the liquid/solid electrolyte electrochemical stability window.</p></article><article class="card"><h3>Cycling volume change (Delta V / V)</h3><p><strong>Target:</strong> <code>&lt; 5 - 8% between charged and discharged phases</code></p><p class="small">Large volume swings crack cathode particles and destroy long-term cycle life.</p></article><article class="card"><h3>Solid-electrolyte stability &amp; migration barrier</h3><p><strong>Target:</strong> <code>Band gap &gt; 3.5 eV, stable vs alkali metal, Ea &lt; 0.35 eV</code></p><p class="small">Prevents electronic leakage and enables fast room-temperature ion conduction without flammable liquid solvents.</p></article><article class="card"><h3>Supply-chain abundance</h3><p><strong>Target:</strong> <code>Zero cobalt (Co); favor Na, Fe, Mn, P, Si, S, O, Al</code></p><p class="small">Enables terawatt-hour grid storage without ethical or critical-mineral bottlenecks.</p></article></div>
+ </div>
+</section>
+
+<section class="band" id="gates" aria-labelledby="h-gates">
+ <div class="wrap">
+  <div class="band-head">
+   <div>
+    <span class="badge badge-draft">DRAFT &middot; SEEKING DOMAIN REVIEW</span>
+    <h2 id="h-gates" style="margin-top:.45rem">Screening kill gates (5 stages)</h2>
+   </div>
+   <p>Draft screening criteria posted openly for blunt domain critique. We will NOT launch large donor sweeps in this track until qualified scientists review and refine these gates.</p>
+  </div>
+  <ol class="gate-list"><li class="gate-row"><span class="gate-step" aria-hidden="true">0</span><div class="gate-main"><h3>cobalt_free_published</h3><p>Published crystal structure with zero Co and earth-abundant framework</p><p class="small">Prioritizes Na-ion and Fe/Mn-based chemistries.</p></div><span class="badge badge-draft">draft for review</span></li><li class="gate-row"><span class="gate-step" aria-hidden="true">1</span><div class="gate-main"><h3>endpoint_stability</h3><p>Both sodiated and desodiated endpoints relaxed (|stress| &lt;= 15 kbar) and near convex hull</p><p class="small">Requires paired endpoint jobs + oxygen-evolution check at high voltage.</p></div><span class="badge badge-draft">draft for review</span></li><li class="gate-row"><span class="gate-step" aria-hidden="true">2</span><div class="gate-main"><h3>volume_swing</h3><p>|Delta V / V| &lt;= 8% across working Na/Li composition range</p><p class="small">Requires vc-relax support in a Track-Lead-reviewed recipe.</p></div><span class="badge badge-draft">draft for review</span></li><li class="gate-row"><span class="gate-step" aria-hidden="true">3</span><div class="gate-main"><h3>dft_u_voltage</h3><p>Paired DFT+U average voltage within 3.0-4.2 V vs Na/Na+ (calibrated against NaFeO2 / LiFePO4)</p><p class="small">Requires adding QE HUBBARD (ortho-atomic) card support to run_property.py.</p></div><span class="badge badge-heat">needs new QE recipe</span></li><li class="gate-row"><span class="gate-step" aria-hidden="true">4</span><div class="gate-main"><h3>ion_transport</h3><p>Electronic gap / polaron check (cathodes) or NEB migration barrier Ea &lt; 0.35 eV (solid electrolytes)</p><p class="small">NEB/AIMD ion mobility exceeds casual Colab CPU and belongs on Partner Lab HPC.</p></div><span class="badge badge-heat">needs new QE recipe</span></li></ol>
+  <div class="card" style="margin-top:1.15rem">
+   <h3>Honest physics gaps: what bulk Quantum ESPRESSO cannot do yet</h3>
+   <ul class="gap-list"><li>run_property.py currently runs plain PBE without Hubbard U (DFT+U), which systematically underestimates Fe/Mn/V oxide cathode voltages by ~0.5-1.0 V.</li><li>Real voltage and volume-change screening requires paired charged + discharged vc-relax calculations with consistent U values and alkali-metal references.</li><li>Solid-electrolyte ionic conductivity needs nudged elastic band (NEB) or molecular dynamics — well beyond a single Colab CPU job.</li></ul>
+   <div class="action-row" style="margin-top:.85rem">
+    <a class="btn btn-sm btn-primary" href="https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml&title=Track+feedback+%5Bbatteries%5D%3A+critique+draft+kill+gates" target="_blank" rel="noopener">Critique or Tighten These Gates</a>
+    <a class="btn btn-sm" href="https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml&title=Track+feedback+%5Bbatteries%5D%3A+propose+missing+QE+recipe" target="_blank" rel="noopener">Propose a Missing QE Recipe</a>
+    <a class="btn btn-sm" href="https://github.com/craigm26/rtlab-runs/issues/new?template=propose-job.yml&title=Job+proposal%3A+%5Bbatteries%5D+" target="_blank" rel="noopener">Propose a Published Crystal Job</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band band-alt" id="dry-run" aria-labelledby="h-dr">
+ <div class="wrap">
+  <div class="band-head">
+   <h2 id="h-dr">Calibration dry-run benchmark: alpha-NaFeO2 (O3 layered sodium-ion cathode)</h2>
+   <p>Not yet on the active donor board. We publish this complete, SHA-256-UPF-pinned dry-run spec so scientists and volunteers can test timings, inspect every Quantum ESPRESSO input line, and critique it before we promote jobs to active donor runs.</p>
+  </div>
+  <div class="dryrun-box">
+   <div class="md-head">
+    <div>
+     <span class="badge badge-pilot">Calibration Dry-Run · Open for Review</span>
+     <h3><code>nafeo2-pbe-dryrun</code> &mdash; alpha-NaFeO2 (O3 layered sodium-ion cathode)</h3>
+    </div>
+    <span class="badge">R-3m (#166, 4 atoms/rhombohedral cell)</span>
+   </div>
+   <dl class="dryrun-meta">
+    <div><dt>Measured Reference</dt><dd>~3.3 V plateau vs Na/Na+ (cobalt-free O3 layered reference cathode)</dd></div>
+    <div><dt>Literature Source / DOI</dt><dd><a href="https://doi.org/10.1016/0025-5408(94)90122-8" target="_blank" rel="noopener">10.1016/0025-5408(94)90122-8</a></dd></div>
+    <div><dt>Est. Colab CPU Time</dt><dd>~8-20 min (unmeasured dry-run estimate)</dd></div>
+   </dl>
+   <p class="muted"><strong>What this dry-run tests:</strong> Verifies spin-polarized Na-Fe-O PAW convergence and timing; anchors community discussion on DFT+U recipe design.</p>
+   <p class="small"><strong>Honest PBE / calibration note:</strong> Plain-PBE spin-polarized baseline testing 4-atom Fe-O convergence and Colab timing ONLY — intentionally posted as a dry-run so battery scientists can specify exact Hubbard U and desodiated endpoint rules.</p>
+   <div class="cli-strip">
+    <span>Run this calibration locally / Colab:</span>
+    <code id="dr-cmd">python3 run_property.py dryruns/nafeo2-pbe-dryrun.json ./dryrun-out</code>
+    <button type="button" class="btn btn-sm" data-copy-target="dr-cmd">Copy</button>
+   </div>
+   
+   <details class="dryrun-details">
+    <summary>Inspect exact generated Quantum ESPRESSO <code>scf.in</code> &amp; SHA-256 UPF pins</summary>
+    <pre class="code-block"><code>&amp;control
+ calculation=&#x27;scf&#x27;, prefix=&#x27;nafeo2&#x27;, pseudo_dir=&#x27;.&#x27;, outdir=&#x27;./tmp&#x27;, tstress=.true., tprnfor=.true.
+/
+&amp;system
+ ibrav=0, nat=4, ntyp=3, ecutwfc=60, ecutrho=480,
+ occupations=&#x27;smearing&#x27;, smearing=&#x27;methfessel-paxton&#x27;, degauss=0.02,
+ nspin=2, starting_magnetization(2)=0.7
+/
+&amp;electrons
+ conv_thr=1.0d-9, mixing_beta=0.3
+/
+ATOMIC_SPECIES
+Na 22.989769 Na.pbe-spn-kjpaw_psl.1.0.0.UPF
+Fe 55.845 Fe.pbe-spn-kjpaw_psl.1.0.0.UPF
+O 15.999 O.pbe-n-kjpaw_psl.1.0.0.UPF
+CELL_PARAMETERS angstrom
+1.51100000 -0.87237626 5.36066667
+0.00000000 1.74475251 5.36066667
+-1.51100000 -0.87237626 5.36066667
+ATOMIC_POSITIONS crystal
+Na 0.00000000 0.00000000 0.00000000
+Fe 0.50000000 0.50000000 0.50000000
+O 0.23300000 0.23300000 0.23300000
+O 0.76700000 0.76700000 0.76700000
+K_POINTS automatic
+8 8 8 0 0 0
+</code></pre>
+    <p class="small" style="margin-top:.65rem"><strong>Pinned official PSlibrary 1.0.0 PAW pseudopotentials:</strong></p>
+    <pre class="code-block"><code>Na.pbe-spn-kjpaw_psl.1.0.0.UPF: sha256=2ef613181778bf298af56327b0ac4ee4c85a8714d7c2967cb3e7e250e3a3404f
+Fe.pbe-spn-kjpaw_psl.1.0.0.UPF: sha256=a8c4ca198bc91c217b6b05670605b6d0c7865e8d36eb0d2154e9c33ba58e279a
+O.pbe-n-kjpaw_psl.1.0.0.UPF: sha256=6d4f573d1f5d8fab1d334ed76fefbac21fdbb2c406af7f85ab8c6aab0e84ccc0</code></pre>
+   </details>
+   <div class="action-row">
+    <a class="btn btn-sm btn-primary" href="https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml&title=Track+feedback+%5Bbatteries%5D%3A+dry-run+timing+%26+review+%28nafeo2-pbe-dryrun%29" target="_blank" rel="noopener">Report Dry-Run Timing or Critique Inputs</a>
+    <a class="btn btn-sm" href="https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml&title=Track+feedback+%5Bbatteries%5D%3A+suggest+better+benchmark+crystal" target="_blank" rel="noopener">Suggest a Better Benchmark Crystal</a>
+    <a class="btn btn-sm" href="https://github.com/craigm26/rtlab-runs/blob/main/dryruns/nafeo2-pbe-dryrun.json" target="_blank" rel="noopener">View Spec JSON on GitHub</a>
+    <a class="btn btn-sm" href="/data/dryruns/nafeo2-pbe-dryrun.json">Download Raw JSON</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+
 <section class="band" id="track-board" aria-labelledby="h-tb">
  <div class="wrap">
   <div class="band-head">
-   <h2 id="h-tb">Live jobs in Batteries</h2>
-   <p>Synced live from <code>board.json</code> in <code>craigm26/rtlab-runs</code>. Every result requires two independent donor accounts agreeing within pre-registered tolerances before it is marked confirmed.</p>
+   <h2 id="h-tb">Live active jobs in Batteries</h2>
+   <p>Synced live from <code>board.json</code> in <code>craigm26/rtlab-runs</code>. Every active job requires two independent donor accounts agreeing within pre-registered tolerances before it is marked confirmed.</p>
   </div>
   <ul class="job-grid" id="track-job-list" data-fixed-track="batteries"></ul>
  </div>
@@ -107,9 +210,10 @@
     <h4>Participate</h4>
     <ul>
      <li><a href="/donate/">Donate Spare Compute</a></li>
+     <li><a href="/collaborate/">Help Define Tracks &amp; Dry-Runs</a></li>
      <li><a href="/board/">Live Verification Board</a></li>
      <li><a href="https://submit.craigmerry.com" target="_blank" rel="noopener" data-dropbox-link>Upload Result (.tgz)</a></li>
-     <li><a href="https://github.com/craigm26/rtlab-runs/issues/new?template=propose-job.yml" target="_blank" rel="noopener">Propose a Published Job</a></li>
+     <li><a href="https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml" target="_blank" rel="noopener">Review Kill Gates / Track Lead</a></li>
      <li><a href="/partners/">University &amp; HPC Partners</a></li>
     </ul>
    </div>

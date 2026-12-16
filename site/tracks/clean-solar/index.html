@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lead-Free Solar &amp; Power Electronics — Matter for Humanity</title>
-<meta name="description" content="Non-toxic tandem photovoltaics and wide-bandgap semiconductors for efficient power conversion. Open Quantum ESPRESSO verification track on Matter for Humanity. Published crystals only; zero breakthroughs claimed.">
+<meta name="description" content="Non-toxic tandem photovoltaics and wide-bandgap semiconductors for efficient power conversion. Inspect research goals, draft kill gates, honest physics gaps, and calibration dry-run benchmarks on Matter for Humanity.">
 <link rel="canonical" href="https://matterforhumanity.org/tracks/clean-solar/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Matter for Humanity">
 <meta property="og:title" content="Lead-Free Solar &amp; Power Electronics — Matter for Humanity">
-<meta property="og:description" content="Non-toxic tandem photovoltaics and wide-bandgap semiconductors for efficient power conversion. Open Quantum ESPRESSO verification track on Matter for Humanity. Published crystals only; zero breakthroughs claimed.">
+<meta property="og:description" content="Non-toxic tandem photovoltaics and wide-bandgap semiconductors for efficient power conversion. Inspect research goals, draft kill gates, honest physics gaps, and calibration dry-run benchmarks on Matter for Humanity.">
 <meta property="og:url" content="https://matterforhumanity.org/tracks/clean-solar/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Lead-Free Solar &amp; Power Electronics — Matter for Humanity">
-<meta name="twitter:description" content="Non-toxic tandem photovoltaics and wide-bandgap semiconductors for efficient power conversion. Open Quantum ESPRESSO verification track on Matter for Humanity. Published crystals only; zero breakthroughs claimed.">
+<meta name="twitter:description" content="Non-toxic tandem photovoltaics and wide-bandgap semiconductors for efficient power conversion. Inspect research goals, draft kill gates, honest physics gaps, and calibration dry-run benchmarks on Matter for Humanity.">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/AlegreyaSans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/AlegreyaSans-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -30,7 +30,7 @@
    <span class="brand-text"><b>Matter for Humanity</b><span>Open Materials Compute Commons</span></span>
   </a>
   <nav class="nav" aria-label="Primary navigation">
-   <a href="/tracks/" aria-current="page">Tracks</a><a href="/donate/">Donate Compute</a><a href="/board/">Live Board</a><a href="/partners/">Partner Labs</a><a href="/mission/">Mission</a><a class="nav-cta" href="/donate/">Donate a Run</a>
+   <a href="/tracks/" aria-current="page">Tracks</a><a href="/collaborate/">Collaborate</a><a href="/donate/">Donate Compute</a><a href="/board/">Live Board</a><a href="/partners/">Partner Labs</a><a href="/mission/">Mission</a><a class="nav-cta" href="/donate/">Donate a Run</a>
   </nav>
  </div>
 </header>
@@ -39,14 +39,18 @@
 <section class="page-head">
  <div class="wrap">
   <div class="filter-group" style="margin-bottom:1rem" aria-label="Switch research track"><a class="pill" href="/tracks/superconductors/" aria-pressed="false" style="text-decoration:none">Superconductors</a><a class="pill" href="/tracks/batteries/" aria-pressed="false" style="text-decoration:none">Batteries</a><a class="pill" href="/tracks/climate-catalysts/" aria-pressed="false" style="text-decoration:none">Climate Catalysts</a><a class="pill" href="/tracks/clean-magnets/" aria-pressed="false" style="text-decoration:none">Clean Magnets</a><a class="pill" href="/tracks/clean-solar/" aria-pressed="true" style="text-decoration:none">Clean Solar</a></div>
-  <p class="kicker"><span class="badge" data-track-badge="clean-solar">Accepting published proposals &middot; QE property recipe live</span> <span>QE recipes: <code>property</code></span></p>
+  <p class="kicker"><span class="badge badge-draft" data-track-badge="clean-solar">Open Draft · Seeking Track Lead</span> <span>QE recipes: <code>property</code></span></p>
   <h1>Lead-Free Solar &amp; Power Electronics</h1>
   <p class="hero-lead">Non-toxic tandem photovoltaics and wide-bandgap semiconductors for efficient power conversion.</p>
-  <div class="hero-cta">
-   <a class="btn btn-primary" href="/donate/?track=clean-solar">Donate Compute to Clean Solar</a>
-   <a class="btn" href="https://github.com/craigm26/rtlab-runs/issues/new?template=propose-job.yml&title=Job+proposal%3A+%5Bclean-solar%5D+" target="_blank" rel="noopener">Propose a Published Crystal Job</a>
-   <a class='btn' href='/board/'>View All Active Board Jobs</a>
-  </div>
+  <aside class="collab-strip" aria-label="Call for collaborators and track feedback">
+   <p><strong>Seeking scientific collaborators &amp; peer review:</strong> Seeking a computational photovoltaics or semiconductor physicist to adopt this track: define band-gap correction workflows (HSE06 / mBJ / GW on partner HPC), direct-vs-indirect band-path checks, and defect-tolerance benchmarks.</p>
+   <div class="action-row">
+    <a class="btn btn-sm btn-primary" href="https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml&title=Track+feedback+%5Bclean-solar%5D%3A+volunteer+as+Track+Lead+%2F+Co-Lead" target="_blank" rel="noopener">Volunteer as Track Lead / Co-Lead</a>
+    <a class="btn btn-sm" href="https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml&title=Track+feedback+%5Bclean-solar%5D%3A+critique+draft+kill+gates" target="_blank" rel="noopener">Critique Kill Gates &amp; Goals</a>
+    <a class="btn btn-sm" href="#dry-run">Inspect Calibration Dry-Run</a>
+    <a class="btn btn-sm" href="/donate/?track=clean-solar">Donate Compute</a>
+   </div>
+  </aside>
  </div>
 </section>
 
@@ -58,28 +62,120 @@
     <p class="muted">Replacing toxic lead in high-efficiency perovskite solar absorbers and improving wide-bandgap power semiconductors can lower clean-electricity costs and cut power-conversion losses across grids and chargers.</p>
    </article>
    <article class="card">
-    <h3>What Quantum ESPRESSO computes</h3>
-    <p class="muted">Kohn-Sham band gaps (eV), electronic density of states, total energies, and cell stress on published lead-free chalcogenide, double-perovskite, and wide-bandgap crystal benchmarks (property recipe).</p>
+    <h3>What Quantum ESPRESSO computes today</h3>
+    <p class="muted">Fixed-occupation Kohn-Sham band gaps (eV), electronic density of states, total energies, and cell stress on published lead-free chalcogenide, double-perovskite, and wide-bandgap crystal benchmarks (run_property.py).</p>
     <div class="obs-row"><span>band_gap_ev</span><span>total_energy_ry</span><span>pressure_kbar</span></div>
    </article>
    <article class="card">
     <h3>Honest scientific caveat</h3>
-    <p class="muted">Standard semilocal DFT (PBE/LDA) systematically underestimates semiconductor band gaps; donated runs verify reproducible DFT baselines rather than final device efficiency.</p>
+    <p class="muted">Standard semilocal DFT (PBE) systematically underestimates semiconductor band gaps by 30-50% (sometimes predicting metallic behavior for real absorbers); donated PBE runs verify reproducible baselines rather than final optical gaps or device efficiency.</p>
    </article>
-  </div>
-  <div class="cli-strip" style="margin-top:1.15rem">
-   <span>Donate directly to this track from CLI:</span>
-   <code id="track-cli">rtlab-donate auto --track clean-solar --max-runs 3 --budget-units 0.5</code>
-   <button type="button" class="btn btn-sm" data-copy-target="track-cli">Copy</button>
   </div>
  </div>
 </section>
 
+<section class="band band-alt" id="goals" aria-labelledby="h-goals">
+ <div class="wrap">
+  <div class="band-head">
+   <h2 id="h-goals">Research goals: what we are looking for</h2>
+   <p>Concrete physical figures of merit that separate genuinely useful materials from uninteresting crystals. Think these targets are off or incomplete? Tell us directly.</p>
+  </div>
+  <div class="grid-2"><article class="card"><h3>Direct optical band gap (PV absorbers)</h3><p><strong>Target:</strong> <code>1.1 - 1.5 eV (single-junction) or 1.7 - 1.9 eV (tandem top cell)</code></p><p class="small">Shockley-Queisser detailed-balance optimum for sunlight harvesting; indirect gaps require thicker films.</p></article><article class="card"><h3>Carrier effective masses (m_e*, m_h*)</h3><p><strong>Target:</strong> <code>&lt; 0.5 m_e along transport directions</code></p><p class="small">Light carriers travel further before recombining, enabling high collection efficiency.</p></article><article class="card"><h3>Non-toxicity &amp; stability</h3><p><strong>Target:</strong> <code>Zero Pb/Cd/As; moisture- &amp; phase-stable (E_hull &lt;= 30 meV/atom)</code></p><p class="small">Avoids toxic lead leakage and rapid humidity degradation seen in halide perovskites.</p></article></div>
+ </div>
+</section>
+
+<section class="band" id="gates" aria-labelledby="h-gates">
+ <div class="wrap">
+  <div class="band-head">
+   <div>
+    <span class="badge badge-draft">DRAFT &middot; SEEKING DOMAIN REVIEW</span>
+    <h2 id="h-gates" style="margin-top:.45rem">Screening kill gates (4 stages)</h2>
+   </div>
+   <p>Draft screening criteria posted openly for blunt domain critique. We will NOT launch large donor sweeps in this track until qualified scientists review and refine these gates.</p>
+  </div>
+  <ol class="gate-list"><li class="gate-row"><span class="gate-step" aria-hidden="true">0</span><div class="gate-main"><h3>nontoxic_published</h3><p>Published crystal structure with zero Pb, Cd, Hg, or Tl</p><p class="small">Focuses on chalcogenide perovskites (e.g. BaZrS3), double perovskites, and abundant wide-bandgap oxides/nitrides.</p></div><span class="badge badge-draft">draft for review</span></li><li class="gate-row"><span class="gate-step" aria-hidden="true">1</span><div class="gate-main"><h3>pbe_baseline_sanity</h3><p>Converged fixed-occupation PBE stress &amp; DOS baseline (explicitly tagged as PBE lower bound)</p><p class="small">Already runnable via run_property.py; must never be confused with experimental optical gap.</p></div><span class="badge badge-draft">draft for review</span></li><li class="gate-row"><span class="gate-step" aria-hidden="true">2</span><div class="gate-main"><h3>hybrid_or_gw_gap</h3><p>HSE06 / mBJ / G0W0 direct band gap in target PV or wide-bandgap window</p><p class="small">Hybrid functional or GW verification requires a Track-Lead-reviewed recipe and likely Partner Lab HPC.</p></div><span class="badge badge-heat">needs new QE recipe</span></li><li class="gate-row"><span class="gate-step" aria-hidden="true">3</span><div class="gate-main"><h3>effective_mass_and_absorption</h3><p>High-symmetry band-path direct gap confirmation + m* &lt; 0.5 m_e + strong band-edge optical absorption</p><p class="small">Requires bands.x k-path + optical matrix elements.</p></div><span class="badge badge-heat">needs new QE recipe</span></li></ol>
+  <div class="card" style="margin-top:1.15rem">
+   <h3>Honest physics gaps: what bulk Quantum ESPRESSO cannot do yet</h3>
+   <ul class="gap-list"><li>Standard PBE systematically underestimates semiconductor band gaps by 30-50%, making plain PBE unsuitable as a final solar-absorber kill gate.</li><li>Distinguishing direct vs indirect gaps and computing carrier effective masses requires high-symmetry k-path band structure calculations (bands.x), not just uniform NSCF grids.</li><li>Defect tolerance (shallow vs deep traps) requires large supercells and hybrid functionals — best tackled with Partner Lab HPC.</li></ul>
+   <div class="action-row" style="margin-top:.85rem">
+    <a class="btn btn-sm btn-primary" href="https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml&title=Track+feedback+%5Bclean-solar%5D%3A+critique+draft+kill+gates" target="_blank" rel="noopener">Critique or Tighten These Gates</a>
+    <a class="btn btn-sm" href="https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml&title=Track+feedback+%5Bclean-solar%5D%3A+propose+missing+QE+recipe" target="_blank" rel="noopener">Propose a Missing QE Recipe</a>
+    <a class="btn btn-sm" href="https://github.com/craigm26/rtlab-runs/issues/new?template=propose-job.yml&title=Job+proposal%3A+%5Bclean-solar%5D+" target="_blank" rel="noopener">Propose a Published Crystal Job</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band band-alt" id="dry-run" aria-labelledby="h-dr">
+ <div class="wrap">
+  <div class="band-head">
+   <h2 id="h-dr">Calibration dry-run benchmark: Si (diamond semiconductor baseline)</h2>
+   <p>Not yet on the active donor board. We publish this complete, SHA-256-UPF-pinned dry-run spec so scientists and volunteers can test timings, inspect every Quantum ESPRESSO input line, and critique it before we promote jobs to active donor runs.</p>
+  </div>
+  <div class="dryrun-box">
+   <div class="md-head">
+    <div>
+     <span class="badge badge-pilot">Calibration Dry-Run · Open for Review</span>
+     <h3><code>si-diamond-dryrun</code> &mdash; Si (diamond semiconductor baseline)</h3>
+    </div>
+    <span class="badge">Fd-3m (#227, 2 atoms/cell)</span>
+   </div>
+   <dl class="dryrun-meta">
+    <div><dt>Measured Reference</dt><dd>1.12 eV measured indirect band gap at room temperature</dd></div>
+    <div><dt>Literature Source / DOI</dt><dd><a href="https://doi.org/10.1063/1.1663501" target="_blank" rel="noopener">10.1063/1.1663501</a></dd></div>
+    <div><dt>Est. Colab CPU Time</dt><dd>~2-5 min (unmeasured dry-run estimate)</dd></div>
+   </dl>
+   <p class="muted"><strong>What this dry-run tests:</strong> Verifies fixed-occupation HOMO/LUMO gap extraction in run_property.py + judge.py before tackling lead-free absorbers like BaZrS3.</p>
+   <p class="small"><strong>Honest PBE / calibration note:</strong> Fast 2-atom calibration dry-run reproducing the classic ~0.6 eV PBE gap — intentionally highlighting PBE band-gap underestimation so PV scientists can define our HSE06/mBJ upgrade path.</p>
+   <div class="cli-strip">
+    <span>Run this calibration locally / Colab:</span>
+    <code id="dr-cmd">python3 run_property.py dryruns/si-diamond-dryrun.json ./dryrun-out</code>
+    <button type="button" class="btn btn-sm" data-copy-target="dr-cmd">Copy</button>
+   </div>
+   
+   <details class="dryrun-details">
+    <summary>Inspect exact generated Quantum ESPRESSO <code>scf.in</code> &amp; SHA-256 UPF pins</summary>
+    <pre class="code-block"><code>&amp;control
+ calculation=&#x27;scf&#x27;, prefix=&#x27;si&#x27;, pseudo_dir=&#x27;.&#x27;, outdir=&#x27;./tmp&#x27;, tstress=.true., tprnfor=.true.
+/
+&amp;system
+ ibrav=0, nat=2, ntyp=1, ecutwfc=50, ecutrho=400,
+ occupations=&#x27;fixed&#x27;, nbnd=8
+/
+&amp;electrons
+ conv_thr=1.0d-9, mixing_beta=0.4
+/
+ATOMIC_SPECIES
+Si 28.085 Si.pbe-n-kjpaw_psl.1.0.0.UPF
+CELL_PARAMETERS angstrom
+0.00000000 2.71550000 2.71550000
+2.71550000 0.00000000 2.71550000
+2.71550000 2.71550000 0.00000000
+ATOMIC_POSITIONS crystal
+Si 0.00000000 0.00000000 0.00000000
+Si 0.25000000 0.25000000 0.25000000
+K_POINTS automatic
+8 8 8 0 0 0
+</code></pre>
+    <p class="small" style="margin-top:.65rem"><strong>Pinned official PSlibrary 1.0.0 PAW pseudopotentials:</strong></p>
+    <pre class="code-block"><code>Si.pbe-n-kjpaw_psl.1.0.0.UPF: sha256=8f630aadb55097e3b456a4a7c49b0aabafb5c4b8ef586ff15fe247f98361d39e</code></pre>
+   </details>
+   <div class="action-row">
+    <a class="btn btn-sm btn-primary" href="https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml&title=Track+feedback+%5Bclean-solar%5D%3A+dry-run+timing+%26+review+%28si-diamond-dryrun%29" target="_blank" rel="noopener">Report Dry-Run Timing or Critique Inputs</a>
+    <a class="btn btn-sm" href="https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml&title=Track+feedback+%5Bclean-solar%5D%3A+suggest+better+benchmark+crystal" target="_blank" rel="noopener">Suggest a Better Benchmark Crystal</a>
+    <a class="btn btn-sm" href="https://github.com/craigm26/rtlab-runs/blob/main/dryruns/si-diamond-dryrun.json" target="_blank" rel="noopener">View Spec JSON on GitHub</a>
+    <a class="btn btn-sm" href="/data/dryruns/si-diamond-dryrun.json">Download Raw JSON</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+
 <section class="band" id="track-board" aria-labelledby="h-tb">
  <div class="wrap">
   <div class="band-head">
-   <h2 id="h-tb">Live jobs in Clean Solar</h2>
-   <p>Synced live from <code>board.json</code> in <code>craigm26/rtlab-runs</code>. Every result requires two independent donor accounts agreeing within pre-registered tolerances before it is marked confirmed.</p>
+   <h2 id="h-tb">Live active jobs in Clean Solar</h2>
+   <p>Synced live from <code>board.json</code> in <code>craigm26/rtlab-runs</code>. Every active job requires two independent donor accounts agreeing within pre-registered tolerances before it is marked confirmed.</p>
   </div>
   <ul class="job-grid" id="track-job-list" data-fixed-track="clean-solar"></ul>
  </div>
@@ -107,9 +203,10 @@
     <h4>Participate</h4>
     <ul>
      <li><a href="/donate/">Donate Spare Compute</a></li>
+     <li><a href="/collaborate/">Help Define Tracks &amp; Dry-Runs</a></li>
      <li><a href="/board/">Live Verification Board</a></li>
      <li><a href="https://submit.craigmerry.com" target="_blank" rel="noopener" data-dropbox-link>Upload Result (.tgz)</a></li>
-     <li><a href="https://github.com/craigm26/rtlab-runs/issues/new?template=propose-job.yml" target="_blank" rel="noopener">Propose a Published Job</a></li>
+     <li><a href="https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml" target="_blank" rel="noopener">Review Kill Gates / Track Lead</a></li>
      <li><a href="/partners/">University &amp; HPC Partners</a></li>
     </ul>
    </div>

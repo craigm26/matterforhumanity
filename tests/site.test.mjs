@@ -26,6 +26,7 @@ test('build.py --check confirms all generated pages are fresh', () => {
 test('all expected routes, data snapshots, security headers, and Cloudflare Pages files exist', () => {
   const required = [
     'index.html',
+    'collaborate/index.html',
     'donate/index.html',
     'tracks/index.html',
     'tracks/superconductors/index.html',
@@ -44,6 +45,10 @@ test('all expected routes, data snapshots, security headers, and Cloudflare Page
     'data/tracks.json',
     'data/board.json',
     'data/times.json',
+    'data/dryruns/feni-l10-dryrun.json',
+    'data/dryruns/nafeo2-pbe-dryrun.json',
+    'data/dryruns/si-diamond-dryrun.json',
+    'data/dryruns/pt-fcc-dryrun.json',
     'assets/site.css',
     'assets/config.js',
     'assets/app.js',
@@ -96,6 +101,14 @@ test('no private candidate ids leak into any served file and tracks.json matches
   assert.deepEqual(tracks.tracks.map((t) => t.id), [
     'superconductors', 'batteries', 'climate-catalysts', 'clean-magnets', 'clean-solar',
   ]);
+  for (const t of tracks.tracks) {
+    const pageHtml = readFileSync(path.join(SITE, 'tracks', t.id, 'index.html'), 'utf8');
+    assert.ok(pageHtml.includes(t.dry_run.id), `${t.id} track page missing dry_run id ${t.dry_run.id}`);
+    assert.ok(pageHtml.includes('define-track.yml'), `${t.id} track page missing define-track.yml feedback CTA`);
+    assert.ok(pageHtml.includes('id="gates"') && pageHtml.includes('id="dry-run"'), `${t.id} track page missing gates or dry-run section`);
+  }
+  const collabHtml = readFileSync(path.join(SITE, 'collaborate', 'index.html'), 'utf8');
+  assert.ok(collabHtml.includes('feni-l10-dryrun') && collabHtml.includes('nafeo2-pbe-dryrun') && collabHtml.includes('si-diamond-dryrun') && collabHtml.includes('pt-fcc-dryrun'));
   for (const f of walk(SITE).filter((p) => !p.endsWith('.woff2'))) {
     const text = readFileSync(f, 'utf8');
     const leaks = [...text.matchAll(/\b(c\d{3}|agm\d{5,})\b/g)].map((m) => m[1]);
