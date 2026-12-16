@@ -144,6 +144,36 @@ def preview_property_scf(spec):
     )
 
 
+def preview_crystal_inputs(spec):
+    """Render exact scf.in + elph.in matching rtlab-runs/run.py crystal_inputs()."""
+    n = lambda v: ' '.join(map(str, v))
+    sp, pos, cell = spec['species'], spec['positions'], spec['cell_angstrom']
+    masses = ', '.join(f'amass({i})={m}' for i, (_, m, _) in enumerate(sp, 1))
+    pre = spec['prefix']
+    scf = (
+        f"&control\n calculation='scf', prefix='{pre}', pseudo_dir='.', outdir='./tmp'\n/\n"
+        f"&system\n ibrav=0, nat={len(pos)}, ntyp={len(sp)}, ecutwfc={spec['ecutwfc']}, ecutrho={spec['ecutrho']},\n"
+        f" occupations='smearing', smearing='methfessel-paxton', degauss={spec['degauss']}\n/\n"
+        "&electrons\n conv_thr=1.0d-11, mixing_beta=0.5\n/\n"
+        "ATOMIC_SPECIES\n"
+        + ''.join(f'{el} {m} {upf}\n' for el, m, upf in sp)
+        + "CELL_PARAMETERS angstrom\n"
+        + ''.join(' '.join(f'{x:.8f}' for x in v) + '\n' for v in cell)
+        + "ATOMIC_POSITIONS crystal\n"
+        + ''.join(f'{el} ' + ' '.join(f'{x:.8f}' for x in xyz) + '\n' for el, *xyz in pos)
+        + f"K_POINTS automatic\n{n(spec['kscf'])} 0 0 0\n"
+    )
+    q = spec['q']
+    elph = (
+        f"Electron-phonon coefficients for {spec['material']}\n"
+        "&inputph\n"
+        f" tr2_ph=1.0d-14, prefix='{pre}', fildvscf='{pre}dv', {masses}, outdir='./tmp',\n"
+        f" fildyn='{pre}.dyn', trans=.true., electron_phonon='interpolated',\n"
+        f" el_ph_sigma=0.005, el_ph_nsigma=10, ldisp=.true., nq1={q[0]}, nq2={q[1]}, nq3={q[2]}\n/\n"
+    )
+    return scf + "\n# --- elph.in ---\n" + elph
+
+
 def load_dryrun_spec(track):
     dr = track.get('dry_run') or {}
     rel = dr.get('spec_path') or ''
@@ -821,6 +851,53 @@ def build_track_detail(track, tracks_doc, board_doc):
   <div class="action-row" style="margin-top:1.15rem">
    <a class="btn btn-ink" href="{RTLAB_URL}" target="_blank" rel="noopener">Open Full RT Lab Physics Notebook &amp; 27,187-Spectrum Atlas &rarr;</a>
    <a class="btn" href="{RUNS_REPO}/blob/main/notes/techniques-roadmap.md" target="_blank" rel="noopener">Read Scientific Techniques Roadmap (EPW, SSCHA, SCDFT)</a>
+   <a class="btn" href="{RUNS_REPO}/blob/main/notes/2026-12-16-lasch-nature-2026.md" target="_blank" rel="noopener">Audit: Supporting Megabar Experiments (La&ndash;Sc&ndash;H, Nature 2026)</a>
+  </div>
+ </div>
+</section>
+'''
+        h3s_path = SITE / 'data' / 'dryruns' / 'h3s-200gpa-dryrun.json'
+        if h3s_path.is_file():
+            h3s_spec = json.loads(h3s_path.read_text(encoding='utf-8'))
+            h3s_preview = preview_crystal_inputs(h3s_spec)
+            h3s_upf = '\n'.join(f'{fn}: sha256={sh}' for fn, sh in h3s_spec.get('upf', {}).items())
+            super_extra += f'''
+<section class="band band-alt" id="high-pressure-control" aria-labelledby="h-hpc">
+ <div class="wrap">
+  <div class="band-head">
+   <h2 id="h-hpc">Supporting high-pressure experiments: H<sub>3</sub>S (200 GPa) positive-control dry-run</h2>
+   <p>Can community Colab compute recreate megabar DAC discoveries like Du et al. (<em>Nature</em> 2026, ~258&ndash;267 K onset in La&ndash;Sc&ndash;H at 240&ndash;260 GPa, <code>measured_unconfirmed</code>)? 27-atom <code>LaSc<sub>2</sub>H<sub>24</sub></code> exceeds Colab CPU by 15&ndash;120&times; and needs Tier-3 SSCHA &mdash; but <strong>4-atom <code>Im-3m</code> H<sub>3</sub>S at 200 GPa</strong> runs cleanly on Colab CPU as a reproducible high-pressure positive control.</p>
+  </div>
+  <div class="dryrun-box">
+   <div class="md-head">
+    <div>
+     <span class="badge badge-pilot">High-Pressure Positive Control Dry-Run &middot; 200 GPa (Not 1 Bar)</span>
+     <h3><code>h3s-200gpa-dryrun</code> &mdash; H<sub>3</sub>S (<em>Im-3m</em>, 4 atoms at 200 GPa)</h3>
+    </div>
+    <span class="badge">PAW core sum: 2.70 &lt; 2.819 Bohr</span>
+   </div>
+   <dl class="dryrun-meta">
+    <div><dt>Measured Reference</dt><dd>203 K at 155 GPa (Drozdov et al., Nature 2015; resistance + Meissner)</dd></div>
+    <div><dt>Structure / Pressure</dt><dd>a = 2.984 &Aring; at 200 GPa (<a href="https://doi.org/10.1038/srep06968" target="_blank" rel="noopener">10.1038/srep06968</a>)</dd></div>
+    <div><dt>Est. Colab CPU Time</dt><dd>~15&ndash;35 min High-RAM (crystal DFPT, q=4&times;4&times;4)</dd></div>
+   </dl>
+   <p class="small"><strong>Honest caveats:</strong> (1) 200 GPa is 2 million atmospheres &mdash; completely separate from RT Lab's 1-bar goal; (2) harmonic DFPT overestimates H<sub>3</sub>S T<sub>c</sub> by ~30% without anharmonic SSCHA (Errea et al. 2016); (3) tests whether PBE PAW at <code>k=12<sup>3</sup>, q=4<sup>3</sup></code> avoids the coarse-mesh Fourier artifacts seen in our earlier LDA control.</p>
+   <div class="cli-strip">
+    <span>Run this high-pressure positive control via <code>run.py</code>:</span>
+    <code id="h3s-cmd">python3 run.py dryruns/h3s-200gpa-dryrun.json ./dryrun-out</code>
+    <button type="button" class="btn btn-sm" data-copy-target="h3s-cmd">Copy</button>
+   </div>
+   <details class="dryrun-details">
+    <summary>Inspect exact generated Quantum ESPRESSO <code>scf.in</code>, <code>elph.in</code> &amp; SHA-256 UPF pins</summary>
+    <pre class="code-block"><code>{H.escape(h3s_preview)}</code></pre>
+    <p class="small" style="margin-top:.65rem"><strong>Pinned official PSlibrary 1.0.0 PAW pseudopotentials (verified zero core overlap at 200 GPa):</strong></p>
+    <pre class="code-block"><code>{H.escape(h3s_upf)}</code></pre>
+   </details>
+   <div class="action-row">
+    <a class="btn btn-sm btn-primary" href="{RUNS_REPO}/blob/main/notes/2026-12-16-lasch-nature-2026.md" target="_blank" rel="noopener">Read Full La&ndash;Sc&ndash;H (Nature 2026) Experimental-Support Audit</a>
+    <a class="btn btn-sm" href="{define_track_url('superconductors', 'dry-run timing & review (h3s-200gpa-dryrun)')}" target="_blank" rel="noopener">Report H₃S Dry-Run Timing / Results</a>
+    <a class="btn btn-sm" href="/data/dryruns/h3s-200gpa-dryrun.json">Download Raw JSON</a>
+   </div>
   </div>
  </div>
 </section>
@@ -937,6 +1014,16 @@ def build_collaborate(tracks_doc, board_doc):
             f'<td><a class="btn btn-sm" href="{define_track_url(tid, "track collaboration & review")}" target="_blank" rel="noopener">Review / Co-Lead</a></td>'
             f'</tr>'
         )
+        if tid == 'superconductors':
+            dryrun_rows.append(
+                f'<tr>'
+                f'<td><strong><a href="/tracks/superconductors/#high-pressure-control">Superconductors</a></strong><br><span class="small">200 GPa control</span></td>'
+                f'<td><code>h3s-200gpa-dryrun</code><br><span class="small">H<sub>3</sub>S (Im-3m, 4 atoms at 200 GPa)</span></td>'
+                f'<td class="small">203 K measured at 155 GPa (Drozdov 2015); harmonic DFPT ~30% higher</td>'
+                f'<td><code>python3 run.py dryruns/h3s-200gpa-dryrun.json ./dryrun-out</code></td>'
+                f'<td><a class="btn btn-sm btn-primary" href="{define_track_url("superconductors", "dry-run test (h3s-200gpa-dryrun)")}" target="_blank" rel="noopener">Post Feedback</a></td>'
+                f'</tr>'
+            )
         if tid != 'superconductors' and dr:
             dryrun_rows.append(
                 f'<tr>'
@@ -1024,8 +1111,8 @@ def build_collaborate(tracks_doc, board_doc):
 <section class="band" id="dryrun-table" aria-labelledby="h-drt">
  <div class="wrap">
   <div class="band-head">
-   <h2 id="h-drt">All 4 calibration dry-run benchmarks (open for testing)</h2>
-   <p>Every dry-run spec uses published crystal structures and SHA-256-verified official Quantum ESPRESSO PSlibrary 1.0.0 PAW pseudopotentials. Clone <code>craigm26/rtlab-runs</code>, run one command, and share your findings.</p>
+   <h2 id="h-drt">All 5 calibration dry-run benchmarks (open for testing)</h2>
+   <p>Every dry-run spec uses published crystal structures and SHA-256-verified official Quantum ESPRESSO PSlibrary 1.0.0 PAW pseudopotentials (including our 200 GPa H<sub>3</sub>S high-pressure positive control for <code>run.py</code>). Clone <code>craigm26/rtlab-runs</code>, run one command, and share your findings.</p>
   </div>
   <div class="table-wrap">
    <table>

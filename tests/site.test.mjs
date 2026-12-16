@@ -45,6 +45,7 @@ test('all expected routes, data snapshots, security headers, and Cloudflare Page
     'data/tracks.json',
     'data/board.json',
     'data/times.json',
+    'data/dryruns/h3s-200gpa-dryrun.json',
     'data/dryruns/feni-l10-dryrun.json',
     'data/dryruns/nafeo2-pbe-dryrun.json',
     'data/dryruns/si-diamond-dryrun.json',
@@ -108,7 +109,9 @@ test('no private candidate ids leak into any served file and tracks.json matches
     assert.ok(pageHtml.includes('id="gates"') && pageHtml.includes('id="dry-run"'), `${t.id} track page missing gates or dry-run section`);
   }
   const collabHtml = readFileSync(path.join(SITE, 'collaborate', 'index.html'), 'utf8');
-  assert.ok(collabHtml.includes('feni-l10-dryrun') && collabHtml.includes('nafeo2-pbe-dryrun') && collabHtml.includes('si-diamond-dryrun') && collabHtml.includes('pt-fcc-dryrun'));
+  assert.ok(collabHtml.includes('h3s-200gpa-dryrun') && collabHtml.includes('feni-l10-dryrun') && collabHtml.includes('nafeo2-pbe-dryrun') && collabHtml.includes('si-diamond-dryrun') && collabHtml.includes('pt-fcc-dryrun'));
+  const supHtml = readFileSync(path.join(SITE, 'tracks', 'superconductors', 'index.html'), 'utf8');
+  assert.ok(supHtml.includes('h3s-200gpa-dryrun') && supHtml.includes('2026-12-16-lasch-nature-2026.md'));
   for (const f of walk(SITE).filter((p) => !p.endsWith('.woff2'))) {
     const text = readFileSync(f, 'utf8');
     const leaks = [...text.matchAll(/\b(c\d{3}|agm\d{5,})\b/g)].map((m) => m[1]);

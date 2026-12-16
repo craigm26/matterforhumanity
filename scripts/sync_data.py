@@ -13,6 +13,7 @@ RAW = 'https://raw.githubusercontent.com/craigm26/rtlab-runs/main/'
 LOCAL_RUNS = ROOT.parent / 'rtlab-runs'
 FILES = ('tracks.json', 'board.json', 'times.json')
 DRYRUN_FILES = (
+    'h3s-200gpa-dryrun.json',
     'feni-l10-dryrun.json',
     'nafeo2-pbe-dryrun.json',
     'si-diamond-dryrun.json',

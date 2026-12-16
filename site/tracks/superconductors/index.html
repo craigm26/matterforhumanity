@@ -173,6 +173,80 @@
   <div class="action-row" style="margin-top:1.15rem">
    <a class="btn btn-ink" href="https://craigmerry.com/rtlab/" target="_blank" rel="noopener">Open Full RT Lab Physics Notebook &amp; 27,187-Spectrum Atlas &rarr;</a>
    <a class="btn" href="https://github.com/craigm26/rtlab-runs/blob/main/notes/techniques-roadmap.md" target="_blank" rel="noopener">Read Scientific Techniques Roadmap (EPW, SSCHA, SCDFT)</a>
+   <a class="btn" href="https://github.com/craigm26/rtlab-runs/blob/main/notes/2026-12-16-lasch-nature-2026.md" target="_blank" rel="noopener">Audit: Supporting Megabar Experiments (La&ndash;Sc&ndash;H, Nature 2026)</a>
+  </div>
+ </div>
+</section>
+
+<section class="band band-alt" id="high-pressure-control" aria-labelledby="h-hpc">
+ <div class="wrap">
+  <div class="band-head">
+   <h2 id="h-hpc">Supporting high-pressure experiments: H<sub>3</sub>S (200 GPa) positive-control dry-run</h2>
+   <p>Can community Colab compute recreate megabar DAC discoveries like Du et al. (<em>Nature</em> 2026, ~258&ndash;267 K onset in La&ndash;Sc&ndash;H at 240&ndash;260 GPa, <code>measured_unconfirmed</code>)? 27-atom <code>LaSc<sub>2</sub>H<sub>24</sub></code> exceeds Colab CPU by 15&ndash;120&times; and needs Tier-3 SSCHA &mdash; but <strong>4-atom <code>Im-3m</code> H<sub>3</sub>S at 200 GPa</strong> runs cleanly on Colab CPU as a reproducible high-pressure positive control.</p>
+  </div>
+  <div class="dryrun-box">
+   <div class="md-head">
+    <div>
+     <span class="badge badge-pilot">High-Pressure Positive Control Dry-Run &middot; 200 GPa (Not 1 Bar)</span>
+     <h3><code>h3s-200gpa-dryrun</code> &mdash; H<sub>3</sub>S (<em>Im-3m</em>, 4 atoms at 200 GPa)</h3>
+    </div>
+    <span class="badge">PAW core sum: 2.70 &lt; 2.819 Bohr</span>
+   </div>
+   <dl class="dryrun-meta">
+    <div><dt>Measured Reference</dt><dd>203 K at 155 GPa (Drozdov et al., Nature 2015; resistance + Meissner)</dd></div>
+    <div><dt>Structure / Pressure</dt><dd>a = 2.984 &Aring; at 200 GPa (<a href="https://doi.org/10.1038/srep06968" target="_blank" rel="noopener">10.1038/srep06968</a>)</dd></div>
+    <div><dt>Est. Colab CPU Time</dt><dd>~15&ndash;35 min High-RAM (crystal DFPT, q=4&times;4&times;4)</dd></div>
+   </dl>
+   <p class="small"><strong>Honest caveats:</strong> (1) 200 GPa is 2 million atmospheres &mdash; completely separate from RT Lab's 1-bar goal; (2) harmonic DFPT overestimates H<sub>3</sub>S T<sub>c</sub> by ~30% without anharmonic SSCHA (Errea et al. 2016); (3) tests whether PBE PAW at <code>k=12<sup>3</sup>, q=4<sup>3</sup></code> avoids the coarse-mesh Fourier artifacts seen in our earlier LDA control.</p>
+   <div class="cli-strip">
+    <span>Run this high-pressure positive control via <code>run.py</code>:</span>
+    <code id="h3s-cmd">python3 run.py dryruns/h3s-200gpa-dryrun.json ./dryrun-out</code>
+    <button type="button" class="btn btn-sm" data-copy-target="h3s-cmd">Copy</button>
+   </div>
+   <details class="dryrun-details">
+    <summary>Inspect exact generated Quantum ESPRESSO <code>scf.in</code>, <code>elph.in</code> &amp; SHA-256 UPF pins</summary>
+    <pre class="code-block"><code>&amp;control
+ calculation=&#x27;scf&#x27;, prefix=&#x27;h3s&#x27;, pseudo_dir=&#x27;.&#x27;, outdir=&#x27;./tmp&#x27;
+/
+&amp;system
+ ibrav=0, nat=4, ntyp=2, ecutwfc=60, ecutrho=480,
+ occupations=&#x27;smearing&#x27;, smearing=&#x27;methfessel-paxton&#x27;, degauss=0.02
+/
+&amp;electrons
+ conv_thr=1.0d-11, mixing_beta=0.5
+/
+ATOMIC_SPECIES
+S 32.06 S.pbe-nl-kjpaw_psl.1.0.0.UPF
+H 1.00794 H.pbe-kjpaw_psl.1.0.0.UPF
+CELL_PARAMETERS angstrom
+-1.49200000 1.49200000 1.49200000
+1.49200000 -1.49200000 1.49200000
+1.49200000 1.49200000 -1.49200000
+ATOMIC_POSITIONS crystal
+S 0.00000000 0.00000000 0.00000000
+H 0.00000000 0.50000000 0.50000000
+H 0.50000000 0.00000000 0.50000000
+H 0.50000000 0.50000000 0.00000000
+K_POINTS automatic
+12 12 12 0 0 0
+
+# --- elph.in ---
+Electron-phonon coefficients for H3S (Im-3m at 200 GPa — high-pressure positive control)
+&amp;inputph
+ tr2_ph=1.0d-14, prefix=&#x27;h3s&#x27;, fildvscf=&#x27;h3sdv&#x27;, amass(1)=32.06, amass(2)=1.00794, outdir=&#x27;./tmp&#x27;,
+ fildyn=&#x27;h3s.dyn&#x27;, trans=.true., electron_phonon=&#x27;interpolated&#x27;,
+ el_ph_sigma=0.005, el_ph_nsigma=10, ldisp=.true., nq1=4, nq2=4, nq3=4
+/
+</code></pre>
+    <p class="small" style="margin-top:.65rem"><strong>Pinned official PSlibrary 1.0.0 PAW pseudopotentials (verified zero core overlap at 200 GPa):</strong></p>
+    <pre class="code-block"><code>S.pbe-nl-kjpaw_psl.1.0.0.UPF: sha256=050bc08cac9e419863a5e35267110217be51cd560fe8db9bf7a4e1ed40611a6f
+H.pbe-kjpaw_psl.1.0.0.UPF: sha256=dd48be99c7a91c4163ed123cdac938af189a9f62f382c41e3f664d00a586839d</code></pre>
+   </details>
+   <div class="action-row">
+    <a class="btn btn-sm btn-primary" href="https://github.com/craigm26/rtlab-runs/blob/main/notes/2026-12-16-lasch-nature-2026.md" target="_blank" rel="noopener">Read Full La&ndash;Sc&ndash;H (Nature 2026) Experimental-Support Audit</a>
+    <a class="btn btn-sm" href="https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml&title=Track+feedback+%5Bsuperconductors%5D%3A+dry-run+timing+%26+review+%28h3s-200gpa-dryrun%29" target="_blank" rel="noopener">Report H₃S Dry-Run Timing / Results</a>
+    <a class="btn btn-sm" href="/data/dryruns/h3s-200gpa-dryrun.json">Download Raw JSON</a>
+   </div>
   </div>
  </div>
 </section>
