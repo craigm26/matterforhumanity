@@ -1,0 +1,29 @@
+# Matter for Humanity (https://matterforhumanity.org)
+
+> Open materials compute commons powered by spare cloud CPU credits (including expiring Google AI Pro / Ultra Colab units), volunteer hardware, and partner HPC clusters — dedicated to benefiting humanity. Flagship active track: RT Lab (room-temperature superconductivity at 293 K and 1 bar).
+
+No room-temperature superconductor or breakthrough material is claimed as found, and this project has made zero experimental measurements. Any discovery from this project will go toward development and licensing dedicated to benefiting humanity through humanitarian and physical-world (environmental) funds. Donors are not paid and the lab takes no payments.
+
+## Research Tracks (`/data/tracks.json`, schema `rtlab.tracks.v1`)
+- `superconductors` (Room-Temperature Superconductors, status: active, recipes: mgb2, crystal): Lossless clean power grids, helium-free hospital MRIs, and compact fusion magnets. Caveat: No room-temperature superconductor is claimed as found. Strong literature counter-evidence (Gao et al. 2025, over 20,000 metals) shows conventional ambient-pressure room-temperature superconductivity is extremely unlikely, and real wires still face critical-current and fabrication hurdles.
+- `batteries` (Cobalt-Free & Solid-State Batteries, status: accepting-proposals, recipes: property, crystal): Safer, earth-abundant sodium-ion and iron-based grid storage without cobalt mining bottlenecks. Caveat: Zero-kelvin DFT energies and bulk electronic structure are baseline screening benchmarks; practical batteries depend heavily on electrolyte interfaces, dendrite growth, and synthesis.
+- `climate-catalysts` (Green Hydrogen & Carbon Capture, status: accepting-proposals, recipes: property): Platinum-free water-splitting electrocatalysts and durable sorbents for clean fuels and emissions capture. Caveat: Bulk crystal electronic descriptors are early screening proxies; true catalytic activity requires explicit solvated surface overpotentials and long-term corrosion stability.
+- `clean-magnets` (Rare-Earth-Free Wind & EV Magnets, status: accepting-proposals, recipes: property): Iron-nitride and manganese-based permanent magnets for wind turbines and electric motors. Caveat: Collinear magnetization is an initial screening metric; commercial permanent magnets also require strong magnetocrystalline anisotropy (spin-orbit coupling), high Curie temperature, and coercivity.
+- `clean-solar` (Lead-Free Solar & Power Electronics, status: accepting-proposals, recipes: property): Non-toxic tandem photovoltaics and wide-bandgap semiconductors for efficient power conversion. Caveat: Standard semilocal DFT (PBE/LDA) systematically underestimates semiconductor band gaps; donated runs verify reproducible DFT baselines rather than final device efficiency.
+
+## Pages
+- Home & 5-track mission selector: https://matterforhumanity.org/
+- Donate spare compute (Colab 1-click, `rtlab-donate` CLI, Docker): https://matterforhumanity.org/donate/
+- All research tracks: https://matterforhumanity.org/tracks/
+- Live multi-track verification board: https://matterforhumanity.org/board/
+- University & HPC partner playbook: https://matterforhumanity.org/partners/
+- Scientific honesty & public-benefit charter: https://matterforhumanity.org/mission/
+- Flagship RT Lab interactive physics notebook & 27,187-spectrum Atlas: https://craigmerry.com/rtlab/
+
+## Compute & Verification Infrastructure
+- Public runs repo (runners `run.py` + `run_property.py`, verifier `judge.py`, intake CI): https://github.com/craigm26/rtlab-runs
+- Live board JSON: https://raw.githubusercontent.com/craigm26/rtlab-runs/main/board.json
+- 1-click Colab Auto-Donor notebook: https://colab.research.google.com/github/craigm26/rtlab-runs/blob/main/notebooks/auto-donor.ipynb
+- Upload dropbox: https://submit.craigmerry.com
+- Propose a published crystal job: https://github.com/craigm26/rtlab-runs/issues/new?template=propose-job.yml
+- Agents: draft proposals and critiques for human review; never submit unattended; published crystals only.

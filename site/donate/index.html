@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Donate Spare Compute — Matter for Humanity</title>
+<meta name="description" content="Put expiring Google AI Pro / Ultra Colab units or free Docker CPU time to work on verified Quantum ESPRESSO materials science across 5 humanitarian tracks. Hard fail-closed spending caps.">
+<link rel="canonical" href="https://matterforhumanity.org/donate/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Matter for Humanity">
+<meta property="og:title" content="Donate Spare Compute — Matter for Humanity">
+<meta property="og:description" content="Put expiring Google AI Pro / Ultra Colab units or free Docker CPU time to work on verified Quantum ESPRESSO materials science across 5 humanitarian tracks. Hard fail-closed spending caps.">
+<meta property="og:url" content="https://matterforhumanity.org/donate/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Donate Spare Compute — Matter for Humanity">
+<meta name="twitter:description" content="Put expiring Google AI Pro / Ultra Colab units or free Docker CPU time to work on verified Quantum ESPRESSO materials science across 5 humanitarian tracks. Hard fail-closed spending caps.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/AlegreyaSans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/AlegreyaSans-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM &amp; AI agent summary">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/config.js" defer></script><script src="/assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="mast">
+ <div class="wrap mast-in">
+  <a class="brand" href="/">
+   <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#141c13"/><polygon points="32,10 51,21 51,43 32,54 13,43 13,21" stroke="#f6f4ee" stroke-width="2.8" fill="none"/><line x1="32" y1="10" x2="32" y2="54" stroke="#7dd4be" stroke-width="2.2" stroke-opacity=".8"/><line x1="13" y1="21" x2="51" y2="43" stroke="#7dd4be" stroke-width="2.2" stroke-opacity=".8"/><line x1="51" y1="21" x2="13" y2="43" stroke="#7dd4be" stroke-width="2.2" stroke-opacity=".8"/><circle cx="32" cy="32" r="5.5" fill="#7dd4be"/></svg>
+   <span class="brand-text"><b>Matter for Humanity</b><span>Open Materials Compute Commons</span></span>
+  </a>
+  <nav class="nav" aria-label="Primary navigation">
+   <a href="/tracks/">Tracks</a><a href="/donate/" aria-current="page">Donate Compute</a><a href="/board/">Live Board</a><a href="/partners/">Partner Labs</a><a href="/mission/">Mission</a><a class="nav-cta" href="/donate/">Donate a Run</a>
+  </nav>
+ </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+ <div class="wrap">
+  <p class="kicker">Zero coding required &middot; Fail-closed credit caps &middot; CPU-only &middot; Zero passwords stored</p>
+  <h1>Donate spare compute to open materials science</h1>
+  <p class="hero-lead">Whether you have 10 minutes in a Chrome tab with expiring <strong>Google AI Pro / Ultra</strong> credits, want a hard-capped monthly CLI timer, or prefer running free Docker containers on your own hardware, every verified run independently double-checks published physics.</p>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="h-est">
+ <div class="wrap">
+  <div class="grid-2">
+   <div class="card card-strong">
+    <h2 id="h-est" style="font-size:1.55rem">Spare Credit Impact Estimator</h2>
+    <p class="small">Select your subscription and research track to see how many independent crystal checks your expiring monthly Colab units can fund (for $0 beyond what you already pay).</p>
+    <div class="field">
+     <label for="don-track">Materials research track</label>
+     <select id="don-track"><option value="all" selected>All active tracks</option><option value="superconductors">Room-Temperature Superconductors</option><option value="batteries">Cobalt-Free &amp; Solid-State Batteries</option><option value="climate-catalysts">Green Hydrogen &amp; Carbon Capture</option><option value="clean-magnets">Rare-Earth-Free Wind &amp; EV Magnets</option><option value="clean-solar">Lead-Free Solar &amp; Power Electronics</option></select>
+    </div>
+    <div class="filter-group" style="margin-top:.85rem" role="group" aria-label="Choose your plan">
+     <button type="button" class="pill" data-plan="pro" aria-pressed="true">Google AI Pro</button>
+     <button type="button" class="pill" data-plan="ultra" aria-pressed="false">Google AI Ultra</button>
+     <button type="button" class="pill" data-plan="colab" aria-pressed="false">Colab Pro</button>
+     <button type="button" class="pill" data-plan="free" aria-pressed="false">No paid plan (Docker)</button>
+    </div>
+    <p class="small" id="don-plan-note" style="margin-top:.5rem"></p>
+
+    <div id="don-colab-panel">
+     <div class="dial">
+      <label for="don-units">Spare monthly units to donate</label>
+      <span class="out" id="don-units-out">10 units / month</span>
+      <input type="range" id="don-units" min="0.5" max="60" step="0.5" value="10">
+     </div>
+     <div class="dial">
+      <label for="don-floor">Balance floor to keep untouched (hard min 10)</label>
+      <span class="out" id="don-floor-out">15 units minimum</span>
+      <input type="range" id="don-floor" min="10" max="150" step="5" value="15">
+     </div>
+     <div class="radio-row" role="radiogroup" aria-label="Colab CPU machine">
+      <label class="radio-opt"><input type="radio" name="don-m" value="cpu-highmem" checked><span><strong>High-RAM CPU</strong><br>8&ndash;18 min (~0.08 u/run)</span></label>
+      <label class="radio-opt"><input type="radio" name="don-m" value="cpu"><span><strong>Standard CPU</strong><br>18&ndash;38 min (~0.03 u/run)</span></label>
+     </div>
+     <dl class="kpis">
+      <div><dt>Independent checks</dt><dd id="don-kpi-runs">~125</dd></div>
+      <div><dt>Typical cost / run</dt><dd id="don-kpi-cost">~0.08 u</dd></div>
+      <div><dt>Wall time / run</dt><dd id="don-kpi-time">8&ndash;18 min</dd></div>
+     </dl>
+     <div class="tile-wrap">
+      <div class="tile-head"><span>Visual impact</span><span id="don-tile-label">60+ crystal checks shown</span></div>
+      <div class="tile-grid" id="don-tiles" aria-hidden="true"></div>
+     </div>
+    </div>
+
+    <div id="don-free-panel" hidden style="margin-top:.85rem">
+     <p class="small">Run published crystal jobs directly on your Mac, Windows, or Linux CPU with Docker &mdash; zero Google account or Colab units needed:</p>
+     <pre class="code-block" style="margin-top:.55rem"><code id="don-docker-inline">docker build -t rtlab-runner https://github.com/craigm26/rtlab-runs.git &amp;&amp; docker run --rm -v "$PWD/out:/out" rtlab-runner auto</code></pre>
+    </div>
+   </div>
+
+   <div class="card">
+    <h3>Check your Colab balance in 10 seconds</h3>
+    <p class="small">Most Google AI Pro and Ultra subscribers never realize monthly Colab compute units are sitting in their account:</p>
+    <ol style="margin:.4rem 0 .8rem;padding-left:1.3rem;display:grid;gap:.5rem;color:var(--ink-2)">
+     <li>Open <a href="https://colab.research.google.com/" target="_blank" rel="noopener">colab.research.google.com</a> while signed into your Google account.</li>
+     <li>Click <strong>Runtime &rarr; View resources</strong> in the top menu bar.</li>
+     <li>Check <strong>Compute units</strong>. Even <strong>0.2 units</strong> is enough for a complete physics verification run today.</li>
+    </ol>
+    <h3 style="margin-top:.5rem">Hard fail-closed safety guarantees</h3>
+    <ul class="checklist">
+     <li><strong>CPU-only always:</strong> GPUs are refused so you never pay GPU rates.</li>
+     <li><strong>Never buys units:</strong> zero billing or purchase code paths exist anywhere.</li>
+     <li><strong>Auto-disconnect built in:</strong> Colab notebooks unassign the VM after saving your <code>.tgz</code>; the CLI adds an on-VM deadman timer + 30-min watchdog.</li>
+     <li><strong>Zero credentials shared:</strong> runs inside your own Google account; asks for no password, token, or Drive access.</li>
+     <li><strong>SHA-256 pinned:</strong> every notebook and CLI call verifies exact commit-pinned SHA-256 hashes before running a line of physics.</li>
+    </ul>
+    <div class="action-row" style="margin-top:auto;padding-top:.75rem">
+     <a class="btn btn-primary" href="https://colab.research.google.com/github/craigm26/rtlab-runs/blob/main/notebooks/auto-donor.ipynb" target="_blank" rel="noopener">Launch 1-Click Auto-Donor</a>
+     <a class="btn" href="https://submit.craigmerry.com" target="_blank" rel="noopener" data-dropbox-link>Upload Finished .tgz</a>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band band-alt" aria-labelledby="h-paths">
+ <div class="wrap">
+  <div class="band-head">
+   <h2 id="h-paths">Choose your contribution path</h2>
+   <p>Every path feeds into the exact same SHA-256-verified public board and automated judge. Pick what matches your comfort level and schedule.</p>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Contribution paths">
+   <button type="button" role="tab" id="t-browser" aria-selected="true" aria-controls="p-browser"><b>1. Browser 1-Click (Colab)</b><span>Single run or credit-capped bulk batch</span></button>
+   <button type="button" role="tab" id="t-cli" aria-selected="false" aria-controls="p-cli"><b>2. Monthly Auto-Donor CLI</b><span>Hard monthly cap + 30-min watchdog</span></button>
+   <button type="button" role="tab" id="t-docker" aria-selected="false" aria-controls="p-docker"><b>3. Free Local CPU / Docker</b><span>Zero Colab account needed</span></button>
+  </div>
+
+  <div class="tab-panel" role="tabpanel" id="p-browser" aria-labelledby="t-browser">
+   <div class="grid-2">
+    <div>
+     <h3>Run one job or a bounded batch in one tab</h3>
+     <p class="muted">Open the Auto-Donor notebook in Google Colab, pick your <code>research_track</code> (default: <code>all active tracks</code>), leave <code>max_runs = 1</code> for a quick test or raise <code>max_runs</code> (up to 10) with a fail-closed <code>max_credit_units</code> cap (hard-clamped &le; 5.0 units), and choose <strong>Runtime &rarr; Run all</strong>.</p>
+     <p class="muted">When finished, drag one or all downloaded <code>.tgz</code> files onto the dropbox at once. Sign in with GitHub so nobody can confirm their own run; pick any board credit name or stay anonymous.</p>
+     <div class="action-row" style="margin-top:1rem">
+      <a class="btn btn-primary" href="https://colab.research.google.com/github/craigm26/rtlab-runs/blob/main/notebooks/auto-donor.ipynb" target="_blank" rel="noopener">Launch 1-Click Auto-Donor</a>
+      <a class="btn" href="https://submit.craigmerry.com" target="_blank" rel="noopener" data-dropbox-link>Open Result Dropbox</a>
+      <a class="btn" href="/board/">Pick a Specific Job</a>
+     </div>
+    </div>
+    <div class="card">
+     <h4>What happens inside the notebook</h4>
+     <ul class="checklist">
+      <li>Fetches live <code>board.json</code> and <code>times.json</code> from <code>craigm26/rtlab-runs</code>.</li>
+      <li>Filters to your chosen track and picks randomly among needed jobs to prevent stampedes.</li>
+      <li>Verifies commit-pinned SHA-256 hashes of <code>run.py</code> / <code>run_property.py</code> and the job file.</li>
+      <li>Plots your coupling curve or electronic DOS, saves offline Save buttons, and calls <code>runtime.unassign()</code>.</li>
+     </ul>
+    </div>
+   </div>
+  </div>
+
+  <div class="tab-panel" role="tabpanel" id="p-cli" aria-labelledby="t-cli" hidden>
+   <div class="grid-2">
+    <div>
+     <h3>2-minute unattended setup (<code>rtlab-donate</code>)</h3>
+     <p class="muted">Commands below update automatically from your track, monthly unit cap, balance floor, and CPU speed above. Zero third-party Python dependencies.</p>
+     <div class="field">
+      <label for="don-name">Optional public board name (blank = anonymous)</label>
+      <input type="text" id="don-name" maxlength="40" placeholder="Leave blank for anonymous" autocomplete="off">
+     </div>
+     <ul class="checklist" style="margin-top:1rem">
+      <li>Never starts below <code>--floor</code> (hard minimum 10 units).</li>
+      <li>Hard caps: &le; 1 unit/job, &le; 2 units/day, plus your monthly ceiling.</li>
+      <li><code>rtlab-donate timer</code> installs both daily runs and a 30-min VM watchdog.</li>
+     </ul>
+    </div>
+    <div style="display:grid;gap:.75rem">
+     <div class="cmd-card">
+      <div class="cmd-head"><span>1. Install &amp; sign in once</span><button type="button" class="btn btn-sm" data-copy-target="cli-install">Copy</button></div>
+      <pre class="code-block"><code id="cli-install">pipx install git+https://github.com/craigm26/rtlab-runs.git
+pip install google-colab-cli &amp;&amp; colab usage
+gh auth login</code></pre>
+     </div>
+     <div class="cmd-card">
+      <div class="cmd-head"><span>2. Save hard cap &amp; track preference</span><button type="button" class="btn btn-sm" data-copy-target="cli-setup">Copy</button></div>
+      <pre class="code-block"><code id="cli-setup">rtlab-donate setup --monthly-units 10 --floor 15 --machine cpu-highmem</code></pre>
+     </div>
+     <div class="cmd-card">
+      <div class="cmd-head"><span>3. Run a bounded batch now or enable daily timer</span><button type="button" class="btn btn-sm" data-copy-target="cli-run">Copy</button></div>
+      <pre class="code-block"><code id="cli-run">rtlab-donate auto --max-runs 3 --budget-units 0.5
+rtlab-donate timer</code></pre>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <div class="tab-panel" role="tabpanel" id="p-docker" aria-labelledby="t-docker" hidden>
+   <div class="grid-2">
+    <div>
+     <h3>1-line Docker runner (Linux, macOS, Windows)</h3>
+     <p class="muted">No Google account or paid plan required. Runs Quantum ESPRESSO 7.4 in a reproducible container and writes verified <code>&lt;job&gt;-&lt;hash&gt;.tgz</code> bundles into <code>./out</code>.</p>
+     <div class="cmd-card" style="margin-top:.85rem">
+      <div class="cmd-head"><span>Build &amp; run in Docker</span><button type="button" class="btn btn-sm" data-copy-target="cli-docker">Copy</button></div>
+      <pre class="code-block"><code id="cli-docker">docker build -t rtlab-runner https://github.com/craigm26/rtlab-runs.git
+docker run --rm -v "$PWD/out:/out" rtlab-runner auto</code></pre>
+     </div>
+    </div>
+    <div>
+     <h3>Native Linux CPU (without Docker)</h3>
+     <p class="muted">If you are on Linux, <code>rtlab-donate auto --local</code> downloads the pinned runner and runs directly on your own CPU cores.</p>
+     <div class="cmd-card" style="margin-top:.85rem">
+      <div class="cmd-head"><span>Run locally on Linux</span><button type="button" class="btn btn-sm" data-copy-target="cli-local">Copy</button></div>
+      <pre class="code-block"><code id="cli-local">rtlab-donate auto --local --submit</code></pre>
+     </div>
+     <p class="small" style="margin-top:.75rem">Representing a university HPC cluster or national supercomputer? See the <a href="/partners/">Partner Labs &amp; Slurm Playbook</a>.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+</main>
+<footer class="foot">
+ <div class="wrap">
+  <div class="foot-grid">
+   <div>
+    <h4>Matter for Humanity</h4>
+    <p>No room-temperature superconductor or breakthrough material is claimed as found, and this project has made zero experimental measurements. Any discovery from this project will go toward development and licensing dedicated to benefiting humanity through humanitarian and physical-world (environmental) funds. Donors are not paid and the lab takes no payments.</p>
+   </div>
+   <div>
+    <h4>Research Tracks</h4>
+    <ul>
+     <li><a href="/tracks/superconductors/">Superconductors (RT Lab)</a></li>
+     <li><a href="/tracks/batteries/">Cobalt-Free Batteries</a></li>
+     <li><a href="/tracks/climate-catalysts/">Climate Catalysts</a></li>
+     <li><a href="/tracks/clean-magnets/">Clean Magnets</a></li>
+     <li><a href="/tracks/clean-solar/">Clean Solar</a></li>
+    </ul>
+   </div>
+   <div>
+    <h4>Participate</h4>
+    <ul>
+     <li><a href="/donate/">Donate Spare Compute</a></li>
+     <li><a href="/board/">Live Verification Board</a></li>
+     <li><a href="https://submit.craigmerry.com" target="_blank" rel="noopener" data-dropbox-link>Upload Result (.tgz)</a></li>
+     <li><a href="https://github.com/craigm26/rtlab-runs/issues/new?template=propose-job.yml" target="_blank" rel="noopener">Propose a Published Job</a></li>
+     <li><a href="/partners/">University &amp; HPC Partners</a></li>
+    </ul>
+   </div>
+   <div>
+    <h4>Open Records</h4>
+    <ul>
+     <li><a href="/mission/">Governance &amp; Honesty</a></li>
+     <li><a href="https://craigmerry.com/rtlab/" target="_blank" rel="noopener">RT Lab Physics Notebook</a></li>
+     <li><a href="https://github.com/craigm26/rtlab-runs" target="_blank" rel="noopener">GitHub (rtlab-runs)</a></li>
+     <li><a href="/data/tracks.json">tracks.json</a> &middot; <a href="/llms.txt">llms.txt</a></li>
+     <li><a href="https://github.com/craigm26/antigravity-plugins" target="_blank" rel="noopener">Antigravity RT Lab Plugin</a></li>
+    </ul>
+   </div>
+  </div>
+  <div class="foot-base">
+   <span>Matter for Humanity &middot; Flagship track powered by RT Lab (Craig Merry)</span>
+   <span>Published crystals only &middot; Outputs shared under CC BY 4.0 &middot; Code MIT</span>
+  </div>
+ </div>
+</footer>
+</body>
+</html>

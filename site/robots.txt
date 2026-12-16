@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://matterforhumanity.org/sitemap.xml

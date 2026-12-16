@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Room-Temperature Superconductors — Matter for Humanity</title>
+<meta name="description" content="Lossless clean power grids, helium-free hospital MRIs, and compact fusion magnets. Open Quantum ESPRESSO verification track on Matter for Humanity. Published crystals only; zero breakthroughs claimed.">
+<link rel="canonical" href="https://matterforhumanity.org/tracks/superconductors/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Matter for Humanity">
+<meta property="og:title" content="Room-Temperature Superconductors — Matter for Humanity">
+<meta property="og:description" content="Lossless clean power grids, helium-free hospital MRIs, and compact fusion magnets. Open Quantum ESPRESSO verification track on Matter for Humanity. Published crystals only; zero breakthroughs claimed.">
+<meta property="og:url" content="https://matterforhumanity.org/tracks/superconductors/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Room-Temperature Superconductors — Matter for Humanity">
+<meta name="twitter:description" content="Lossless clean power grids, helium-free hospital MRIs, and compact fusion magnets. Open Quantum ESPRESSO verification track on Matter for Humanity. Published crystals only; zero breakthroughs claimed.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/AlegreyaSans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/AlegreyaSans-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM &amp; AI agent summary">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/config.js" defer></script><script src="/assets/app.js" defer></script><script src="/assets/wire-sim.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="mast">
+ <div class="wrap mast-in">
+  <a class="brand" href="/">
+   <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#141c13"/><polygon points="32,10 51,21 51,43 32,54 13,43 13,21" stroke="#f6f4ee" stroke-width="2.8" fill="none"/><line x1="32" y1="10" x2="32" y2="54" stroke="#7dd4be" stroke-width="2.2" stroke-opacity=".8"/><line x1="13" y1="21" x2="51" y2="43" stroke="#7dd4be" stroke-width="2.2" stroke-opacity=".8"/><line x1="51" y1="21" x2="13" y2="43" stroke="#7dd4be" stroke-width="2.2" stroke-opacity=".8"/><circle cx="32" cy="32" r="5.5" fill="#7dd4be"/></svg>
+   <span class="brand-text"><b>Matter for Humanity</b><span>Open Materials Compute Commons</span></span>
+  </a>
+  <nav class="nav" aria-label="Primary navigation">
+   <a href="/tracks/" aria-current="page">Tracks</a><a href="/donate/">Donate Compute</a><a href="/board/">Live Board</a><a href="/partners/">Partner Labs</a><a href="/mission/">Mission</a><a class="nav-cta" href="/donate/">Donate a Run</a>
+  </nav>
+ </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+ <div class="wrap">
+  <div class="filter-group" style="margin-bottom:1rem" aria-label="Switch research track"><a class="pill" href="/tracks/superconductors/" aria-pressed="true" style="text-decoration:none">Superconductors</a><a class="pill" href="/tracks/batteries/" aria-pressed="false" style="text-decoration:none">Batteries</a><a class="pill" href="/tracks/climate-catalysts/" aria-pressed="false" style="text-decoration:none">Climate Catalysts</a><a class="pill" href="/tracks/clean-magnets/" aria-pressed="false" style="text-decoration:none">Clean Magnets</a><a class="pill" href="/tracks/clean-solar/" aria-pressed="false" style="text-decoration:none">Clean Solar</a></div>
+  <p class="kicker"><span class="badge badge-active" data-track-badge="superconductors">Active flagship track &middot; 6 open runs</span> <span>QE recipes: <code>mgb2, crystal</code></span></p>
+  <h1>Room-Temperature Superconductors</h1>
+  <p class="hero-lead">Lossless clean power grids, helium-free hospital MRIs, and compact fusion magnets.</p>
+  <div class="hero-cta">
+   <a class="btn btn-primary" href="/donate/?track=superconductors">Donate Compute to Superconductors</a>
+   <a class="btn" href="https://github.com/craigm26/rtlab-runs/issues/new?template=propose-job.yml&title=Job+proposal%3A+%5Bsuperconductors%5D+" target="_blank" rel="noopener">Propose a Published Crystal Job</a>
+   <a class='btn' href='https://craigmerry.com/rtlab/' target='_blank' rel='noopener'>Full RT Lab Physics Notebook</a>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <div class="grid-3">
+   <article class="card">
+    <h3>Why it matters to humanity</h3>
+    <p class="muted">Every confirmed ambient-pressure superconductor stops working far below room temperature, locking MRI magnets and power demos inside expensive liquid-helium or liquid-nitrogen cryostats. Testing published electron-phonon and hydride claims honestly in public helps separate real paths from hype.</p>
+   </article>
+   <article class="card">
+    <h3>What Quantum ESPRESSO computes</h3>
+    <p class="muted">Electron-phonon coupling spectra (alpha2F), phonon stability (soft modes in cm-1), and isotropic Eliashberg transition temperatures on published crystals.</p>
+    <div class="obs-row"><span>lambda</span><span>lowest_cm1</span></div>
+   </article>
+   <article class="card">
+    <h3>Honest scientific caveat</h3>
+    <p class="muted">No room-temperature superconductor is claimed as found. Strong literature counter-evidence (Gao et al. 2025, over 20,000 metals) shows conventional ambient-pressure room-temperature superconductivity is extremely unlikely, and real wires still face critical-current and fabrication hurdles.</p>
+   </article>
+  </div>
+  <div class="cli-strip" style="margin-top:1.15rem">
+   <span>Donate directly to this track from CLI:</span>
+   <code id="track-cli">rtlab-donate auto --track superconductors --max-runs 3 --budget-units 0.5</code>
+   <button type="button" class="btn btn-sm" data-copy-target="track-cli">Copy</button>
+  </div>
+ </div>
+</section>
+
+<section class="band band-alt" aria-labelledby="h-sim">
+ <div class="wrap">
+  <div class="band-head">
+   <h2 id="h-sim">Why cold is the wall: copper wire vs. a superconductor</h2>
+   <p>In ordinary copper wire, moving electrons scatter off vibrating atoms and lose energy as heat. Below a confirmed superconductor's transition temperature, electrons pair up and glide with zero electrical resistance. Tap the temperatures below to compare.</p>
+  </div>
+  <div class="sim-card">
+   <div class="sim-top">
+    <div class="filter-group" role="group" aria-label="Choose a temperature to compare">
+     <button type="button" class="pill" data-wire-mode="room" aria-pressed="true">Room temp (20 &deg;C / 68 &deg;F)</button>
+     <button type="button" class="pill pill-cobalt" data-wire-mode="ln2" aria-pressed="false">Liquid nitrogen (&minus;196 &deg;C)</button>
+     <button type="button" class="pill pill-cobalt" data-wire-mode="lhe" aria-pressed="false">Liquid helium (&minus;269 &deg;C)</button>
+     <button type="button" class="pill pill-cobalt" data-wire-mode="target" aria-pressed="false">The Goal (293 K, not found)</button>
+    </div>
+    <span class="badge badge-heat" id="sim-badge" aria-live="polite">Both wires lose energy as heat</span>
+   </div>
+   <div class="sim-stage">
+    <canvas id="wire-cv" role="img" aria-label="Interactive comparison showing resistive heat scattering in copper wire versus zero-resistance electron pairs in a cooled superconductor."></canvas>
+   </div>
+   <div class="sim-stats">
+    <div class="sim-stat is-heat" id="sim-loss"><span>Resistive heat loss</span><strong>High resistive heat loss in both</strong></div>
+    <div class="sim-stat" id="sim-cooling"><span>Cooling required</span><strong>None (ordinary room air)</strong></div>
+    <div class="sim-stat" id="sim-status"><span>Confirmed ambient record</span><strong>Stops at &minus;140 &deg;C (133 K)</strong></div>
+   </div>
+   <p class="sim-note" id="sim-takeaway">At ordinary room temperature (20 &deg;C / 293 K), every confirmed ambient-pressure superconductor stops superconducting. Removing that cryogenic wall could reshape clean power transmission, helium-free hospital MRIs, and fusion magnets.</p>
+  </div>
+  <div class="action-row" style="margin-top:1.15rem">
+   <a class="btn btn-ink" href="https://craigmerry.com/rtlab/" target="_blank" rel="noopener">Open Full RT Lab Physics Notebook &amp; 27,187-Spectrum Atlas &rarr;</a>
+   <a class="btn" href="https://github.com/craigm26/rtlab-runs/blob/main/notes/techniques-roadmap.md" target="_blank" rel="noopener">Read Scientific Techniques Roadmap (EPW, SSCHA, SCDFT)</a>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="track-board" aria-labelledby="h-tb">
+ <div class="wrap">
+  <div class="band-head">
+   <h2 id="h-tb">Live jobs in Superconductors</h2>
+   <p>Synced live from <code>board.json</code> in <code>craigm26/rtlab-runs</code>. Every result requires two independent donor accounts agreeing within pre-registered tolerances before it is marked confirmed.</p>
+  </div>
+  <ul class="job-grid" id="track-job-list" data-fixed-track="superconductors"></ul>
+ </div>
+</section>
+
+</main>
+<footer class="foot">
+ <div class="wrap">
+  <div class="foot-grid">
+   <div>
+    <h4>Matter for Humanity</h4>
+    <p>No room-temperature superconductor or breakthrough material is claimed as found, and this project has made zero experimental measurements. Any discovery from this project will go toward development and licensing dedicated to benefiting humanity through humanitarian and physical-world (environmental) funds. Donors are not paid and the lab takes no payments.</p>
+   </div>
+   <div>
+    <h4>Research Tracks</h4>
+    <ul>
+     <li><a href="/tracks/superconductors/">Superconductors (RT Lab)</a></li>
+     <li><a href="/tracks/batteries/">Cobalt-Free Batteries</a></li>
+     <li><a href="/tracks/climate-catalysts/">Climate Catalysts</a></li>
+     <li><a href="/tracks/clean-magnets/">Clean Magnets</a></li>
+     <li><a href="/tracks/clean-solar/">Clean Solar</a></li>
+    </ul>
+   </div>
+   <div>
+    <h4>Participate</h4>
+    <ul>
+     <li><a href="/donate/">Donate Spare Compute</a></li>
+     <li><a href="/board/">Live Verification Board</a></li>
+     <li><a href="https://submit.craigmerry.com" target="_blank" rel="noopener" data-dropbox-link>Upload Result (.tgz)</a></li>
+     <li><a href="https://github.com/craigm26/rtlab-runs/issues/new?template=propose-job.yml" target="_blank" rel="noopener">Propose a Published Job</a></li>
+     <li><a href="/partners/">University &amp; HPC Partners</a></li>
+    </ul>
+   </div>
+   <div>
+    <h4>Open Records</h4>
+    <ul>
+     <li><a href="/mission/">Governance &amp; Honesty</a></li>
+     <li><a href="https://craigmerry.com/rtlab/" target="_blank" rel="noopener">RT Lab Physics Notebook</a></li>
+     <li><a href="https://github.com/craigm26/rtlab-runs" target="_blank" rel="noopener">GitHub (rtlab-runs)</a></li>
+     <li><a href="/data/tracks.json">tracks.json</a> &middot; <a href="/llms.txt">llms.txt</a></li>
+     <li><a href="https://github.com/craigm26/antigravity-plugins" target="_blank" rel="noopener">Antigravity RT Lab Plugin</a></li>
+    </ul>
+   </div>
+  </div>
+  <div class="foot-base">
+   <span>Matter for Humanity &middot; Flagship track powered by RT Lab (Craig Merry)</span>
+   <span>Published crystals only &middot; Outputs shared under CC BY 4.0 &middot; Code MIT</span>
+  </div>
+ </div>
+</footer>
+</body>
+</html>

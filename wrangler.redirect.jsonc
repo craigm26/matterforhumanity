@@ -1,0 +1,12 @@
+{
+  "name": "matterforhumanity-redirect",
+  "main": "worker/redirect.mjs",
+  "compatibility_date": "2026-12-16",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "www.matterforhumanity.org", "custom_domain": true },
+    { "pattern": "matterforhumanity.com", "custom_domain": true },
+    { "pattern": "www.matterforhumanity.com", "custom_domain": true },
+    { "pattern": "submit.matterforhumanity.org", "custom_domain": true }
+  ]
+}

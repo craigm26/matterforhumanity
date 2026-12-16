@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rare-Earth-Free Wind &amp; EV Magnets — Matter for Humanity</title>
+<meta name="description" content="Iron-nitride and manganese-based permanent magnets for wind turbines and electric motors. Open Quantum ESPRESSO verification track on Matter for Humanity. Published crystals only; zero breakthroughs claimed.">
+<link rel="canonical" href="https://matterforhumanity.org/tracks/clean-magnets/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Matter for Humanity">
+<meta property="og:title" content="Rare-Earth-Free Wind &amp; EV Magnets — Matter for Humanity">
+<meta property="og:description" content="Iron-nitride and manganese-based permanent magnets for wind turbines and electric motors. Open Quantum ESPRESSO verification track on Matter for Humanity. Published crystals only; zero breakthroughs claimed.">
+<meta property="og:url" content="https://matterforhumanity.org/tracks/clean-magnets/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Rare-Earth-Free Wind &amp; EV Magnets — Matter for Humanity">
+<meta name="twitter:description" content="Iron-nitride and manganese-based permanent magnets for wind turbines and electric motors. Open Quantum ESPRESSO verification track on Matter for Humanity. Published crystals only; zero breakthroughs claimed.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/AlegreyaSans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/AlegreyaSans-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM &amp; AI agent summary">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/config.js" defer></script><script src="/assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="mast">
+ <div class="wrap mast-in">
+  <a class="brand" href="/">
+   <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#141c13"/><polygon points="32,10 51,21 51,43 32,54 13,43 13,21" stroke="#f6f4ee" stroke-width="2.8" fill="none"/><line x1="32" y1="10" x2="32" y2="54" stroke="#7dd4be" stroke-width="2.2" stroke-opacity=".8"/><line x1="13" y1="21" x2="51" y2="43" stroke="#7dd4be" stroke-width="2.2" stroke-opacity=".8"/><line x1="51" y1="21" x2="13" y2="43" stroke="#7dd4be" stroke-width="2.2" stroke-opacity=".8"/><circle cx="32" cy="32" r="5.5" fill="#7dd4be"/></svg>
+   <span class="brand-text"><b>Matter for Humanity</b><span>Open Materials Compute Commons</span></span>
+  </a>
+  <nav class="nav" aria-label="Primary navigation">
+   <a href="/tracks/" aria-current="page">Tracks</a><a href="/donate/">Donate Compute</a><a href="/board/">Live Board</a><a href="/partners/">Partner Labs</a><a href="/mission/">Mission</a><a class="nav-cta" href="/donate/">Donate a Run</a>
+  </nav>
+ </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+ <div class="wrap">
+  <div class="filter-group" style="margin-bottom:1rem" aria-label="Switch research track"><a class="pill" href="/tracks/superconductors/" aria-pressed="false" style="text-decoration:none">Superconductors</a><a class="pill" href="/tracks/batteries/" aria-pressed="false" style="text-decoration:none">Batteries</a><a class="pill" href="/tracks/climate-catalysts/" aria-pressed="false" style="text-decoration:none">Climate Catalysts</a><a class="pill" href="/tracks/clean-magnets/" aria-pressed="true" style="text-decoration:none">Clean Magnets</a><a class="pill" href="/tracks/clean-solar/" aria-pressed="false" style="text-decoration:none">Clean Solar</a></div>
+  <p class="kicker"><span class="badge" data-track-badge="clean-magnets">Accepting published proposals &middot; QE property recipe live</span> <span>QE recipes: <code>property</code></span></p>
+  <h1>Rare-Earth-Free Wind &amp; EV Magnets</h1>
+  <p class="hero-lead">Iron-nitride and manganese-based permanent magnets for wind turbines and electric motors.</p>
+  <div class="hero-cta">
+   <a class="btn btn-primary" href="/donate/?track=clean-magnets">Donate Compute to Clean Magnets</a>
+   <a class="btn" href="https://github.com/craigm26/rtlab-runs/issues/new?template=propose-job.yml&title=Job+proposal%3A+%5Bclean-magnets%5D+" target="_blank" rel="noopener">Propose a Published Crystal Job</a>
+   <a class='btn' href='/board/'>View All Active Board Jobs</a>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <div class="grid-3">
+   <article class="card">
+    <h3>Why it matters to humanity</h3>
+    <p class="muted">Direct-drive wind generators and high-efficiency electric motors rely heavily on rare-earth elements whose mining and refining carry severe environmental and supply-chain risks. Abundant iron- and manganese-based magnetic phases offer a cleaner path.</p>
+   </article>
+   <article class="card">
+    <h3>What Quantum ESPRESSO computes</h3>
+    <p class="muted">Spin-polarized total and absolute magnetic moments (Bohr magnetons per cell), total energy differences between magnetic orderings, and stress on published magnetic crystal phases (property recipe).</p>
+    <div class="obs-row"><span>tot_mag_bohr</span><span>abs_mag_bohr</span><span>total_energy_ry</span><span>pressure_kbar</span></div>
+   </article>
+   <article class="card">
+    <h3>Honest scientific caveat</h3>
+    <p class="muted">Collinear magnetization is an initial screening metric; commercial permanent magnets also require strong magnetocrystalline anisotropy (spin-orbit coupling), high Curie temperature, and coercivity.</p>
+   </article>
+  </div>
+  <div class="cli-strip" style="margin-top:1.15rem">
+   <span>Donate directly to this track from CLI:</span>
+   <code id="track-cli">rtlab-donate auto --track clean-magnets --max-runs 3 --budget-units 0.5</code>
+   <button type="button" class="btn btn-sm" data-copy-target="track-cli">Copy</button>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="track-board" aria-labelledby="h-tb">
+ <div class="wrap">
+  <div class="band-head">
+   <h2 id="h-tb">Live jobs in Clean Magnets</h2>
+   <p>Synced live from <code>board.json</code> in <code>craigm26/rtlab-runs</code>. Every result requires two independent donor accounts agreeing within pre-registered tolerances before it is marked confirmed.</p>
+  </div>
+  <ul class="job-grid" id="track-job-list" data-fixed-track="clean-magnets"></ul>
+ </div>
+</section>
+
+</main>
+<footer class="foot">
+ <div class="wrap">
+  <div class="foot-grid">
+   <div>
+    <h4>Matter for Humanity</h4>
+    <p>No room-temperature superconductor or breakthrough material is claimed as found, and this project has made zero experimental measurements. Any discovery from this project will go toward development and licensing dedicated to benefiting humanity through humanitarian and physical-world (environmental) funds. Donors are not paid and the lab takes no payments.</p>
+   </div>
+   <div>
+    <h4>Research Tracks</h4>
+    <ul>
+     <li><a href="/tracks/superconductors/">Superconductors (RT Lab)</a></li>
+     <li><a href="/tracks/batteries/">Cobalt-Free Batteries</a></li>
+     <li><a href="/tracks/climate-catalysts/">Climate Catalysts</a></li>
+     <li><a href="/tracks/clean-magnets/">Clean Magnets</a></li>
+     <li><a href="/tracks/clean-solar/">Clean Solar</a></li>
+    </ul>
+   </div>
+   <div>
+    <h4>Participate</h4>
+    <ul>
+     <li><a href="/donate/">Donate Spare Compute</a></li>
+     <li><a href="/board/">Live Verification Board</a></li>
+     <li><a href="https://submit.craigmerry.com" target="_blank" rel="noopener" data-dropbox-link>Upload Result (.tgz)</a></li>
+     <li><a href="https://github.com/craigm26/rtlab-runs/issues/new?template=propose-job.yml" target="_blank" rel="noopener">Propose a Published Job</a></li>
+     <li><a href="/partners/">University &amp; HPC Partners</a></li>
+    </ul>
+   </div>
+   <div>
+    <h4>Open Records</h4>
+    <ul>
+     <li><a href="/mission/">Governance &amp; Honesty</a></li>
+     <li><a href="https://craigmerry.com/rtlab/" target="_blank" rel="noopener">RT Lab Physics Notebook</a></li>
+     <li><a href="https://github.com/craigm26/rtlab-runs" target="_blank" rel="noopener">GitHub (rtlab-runs)</a></li>
+     <li><a href="/data/tracks.json">tracks.json</a> &middot; <a href="/llms.txt">llms.txt</a></li>
+     <li><a href="https://github.com/craigm26/antigravity-plugins" target="_blank" rel="noopener">Antigravity RT Lab Plugin</a></li>
+    </ul>
+   </div>
+  </div>
+  <div class="foot-base">
+   <span>Matter for Humanity &middot; Flagship track powered by RT Lab (Craig Merry)</span>
+   <span>Published crystals only &middot; Outputs shared under CC BY 4.0 &middot; Code MIT</span>
+  </div>
+ </div>
+</footer>
+</body>
+</html>

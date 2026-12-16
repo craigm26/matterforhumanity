@@ -1,0 +1,15 @@
+{
+  "name": "matterforhumanity-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Standalone Cloudflare Workers Static Assets site for matterforhumanity.org — Open Materials Compute Commons",
+  "scripts": {
+    "build": "python3 scripts/build.py",
+    "check": "python3 scripts/build.py --check",
+    "sync": "python3 scripts/sync_data.py",
+    "test": "node --test tests/site.test.mjs",
+    "dev": "npx wrangler dev",
+    "deploy": "npx wrangler deploy",
+    "deploy:redirect": "npx wrangler deploy -c wrangler.redirect.jsonc"
+  }
+}

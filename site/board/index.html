@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live Verification Board — Matter for Humanity</title>
+<meta name="description" content="Live multi-track Quantum ESPRESSO verification board synced from craigm26/rtlab-runs. Filter open and confirmed published-crystal jobs across 5 humanitarian tracks.">
+<link rel="canonical" href="https://matterforhumanity.org/board/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Matter for Humanity">
+<meta property="og:title" content="Live Verification Board — Matter for Humanity">
+<meta property="og:description" content="Live multi-track Quantum ESPRESSO verification board synced from craigm26/rtlab-runs. Filter open and confirmed published-crystal jobs across 5 humanitarian tracks.">
+<meta property="og:url" content="https://matterforhumanity.org/board/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Live Verification Board — Matter for Humanity">
+<meta name="twitter:description" content="Live multi-track Quantum ESPRESSO verification board synced from craigm26/rtlab-runs. Filter open and confirmed published-crystal jobs across 5 humanitarian tracks.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/AlegreyaSans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/AlegreyaSans-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM &amp; AI agent summary">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/config.js" defer></script><script src="/assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="mast">
+ <div class="wrap mast-in">
+  <a class="brand" href="/">
+   <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#141c13"/><polygon points="32,10 51,21 51,43 32,54 13,43 13,21" stroke="#f6f4ee" stroke-width="2.8" fill="none"/><line x1="32" y1="10" x2="32" y2="54" stroke="#7dd4be" stroke-width="2.2" stroke-opacity=".8"/><line x1="13" y1="21" x2="51" y2="43" stroke="#7dd4be" stroke-width="2.2" stroke-opacity=".8"/><line x1="51" y1="21" x2="13" y2="43" stroke="#7dd4be" stroke-width="2.2" stroke-opacity=".8"/><circle cx="32" cy="32" r="5.5" fill="#7dd4be"/></svg>
+   <span class="brand-text"><b>Matter for Humanity</b><span>Open Materials Compute Commons</span></span>
+  </a>
+  <nav class="nav" aria-label="Primary navigation">
+   <a href="/tracks/">Tracks</a><a href="/donate/">Donate Compute</a><a href="/board/" aria-current="page">Live Board</a><a href="/partners/">Partner Labs</a><a href="/mission/">Mission</a><a class="nav-cta" href="/donate/">Donate a Run</a>
+  </nav>
+ </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+ <div class="wrap">
+  <p class="kicker">Two-Independent-Donors confirmation &middot; SHA-256 input checks &middot; Anti-copy enforcement</p>
+  <h1>Live verification board</h1>
+  <p class="hero-lead">Every row below is a pre-registered Quantum ESPRESSO calculation on a published crystal. One run is never enough: a job only turns <strong>confirmed</strong> when a second, independent account reproduces the exact numbers within the declared tolerance.</p>
+  <div class="hero-cta">
+   <a class="btn btn-primary" href="https://colab.research.google.com/github/craigm26/rtlab-runs/blob/main/notebooks/auto-donor.ipynb" target="_blank" rel="noopener">Launch 1-Click Auto-Donor</a>
+   <button type="button" class="btn" id="board-pick-btn">Pick a random open job for me</button>
+   <a class="btn" href="https://submit.craigmerry.com" target="_blank" rel="noopener" data-dropbox-link>Upload Finished .tgz</a>
+   <a class="btn" href="https://github.com/craigm26/rtlab-runs/issues/new?template=propose-job.yml" target="_blank" rel="noopener">Propose a Published Job</a>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <div class="picked-banner" id="board-picked" hidden></div>
+
+  <div class="filter-bar" aria-label="Filter jobs by research track">
+   <div class="filter-group" role="group" aria-label="Research tracks"><button type="button" class="pill" data-board-track="all" aria-pressed="true">All tracks</button><button type="button" class="pill" data-board-track="superconductors" aria-pressed="false">Superconductors</button><button type="button" class="pill" data-board-track="batteries" aria-pressed="false">Batteries</button><button type="button" class="pill" data-board-track="climate-catalysts" aria-pressed="false">Climate Catalysts</button><button type="button" class="pill" data-board-track="clean-magnets" aria-pressed="false">Clean Magnets</button><button type="button" class="pill" data-board-track="clean-solar" aria-pressed="false">Clean Solar</button></div>
+   <div class="filter-group">
+    <span class="badge" id="board-sync-badge">Built-in snapshot</span>
+    <button type="button" class="btn btn-sm" id="board-sync-btn">Sync live</button>
+   </div>
+  </div>
+
+  <div class="filter-bar" aria-label="Filter jobs by confirmation status">
+   <div class="prog-wrap">
+    <strong id="board-prog-text">0 of 6 jobs confirmed</strong>
+    <div class="prog-track" aria-hidden="true"><div class="prog-fill" id="board-prog-fill"></div></div>
+   </div>
+   <div class="filter-group" role="group" aria-label="Confirmation status">
+    <button type="button" class="pill" data-board-status="all" aria-pressed="true">All</button>
+    <button type="button" class="pill" data-board-status="needs" aria-pressed="false">Needs confirmation</button>
+    <button type="button" class="pill" data-board-status="confirmed" aria-pressed="false">Confirmed</button>
+   </div>
+  </div>
+
+  <ul class="job-grid" id="main-board-list"></ul>
+
+  <aside class="covenant" style="margin-top:1.5rem">
+   <p><strong>What "confirmed" means:</strong> Two independent donors ran the exact same declared recipe and agreed within tolerance (<code>0.002</code> in every coupling row for MgB<sub>2</sub> grids, <code>0.01</code> for crystal jobs, <code>5.0 cm&minus;1</code> on soft phonon modes for confirmed unstable crystals, or the job's declared property tolerances for <code>recipe: "property"</code>). Confirmation checks numerical reproducibility of the recipe, not that the recipe is the final physics. Computed model output, not a measurement.</p>
+  </aside>
+ </div>
+</section>
+
+</main>
+<footer class="foot">
+ <div class="wrap">
+  <div class="foot-grid">
+   <div>
+    <h4>Matter for Humanity</h4>
+    <p>No room-temperature superconductor or breakthrough material is claimed as found, and this project has made zero experimental measurements. Any discovery from this project will go toward development and licensing dedicated to benefiting humanity through humanitarian and physical-world (environmental) funds. Donors are not paid and the lab takes no payments.</p>
+   </div>
+   <div>
+    <h4>Research Tracks</h4>
+    <ul>
+     <li><a href="/tracks/superconductors/">Superconductors (RT Lab)</a></li>
+     <li><a href="/tracks/batteries/">Cobalt-Free Batteries</a></li>
+     <li><a href="/tracks/climate-catalysts/">Climate Catalysts</a></li>
+     <li><a href="/tracks/clean-magnets/">Clean Magnets</a></li>
+     <li><a href="/tracks/clean-solar/">Clean Solar</a></li>
+    </ul>
+   </div>
+   <div>
+    <h4>Participate</h4>
+    <ul>
+     <li><a href="/donate/">Donate Spare Compute</a></li>
+     <li><a href="/board/">Live Verification Board</a></li>
+     <li><a href="https://submit.craigmerry.com" target="_blank" rel="noopener" data-dropbox-link>Upload Result (.tgz)</a></li>
+     <li><a href="https://github.com/craigm26/rtlab-runs/issues/new?template=propose-job.yml" target="_blank" rel="noopener">Propose a Published Job</a></li>
+     <li><a href="/partners/">University &amp; HPC Partners</a></li>
+    </ul>
+   </div>
+   <div>
+    <h4>Open Records</h4>
+    <ul>
+     <li><a href="/mission/">Governance &amp; Honesty</a></li>
+     <li><a href="https://craigmerry.com/rtlab/" target="_blank" rel="noopener">RT Lab Physics Notebook</a></li>
+     <li><a href="https://github.com/craigm26/rtlab-runs" target="_blank" rel="noopener">GitHub (rtlab-runs)</a></li>
+     <li><a href="/data/tracks.json">tracks.json</a> &middot; <a href="/llms.txt">llms.txt</a></li>
+     <li><a href="https://github.com/craigm26/antigravity-plugins" target="_blank" rel="noopener">Antigravity RT Lab Plugin</a></li>
+    </ul>
+   </div>
+  </div>
+  <div class="foot-base">
+   <span>Matter for Humanity &middot; Flagship track powered by RT Lab (Craig Merry)</span>
+   <span>Published crystals only &middot; Outputs shared under CC BY 4.0 &middot; Code MIT</span>
+  </div>
+ </div>
+</footer>
+</body>
+</html>
