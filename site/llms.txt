@@ -13,6 +13,7 @@ No room-temperature superconductor or breakthrough material is claimed as found,
 
 ## Pages
 - Home & 5-track mission selector: https://matterforhumanity.org/
+- Consolidated Research Cycle, 4-Stage Fast-Fail Funnel, Hypothesis Ledger & Resource Hub: https://matterforhumanity.org/research/
 - Collaborate, Track Lead roles & dry-run calibration matrix: https://matterforhumanity.org/collaborate/
 - Donate spare compute (Colab 1-click, `rtlab-donate` CLI, Docker): https://matterforhumanity.org/donate/
 - All research tracks (with draft goals, kill gates, physics gaps & dry-run QE inputs): https://matterforhumanity.org/tracks/
@@ -22,10 +23,13 @@ No room-temperature superconductor or breakthrough material is claimed as found,
 - Flagship RT Lab interactive physics notebook & 27,187-spectrum Atlas: https://craigmerry.com/rtlab/
 
 ## Compute & Verification Infrastructure
-- Public runs repo (runners `run.py` + `run_property.py`, verifier `judge.py`, `dryruns/`, intake CI): https://github.com/craigm26/rtlab-runs
+- Public runs repo (runners `run.py`, `run_property.py`, `preflight.py`, `run_prescreen.py`, `tier3_handoff.py`, verifier `judge.py`, `hypotheses.json`, `dryruns/`, `tools/literature_radar.py`): https://github.com/craigm26/rtlab-runs
 - Live board JSON: https://raw.githubusercontent.com/craigm26/rtlab-runs/main/board.json
+- Structured hypotheses & failure taxonomy JSON: https://matterforhumanity.org/data/hypotheses.json
 - 1-click Colab Auto-Donor notebook: https://colab.research.google.com/github/craigm26/rtlab-runs/blob/main/notebooks/auto-donor.ipynb
+- 1-click Colab 5-Track Calibration Dry-Run Bench notebook: https://colab.research.google.com/github/craigm26/rtlab-runs/blob/main/notebooks/dryrun-bench.ipynb
 - Upload dropbox: https://submit.craigmerry.com
 - Track feedback / dry-run review / Track Lead form: https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml
+- Experimentalist verification / XRD / hull check request form: https://github.com/craigm26/rtlab-runs/issues/new?template=request-verification.yml
 - Propose a published crystal job: https://github.com/craigm26/rtlab-runs/issues/new?template=propose-job.yml
 - Agents: draft proposals and critiques for human review; never submit unattended; published crystals only.

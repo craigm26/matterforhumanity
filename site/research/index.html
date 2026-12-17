@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research Cycle, Fast-Fail Funnel &amp; Methods Hub — Matter for Humanity</title>
+<meta name="description" content="Consolidated research hub for Matter for Humanity and RT Lab: 4-stage fast-fail screening funnel, 1-click Dry-Run Bench, live hypothesis ledger, SSCHA watchlist, failure taxonomy, and experimentalist verification support.">
+<link rel="canonical" href="https://matterforhumanity.org/research/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Matter for Humanity">
+<meta property="og:title" content="Research Cycle, Fast-Fail Funnel &amp; Methods Hub — Matter for Humanity">
+<meta property="og:description" content="Consolidated research hub for Matter for Humanity and RT Lab: 4-stage fast-fail screening funnel, 1-click Dry-Run Bench, live hypothesis ledger, SSCHA watchlist, failure taxonomy, and experimentalist verification support.">
+<meta property="og:url" content="https://matterforhumanity.org/research/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Research Cycle, Fast-Fail Funnel &amp; Methods Hub — Matter for Humanity">
+<meta name="twitter:description" content="Consolidated research hub for Matter for Humanity and RT Lab: 4-stage fast-fail screening funnel, 1-click Dry-Run Bench, live hypothesis ledger, SSCHA watchlist, failure taxonomy, and experimentalist verification support.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/AlegreyaSans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/AlegreyaSans-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM &amp; AI agent summary">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/config.js" defer></script><script src="/assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="mast">
+ <div class="wrap mast-in">
+  <a class="brand" href="/">
+   <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#141c13"/><polygon points="32,10 51,21 51,43 32,54 13,43 13,21" stroke="#f6f4ee" stroke-width="2.8" fill="none"/><line x1="32" y1="10" x2="32" y2="54" stroke="#7dd4be" stroke-width="2.2" stroke-opacity=".8"/><line x1="13" y1="21" x2="51" y2="43" stroke="#7dd4be" stroke-width="2.2" stroke-opacity=".8"/><line x1="51" y1="21" x2="13" y2="43" stroke="#7dd4be" stroke-width="2.2" stroke-opacity=".8"/><circle cx="32" cy="32" r="5.5" fill="#7dd4be"/></svg>
+   <span class="brand-text"><b>Matter for Humanity</b><span>Open Materials Compute Commons</span></span>
+  </a>
+  <nav class="nav" aria-label="Primary navigation">
+   <a href="/tracks/">Tracks</a><a href="/research/" aria-current="page">Research</a><a href="/collaborate/">Collaborate</a><a href="/donate/">Donate</a><a href="/board/">Board</a><a href="/partners/">Partners</a><a href="/mission/">Mission</a><a class="nav-cta" href="/donate/">Donate a Run</a>
+  </nav>
+ </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+ <div class="wrap">
+  <p class="kicker">Consolidated Scientific Methods Hub &middot; 4-Stage Fast-Fail Funnel &middot; Published Crystals Only</p>
+  <h1>How we search, test, and falsify materials hypotheses</h1>
+  <p class="hero-lead">Everything across Matter for Humanity and RT Lab in one place: our <strong>4-stage fast-fail screening pipeline</strong> (cutting wasted DFPT compute by 5&ndash;20&times;), our <strong>1-click Colab Dry-Run Bench</strong>, our structured <strong>Hypothesis &amp; Failure Taxonomy Ledger</strong>, the <strong>SSCHA Quantum-Stabilization Watchlist</strong>, and direct verification support for experimental labs.</p>
+  <div class="hero-cta">
+   <a class="btn btn-primary" href="https://colab.research.google.com/github/craigm26/rtlab-runs/blob/main/notebooks/dryrun-bench.ipynb" target="_blank" rel="noopener">Open 1-Click Dry-Run Bench (Colab)</a>
+   <a class="btn" href="https://github.com/craigm26/rtlab-runs/issues/new?template=request-verification.yml" target="_blank" rel="noopener">Request a Verification Check (Experimentalists)</a>
+   <a class="btn" href="https://craigmerry.com/rtlab/" target="_blank" rel="noopener">Open RT Lab Physics Notebook &amp; Atlas &rarr;</a>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="funnel" aria-labelledby="h-fun">
+ <div class="wrap">
+  <div class="band-head">
+   <h2 id="h-fun">The 4-stage fast-fail funnel (seconds before hours)</h2>
+   <p>Rather than sending raw crystals straight into 60-minute electron&ndash;phonon runs, every candidate passes cheap, deterministic kill gates first &mdash; saving volunteer Colab units for genuinely open questions.</p>
+  </div>
+  <div class="grid-2"><article class="card"><div class="track-top"><span class="badge badge-active">Stage 0</span><span class="badge">&lt; 1 sec (local CPU)</span></div><h3>Zero-Second Preflight &amp; Multi-Hull Linter</h3><p class="muted">Unreduced conventional cells (saves 8-64x DFPT cost), PAW core-sphere overlaps at high pressure, unpublished specs, non-Colab cell sizes, and PBEsol-only hydride hull traps; also emits zero-cost simulated Cu K-alpha powder XRD peaks for experimentalists.</p><p class="small" style="margin-top:auto"><strong>Tool:</strong> <code>preflight.py</code> &middot; <strong>Est. cost:</strong> 0</p></article><article class="card"><div class="track-top"><span class="badge badge-active">Stage 1</span><span class="badge">2-5 min (Colab CPU)</span></div><h3>2-Minute Electronic, Magnetic &amp; Soft-Mode Prescreen</h3><p class="muted">Insulators, hidden Stoner magnets (spin-polarized pw.x nspin=2), low H/sigma-orbital share at E_F (projwfc.x), and deep harmonic soft modes at Gamma/zone-boundary q_check (ph.x single-q) — while tagging shallow soft modes (-120..-20 cm-1) for the Tier-3 SSCHA watchlist.</p><p class="small" style="margin-top:auto"><strong>Tool:</strong> <code>run_prescreen.py</code> &middot; <strong>Est. cost:</strong> ~0.01</p></article><article class="card"><div class="track-top"><span class="badge badge-active">Stage 2</span><span class="badge">10-60 min (Colab CPU)</span></div><h3>Two-Donor Verified DFPT / Property Calculation</h3><p class="muted">Full harmonic alpha2F(omega) or spin/DOS/gap observables confirmed by two independent donor accounts, with zero-cost smearing-spread diagnostics, frequency-band lambda breakdown, and mu* sensitivity sweeps.</p><p class="small" style="margin-top:auto"><strong>Tool:</strong> <code>run.py / run_property.py + judge.py</code> &middot; <strong>Est. cost:</strong> 0.02-0.14</p></article><article class="card"><div class="track-top"><span class="badge badge-active">Stage 3</span><span class="badge">12-72+ hr (Partner HPC)</span></div><h3>Partner Lab HPC Handoff (EPW / SSCHA / SCDFT / AIMD)</h3><p class="muted">Resolving anisotropic/full-bandwidth multi-gap pairing (EPW), quantum zero-point anharmonic stabilization or hardening (python-sscha), ab-initio Coulomb repulsion (SCDFT/RPA), and finite-temperature kinetic survival (BOMD/NEB).</p><p class="small" style="margin-top:auto"><strong>Tool:</strong> <code>tier3_handoff.py</code> &middot; <strong>Est. cost:</strong> University / National Lab cluster</p></article></div>
+  <div class="grid-2" style="margin-top:1.1rem">
+   <div class="cmd-card">
+    <div class="cmd-head"><span>Stage 0 (&lt;1 s): PAW overlap, primitive cell, cost &amp; Cu K&alpha; XRD</span><button type="button" class="btn btn-sm" data-copy-target="cmd-s0">Copy</button></div>
+    <pre class="code-block"><code id="cmd-s0">python3 preflight.py dryruns/h3s-200gpa-dryrun.json --xrd</code></pre>
+   </div>
+   <div class="cmd-card">
+    <div class="cmd-head"><span>Stage 1 (2&ndash;5 min): Spin-polarized SCF, PDOS &amp; single-q soft-mode check</span><button type="button" class="btn btn-sm" data-copy-target="cmd-s1">Copy</button></div>
+    <pre class="code-block"><code id="cmd-s1">python3 run_prescreen.py dryruns/h3s-200gpa-dryrun.json ./prescreen-out</code></pre>
+   </div>
+   <div class="cmd-card">
+    <div class="cmd-head"><span>Stage 3 (Partner HPC): Generate EPW, SSCHA &amp; 293 K AIMD handoff pack</span><button type="button" class="btn btn-sm" data-copy-target="cmd-s3">Copy</button></div>
+    <pre class="code-block"><code id="cmd-s3">python3 tier3_handoff.py jobs/li2bh6-0gpa-q2.json ./handoff-out --methods sscha epw aimd</code></pre>
+   </div>
+   <div class="cmd-card">
+    <div class="cmd-head"><span>Weekly Preprint Triage Radar (human-reviewed arXiv briefs)</span><button type="button" class="btn btn-sm" data-copy-target="cmd-rad">Copy</button></div>
+    <pre class="code-block"><code id="cmd-rad">python3 tools/literature_radar.py --category cond-mat.supr-con --markdown</code></pre>
+   </div>
+  </div>
+  <aside class="covenant" style="margin-top:1.1rem"><p><strong>Live zero-cost diagnostic example (<code>mgb2-grid-48</code>, <code>board.json</code>):</strong> <code>judge.py</code> now automatically flags smearing spread across 0.015&ndash;0.040 Ry (<code>drift_pct=26.1%</code>, status <code>drifting</code>), splits coupling into low (&lt;60 meV: <code>0.2549</code>) vs mid (60&ndash;120 meV: <code>0.4514</code>), and computes isotropic Allen&ndash;Dynes T<sub>c</sub> at &mu;* = 0.10 (<code>26.1 K</code> vs 39 K measured at 1 bar, confirming the need for two-gap anisotropic EPW) at zero extra compute cost.</p></aside>
+ </div>
+</section>
+
+<section class="band band-alt" id="hypotheses" aria-labelledby="h-hyp">
+ <div class="wrap">
+  <div class="band-head">
+   <h2 id="h-hyp">Live hypothesis ledger &amp; mechanism gate profiles</h2>
+   <p>Synced from <code>hypotheses.json</code>. Every hypothesis declares its pressure, evidence class, failure tags, and exact next falsification step &mdash; expanding beyond generic bulk hydrides into non-hydride covalent &sigma;-band frameworks, strained ambient films, and four non-superconductor tracks.</p>
+  </div>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>ID / Status</th><th>Hypothesis &amp; Falsifiable Question</th><th>Evidence &amp; Pressure</th><th>Linked Specs / Tags</th><th>Next Step</th></tr></thead>
+    <tbody><tr><td><strong>H-01</strong><br><span class="badge">testing-stage2</span></td><td><strong>Quantifying isotropic k-mesh &amp; smearing convergence in MgB2 (0 GPa control)</strong><br><span class="small">At what electron k-mesh (16^3 to 48^3) does QE isotropic lambda stabilize across smearings on a 6^3 q-mesh, and how cleanly does our automated smearing-spread diagnostic flag coarse-mesh error cancellation?</span></td><td class="small"><code>computed_here</code><br>1 bar (0 GPa)</td><td class="small"><code>mgb2-grid-16</code>, <code>mgb2-grid-24</code>, <code>mgb2-grid-32</code>, <code>mgb2-grid-40</code>, <code>mgb2-grid-48</code><br><code>smearing_unconverged</code></td><td class="small">Complete second independent donor confirmations on mgb2-grid-16..48, then benchmark against Tier-2/3 EPW anisotropic two-gap MgB2 (~39 K measured at 1 bar).</td></tr><tr><td><strong>H-02</strong><br><span class="badge">sscha-watchlist</span></td><td><strong>Does Li2BH6 hold together at 1 bar once quantum zero-point motion is included?</strong><br><span class="small">Alexandria lists Fm-3m Li2BH6 as stable at 1 bar, while Sun et al. (2026) and RT Lab&#x27;s harmonic PBE PAW run find a -82.2 cm-1 soft mode at L. Does second-donor confirmation lock in harmonic instability, and does Tier-3 SSCHA stabilize it?</span></td><td class="small"><code>computed_here</code><br>1 bar (0 GPa)</td><td class="small"><code>li2bh6-0gpa-q2</code><br><code>shallow_soft_mode_sscha_needed</code></td><td class="small">Collect 2nd independent Colab run for li2bh6-0gpa-q2; hand off tier3_handoff.py SSCHA pack to Partner HPC.</td></tr><tr><td><strong>H-03</strong><br><span class="badge">dry-run-ready</span></td><td><strong>Colab-feasible high-pressure positive control: Im-3m H3S at 200 GPa (PBE PAW)</strong><br><span class="small">Does 4-atom PBE PAW Im-3m H3S at k=12^3, q=4^3 reproduce strong high-frequency H coupling (lambda ~1.8-2.2) without the Fourier-interpolated soft modes seen in our earlier coarse LDA run?</span></td><td class="small"><code>predicted_literature</code><br>200 GPa</td><td class="small"><code>h3s-200gpa-dryrun</code><br><span class="small">none yet</span></td><td class="small">Execute via 1-click Dry-Run Bench Colab notebook (~15-35 min High-RAM) and verify smearing/Fourier behavior before promoting to jobs/.</td></tr><tr><td><strong>H-04</strong><br><span class="badge">partner-hpc-needed</span></td><td><strong>Supporting megabar DAC experiments: La-Sc-H (Du et al., Nature 2026, 240-260 GPa)</strong><br><span class="small">Which competing La-Sc-H stoichiometries (P6/mmm LaSc2H24 vs lower-H phases) match XRD/Raman and precursor reaction enthalpies from LaSc2 + NH3BH3 at 240-260 GPa under quantum anharmonic SSCHA?</span></td><td class="small"><code>measured_unconfirmed</code><br>250 GPa</td><td class="small"><span class="small">design / HPC</span><br><code>exceeds_colab_tier</code></td><td class="small">Stage-0/1 XRD &amp; precursor enthalpy checks in Tier 1-2; full 27-atom DFPT + SSCHA routed to Partner HPC labs (see notes/2026-12-16-lasch-nature-2026.md).</td></tr><tr><td><strong>H-05</strong><br><span class="badge">stage1-design</span></td><td><strong>Bypassing the hydride ceiling via explicit supercell-doped B-C clathrate sigma bands</strong><br><span class="small">Among the 30 fast-mode B-C frameworks in the Alexandria Atlas (fast share &gt;= 50%), which ordered supercell guest substitutions preserve dynamic stability at 1 bar without VCA artifacts or NH4+ rotational collapse?</span></td><td class="small"><code>predicted_literature</code><br>1 bar (0 GPa)</td><td class="small"><span class="small">design / HPC</span><br><code>vca_doping_artifact</code> <code>shallow_soft_mode_sscha_needed</code></td><td class="small">Run Stage-0 preflight + Stage-1 spin/projwfc/q_check prescreen on published SrB3C3-family ordered supercells.</td></tr><tr><td><strong>H-06</strong><br><span class="badge">stage1-design</span></td><td><strong>Epitaxial compressive strain at 1 bar as a substitute for hydrostatic pressure</strong><br><span class="small">Inspired by 2025 ambient-pressure strained La3Ni2O7 thin-film measurements (42-45 K onset on SrLaAlO4), which layered covalent or hydride films achieve high-pressure-like bonding at 1 bar under realistic &lt;=3% substrate strain?</span></td><td class="small"><code>measured</code><br>1 bar (0 GPa)</td><td class="small"><span class="small">design / HPC</span><br><span class="small">none yet</span></td><td class="small">Seek condensed-matter Track Lead feedback on fixed-in-plane (cell_dofree=&#x27;z&#x27;) strained-film benchmark recipes.</td></tr><tr><td><strong>H-07</strong><br><span class="badge">dry-run-ready</span></td><td><strong>Clean Magnets Pilot #2: L10-FeNi (tetrataenite) collinear calibration -&gt; SOC MAE recipe</strong><br><span class="small">Does our PBE PAW property dry-run reproduce L10-FeNi&#x27;s ~3.2-3.4 Bohr/cell magnetic moment cleanly on Colab, laying the verified baseline for a non-collinear spin-orbit MAE (K_u) recipe?</span></td><td class="small"><code>measured</code><br>1 bar (0 GPa)</td><td class="small"><code>feni-l10-dryrun</code><br><span class="small">none yet</span></td><td class="small">Run feni-l10-dryrun in the 1-click Dry-Run Bench notebook and gather magnetics Track Lead critique on SOC K_u gates.</td></tr><tr><td><strong>H-08</strong><br><span class="badge">dry-run-ready</span></td><td><strong>Cross-track calibration baselines: alpha-NaFeO2 (Batteries), diamond Si (Solar), fcc Pt (Catalysts)</strong><br><span class="small">Do our pinned PBE PAW property dry-runs verify clean SCF/NSCF/DOS timings and reference observables on Colab before domain Track Leads specify DFT+U voltages, HSE06/mBJ gaps, and slab adsorption recipes?</span></td><td class="small"><code>measured</code><br>1 bar (0 GPa)</td><td class="small"><code>nafeo2-pbe-dryrun</code>, <code>si-diamond-dryrun</code>, <code>pt-fcc-dryrun</code><br><span class="small">none yet</span></td><td class="small">Execute all three in the 1-click Dry-Run Bench notebook and collect Track Lead reviews via /collaborate/.</td></tr></tbody>
+   </table>
+  </div>
+  <div class="grid-2" style="margin-top:1.35rem"><article class="card"><div class="track-top"><span class="badge badge-active">reconciled</span><code>hydride_1bar</code></div><h3>Hydride 1-Bar Profile (Reconciled 6 Gates)</h3><p class="small"><strong>Pressure scope:</strong> 1 bar (0.0001 GPa)</p><ul class="gap-list"><li>Gate 1: Metal at E_F (N(E_F) &gt;= 0.15 states/eV) and non-magnetic (abs_mag &lt;= 0.25 Bohr/cell)</li><li>Gate 2: Relaxed at 1 bar (|P| &lt;= 0.5 GPa, max force &lt;= 0.01 eV/A) and multi-hull PBE + PBEsol checked</li><li>Gate 3: Harmonically stable across q-mesh (min omega &gt;= -20 cm-1; shallow -120..-20 cm-1 routed to SSCHA watchlist)</li><li>Gate 4: Valid alpha2F(omega) spectrum with smearing spread &lt;= 15% and hydrogen participation &gt;= 0.50</li><li>Gate 5: Strong high-frequency coupling (fast &gt;120 meV share supporting &gt;= 293 K isotropic Eliashberg at mu*=0.10)</li><li>Gate 6: Independent 2-donor confirmation -&gt; earns Tier-3 EPW + SSCHA + SCDFT + AIMD verification (never a discovery claim)</li></ul></article><article class="card"><div class="track-top"><span class="badge badge-pilot">draft-seeking-review</span><code>covalent_framework_1bar</code></div><h3>Covalent Light-Element Framework Profile (Non-Hydride)</h3><p class="small"><strong>Pressure scope:</strong> 1 bar (0.0001 GPa)</p><ul class="gap-list"><li>Drops Gate 4 hydrogen share; requires B/C/N sigma-orbital projection &gt;= 0.35 of N(E_F) via projwfc.x</li><li>Explicit ordered + disordered supercell doping mandatory — NEVER Virtual Crystal Approximation (VCA) or rigid-band shifts (lesson of Li_xBC)</li><li>Spin-polarized SCF confirms non-magnetic ground state (abs_mag &lt;= 0.25 Bohr/cell)</li><li>Harmonic stability &gt;= -20 cm-1 across full BZ (or SSCHA check for molecular cage guests like NH4+)</li><li>Tier-2/3 anisotropic multi-gap EPW mandatory (isotropic Eliashberg underestimates sigma-band gaps by ~2x as in MgB2)</li></ul></article><article class="card"><div class="track-top"><span class="badge badge-pilot">draft-seeking-review</span><code>strained_film_1bar</code></div><h3>Epitaxially Strained Film Profile (1-Bar Substrate Mimic)</h3><p class="small"><strong>Pressure scope:</strong> 1 bar with fixed in-plane substrate lattice (cell_dofree=&#x27;z&#x27;)</p><ul class="gap-list"><li>In-plane lattice locked to a real, commercially available epitaxial substrate (e.g., SrLaAlO4, LaAlO3, SrTiO3) within &lt;= 3% mismatch</li><li>Out-of-plane relaxation (cell_dofree=&#x27;z&#x27;) plus explicit oxygen/hydrogen vacancy formation energy check</li><li>Spin-polarized magnetic &amp; charge-order competition check before any pairing proxy</li><li>Clear separation between phonon DFPT proxies and correlated-electron descriptors (cRPA/DMFT/FLEX)</li></ul></article><article class="card"><div class="track-top"><span class="badge badge-active">active-control</span><code>high_pressure_control</code></div><h3>High-Pressure Positive-Control Profile (Calibration Only)</h3><p class="small"><strong>Pressure scope:</strong> P &gt; 1 GPa (strictly separate from 1-bar claims)</p><ul class="gap-list"><li>Stage-0 PAW core-sphere overlap check mandatory at compressed bond lengths (Rcut_A + Rcut_B &lt; d_min)</li><li>Pressure stated alongside every Tc and compared explicitly against measured high-pressure data and harmonic-vs-anharmonic caveats</li><li>Never quoted as ambient-pressure progress</li></ul></article></div>
+ </div>
+</section>
+
+<section class="band" id="sscha-watchlist" aria-labelledby="h-sscha">
+ <div class="wrap">
+  <div class="band-head">
+   <h2 id="h-sscha">SSCHA quantum-stabilization watchlist &amp; failure taxonomy</h2>
+   <p>Standard high-throughput harmonic screens discard any crystal with a shallow imaginary mode &mdash; even though <em>Fm-3m</em> LaH<sub>10</sub> (250 K measured at 170 GPa) is harmonically unstable until quantum zero-point motion stabilizes it. We route shallow soft modes (<code>&minus;120..&minus;20 cm&minus;1</code>) to Partner HPC SSCHA packs while tagging every killed run with a structured failure code.</p>
+  </div>
+  <div class="grid-3"><article class="card"><div class="track-top"><span class="badge badge-pilot">SSCHA Watchlist</span><span class="badge">1 bar (0 GPa)</span></div><h3>Li2BH6 (Fm-3m)</h3><p class="small"><strong>Harmonic lowest mode:</strong> <code>-82.2 cm&minus;1</code> &middot; <code>computed_here</code></p><p class="muted">RT Lab PBE PAW run found a single shallow A2u soft mode (-82.2 cm-1 at L) at 0 GPa, matching Sun et al. 2026 (10.1103/xw5d-vsyg, predicted_literature 121.25 K at 16 GPa). Shallow enough that Tier-3 python-sscha quantum ZPE could either stabilize or conclusively rule out 1-bar survival.</p><p class="small" style="margin-top:auto"><code>python3 tier3_handoff.py jobs/li2bh6-0gpa-q2.json ./handoff-out --methods sscha aimd</code></p></article><article class="card"><div class="track-top"><span class="badge badge-pilot">SSCHA Watchlist</span><span class="badge">1 bar (0 GPa)</span></div><h3>Sr(NH4)B6C6 (clathrate)</h3><p class="small"><strong>Harmonic lowest mode:</strong> <code>-65.0 cm&minus;1</code> &middot; <code>computed_here</code></p><p class="muted">After withdrawing the unrelaxed first run (2026-09-23-srnh4b6c6), RT Lab&#x27;s relaxed harmonic check showed soft zone-boundary branches at 0 GPa vs predicted_literature 85 K (Sun et al. 2024, 10.1038/s42005-024-01814-3). Needs Tier-3 SSCHA + NH4+ rotational-disorder AIMD.</p><p class="small" style="margin-top:auto"><code>See notes/techniques-roadmap.md (Track B1 + Track A2)</code></p></article><article class="card"><div class="track-top"><span class="badge badge-pilot">SSCHA Watchlist</span><span class="badge">170 GPa</span></div><h3>LaH10 (Fm-3m, 170 GPa control)</h3><p class="small"><strong>Harmonic lowest mode:</strong> <code>-110.0 cm&minus;1</code> &middot; <code>predicted_literature</code></p><p class="muted">Canonical proof that harmonic instability can be a false negative: measured 250 K at 170 GPa (Drozdov 2019), harmonically unstable below ~230 GPa, stabilized down to ~130 GPa by quantum ZPE in SSCHA (Errea et al., Nature 578, 66, 2020).</p><p class="small" style="margin-top:auto"><code>Reference control for validating Partner HPC SSCHA pipelines</code></p></article></div>
+  <div class="table-wrap" style="margin-top:1.35rem">
+   <table>
+    <thead><tr><th>Kill Code</th><th>Failure Mode</th><th>Caught At</th><th>Why It Matters</th></tr></thead>
+    <tbody><tr><td><code>pbe_hull_trap</code></td><td><strong>PBEsol-Only Hull Trap</strong></td><td><span class="badge">Stage 0</span></td><td class="small">Phase sits near 0 meV/atom on Alexandria&#x27;s smaller PBEsol hull but &gt;100 meV/atom above the full PBE hull once competing hydrides are included (e.g. FeH5 198 meV/atom, Mg2PtH6 192 meV/atom).</td></tr><tr><td><code>paw_core_overlap</code></td><td><strong>PAW Core-Sphere Overlap</strong></td><td><span class="badge">Stage 0</span></td><td class="small">Under megabar compression, augmentation spheres overlap (Rcut_A + Rcut_B &gt;= d_min), invalidating DFT forces and phonons unless harder pseudopotentials are used.</td></tr><tr><td><code>exceeds_colab_tier</code></td><td><strong>Exceeds Tier-1 Colab Budget</strong></td><td><span class="badge">Stage 0</span></td><td class="small">Large primitive cell or electron count (e.g. 27-atom P6/mmm LaSc2H24) requires 15-120x more time than Colab CPU -&gt; route to Tier-3 Partner HPC instead of timing out volunteers.</td></tr><tr><td><code>stoner_magnetic</code></td><td><strong>Stoner / Hidden Magnetism</strong></td><td><span class="badge">Stage 1</span></td><td class="small">High d-band N(E_F) triggers ferromagnetic or antiferromagnetic polarization under spin-polarized SCF, suppressing conventional s-wave pairing.</td></tr><tr><td><code>low_fast_mode_share</code></td><td><strong>Low Light-Atom / Sigma E_F Share</strong></td><td><span class="badge">Stage 1</span></td><td class="small">Hydrogen 1s or covalent B/C/N sigma states carry too little density of states at E_F to drive strong coupling above 120 meV.</td></tr><tr><td><code>shallow_soft_mode_sscha_needed</code></td><td><strong>Shallow Harmonic Soft Mode (-120..-20 cm-1)</strong></td><td><span class="badge">Stage 1 / Stage 2</span></td><td class="small">Harmonic DFPT finds a shallow imaginary phonon that quantum zero-point motion (SSCHA) might stabilize (as in LaH10) — moved to SSCHA Watchlist rather than discarded.</td></tr><tr><td><code>harmonic_soft_mode</code></td><td><strong>Deep Dynamical Instability (&lt; -120 cm-1)</strong></td><td><span class="badge">Stage 1 / Stage 2</span></td><td class="small">Severe lattice collapse or spontaneous H2 dimerization unlikely to survive even with quantum ZPE.</td></tr><tr><td><code>smearing_unconverged</code></td><td><strong>Smearing / Coarse-q Drift</strong></td><td><span class="badge">Stage 2</span></td><td class="small">Coupling lambda drifts &gt;15-35% across physical Gaussian smearings (0.015-0.040 Ry) or shows Fourier-interpolation negative modes -&gt; needs finer k/q or EPW Wannier interpolation.</td></tr><tr><td><code>vca_doping_artifact</code></td><td><strong>VCA / Rigid-Band Doping Artifact</strong></td><td><span class="badge">Stage 0 / Review</span></td><td class="small">Literature claim relies on Virtual Crystal Approximation or rigid-band shift without explicit supercell relaxation or layer-buckling phonons (classic Li_xBC failure mode).</td></tr><tr><td><code>disorder_collapse</code></td><td><strong>Cation / Vacancy Disorder Collapse</strong></td><td><span class="badge">Stage 1 / Stage 3</span></td><td class="small">Ordered unit cell gives high Tc, but realistic chemical disorder or off-stoichiometry slashes N(E_F) and Tc (e.g., published MgAlFeH6 ordered 130 K vs random-alloy 40 K at 0 GPa).</td></tr></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section class="band band-alt" id="resources" aria-labelledby="h-res">
+ <div class="wrap">
+  <div class="band-head">
+   <h2 id="h-res">Consolidated resource directory &amp; experimental lab support</h2>
+   <p>One front door for every notebook, dataset, audit note, and verification request across Matter for Humanity and RT Lab.</p>
+  </div>
+  <div class="grid-3">
+   <article class="card">
+    <span class="badge badge-active">For Experimentalists</span>
+    <h3>Phase ID, XRD/Raman &amp; hull verification</h3>
+    <p class="muted">Running DAC, thin-film, battery, or magnet synthesis? Request a published-structure Cu K&alpha; XRD simulation, PBE vs. PBEsol hull cross-check, or Tier 1/2/3 compute feasibility audit.</p>
+    <div class="action-row" style="margin-top:auto">
+     <a class="btn btn-sm btn-primary" href="https://github.com/craigm26/rtlab-runs/issues/new?template=request-verification.yml" target="_blank" rel="noopener">Request Verification</a>
+     <a class="btn btn-sm" href="https://github.com/craigm26/rtlab-runs/blob/main/notes/2026-12-16-lasch-nature-2026.md" target="_blank" rel="noopener">La&ndash;Sc&ndash;H Audit</a>
+    </div>
+   </article>
+   <article class="card">
+    <span class="badge badge-pilot">1-Click Calibration</span>
+    <h3>5-Track Dry-Run Lab Bench</h3>
+    <p class="muted">Test all 5 pinned calibration benchmarks (H<sub>3</sub>S 200 GPa control, L1<sub>0</sub>-FeNi, &alpha;-NaFeO<sub>2</sub>, diamond Si, fcc Pt) in one Colab notebook with automatic preflight checks and local judge diagnostics.</p>
+    <div class="action-row" style="margin-top:auto">
+     <a class="btn btn-sm btn-primary" href="https://colab.research.google.com/github/craigm26/rtlab-runs/blob/main/notebooks/dryrun-bench.ipynb" target="_blank" rel="noopener">Open Dry-Run Bench</a>
+     <a class="btn btn-sm" href="/collaborate/#dryrun-table">Inspect All 5 Specs</a>
+    </div>
+   </article>
+   <article class="card">
+    <span class="badge">Deep Physics &amp; AI Tools</span>
+    <h3>RT Lab Atlas, Roadmap &amp; Antigravity Plugin</h3>
+    <p class="muted">Inspect RT Lab's interactive Eliashberg solver and 27,187-spectrum Alexandria Atlas, read the full EPW/SSCHA/SCDFT techniques roadmap, or run our adversarial <code>rtlab-skeptic</code> agent inside Antigravity.</p>
+    <div class="action-row" style="margin-top:auto">
+     <a class="btn btn-sm btn-primary" href="https://craigmerry.com/rtlab/" target="_blank" rel="noopener">RT Lab Notebook &amp; Atlas</a>
+     <a class="btn btn-sm" href="https://github.com/craigm26/rtlab-runs/blob/main/notes/techniques-roadmap.md" target="_blank" rel="noopener">Techniques Roadmap</a>
+     <a class="btn btn-sm" href="https://github.com/craigm26/antigravity-plugins" target="_blank" rel="noopener">Antigravity Plugin</a>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+</main>
+<footer class="foot">
+ <div class="wrap">
+  <div class="foot-grid">
+   <div>
+    <h4>Matter for Humanity</h4>
+    <p>No room-temperature superconductor or breakthrough material is claimed as found, and this project has made zero experimental measurements. Any discovery from this project will go toward development and licensing dedicated to benefiting humanity through humanitarian and physical-world (environmental) funds. Donors are not paid and the lab takes no payments.</p>
+   </div>
+   <div>
+    <h4>Research Tracks</h4>
+    <ul>
+     <li><a href="/tracks/superconductors/">Superconductors (RT Lab)</a></li>
+     <li><a href="/tracks/batteries/">Cobalt-Free Batteries</a></li>
+     <li><a href="/tracks/climate-catalysts/">Climate Catalysts</a></li>
+     <li><a href="/tracks/clean-magnets/">Clean Magnets</a></li>
+     <li><a href="/tracks/clean-solar/">Clean Solar</a></li>
+    </ul>
+   </div>
+   <div>
+    <h4>Participate</h4>
+    <ul>
+     <li><a href="/donate/">Donate Spare Compute</a></li>
+     <li><a href="/research/">Research Cycle &amp; Fast-Fail Hub</a></li>
+     <li><a href="/collaborate/">Help Define Tracks &amp; Dry-Runs</a></li>
+     <li><a href="/board/">Live Verification Board</a></li>
+     <li><a href="https://colab.research.google.com/github/craigm26/rtlab-runs/blob/main/notebooks/dryrun-bench.ipynb" target="_blank" rel="noopener">1-Click Dry-Run Bench (Colab)</a></li>
+     <li><a href="https://github.com/craigm26/rtlab-runs/issues/new?template=request-verification.yml" target="_blank" rel="noopener">Request Verification (Labs)</a></li>
+     <li><a href="/partners/">University &amp; HPC Partners</a></li>
+    </ul>
+   </div>
+   <div>
+    <h4>Open Records</h4>
+    <ul>
+     <li><a href="/mission/">Governance &amp; Honesty</a></li>
+     <li><a href="https://craigmerry.com/rtlab/" target="_blank" rel="noopener">RT Lab Physics Notebook</a></li>
+     <li><a href="https://github.com/craigm26/rtlab-runs" target="_blank" rel="noopener">GitHub (rtlab-runs)</a></li>
+     <li><a href="/data/tracks.json">tracks.json</a> &middot; <a href="/data/hypotheses.json">hypotheses.json</a> &middot; <a href="/llms.txt">llms.txt</a></li>
+     <li><a href="https://github.com/craigm26/antigravity-plugins" target="_blank" rel="noopener">Antigravity RT Lab Plugin</a></li>
+    </ul>
+   </div>
+  </div>
+  <div class="foot-base">
+   <span>Matter for Humanity &middot; Flagship track powered by RT Lab (Craig Merry)</span>
+   <span>Published crystals only &middot; Outputs shared under CC BY 4.0 &middot; Code MIT</span>
+  </div>
+ </div>
+</footer>
+</body>
+</html>

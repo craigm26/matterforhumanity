@@ -26,9 +26,11 @@ SITE = ROOT / 'site'
 ORIGIN = 'https://matterforhumanity.org'
 RUNS_REPO = 'https://github.com/craigm26/rtlab-runs'
 AUTO_DONOR_URL = 'https://colab.research.google.com/github/craigm26/rtlab-runs/blob/main/notebooks/auto-donor.ipynb'
+DRYRUN_BENCH_URL = 'https://colab.research.google.com/github/craigm26/rtlab-runs/blob/main/notebooks/dryrun-bench.ipynb'
 DROPBOX_URL = 'https://submit.craigmerry.com'
 PROPOSE_URL = 'https://github.com/craigm26/rtlab-runs/issues/new?template=propose-job.yml'
 DEFINE_TRACK_URL = 'https://github.com/craigm26/rtlab-runs/issues/new?template=define-track.yml'
+REQUEST_VERIFY_URL = 'https://github.com/craigm26/rtlab-runs/issues/new?template=request-verification.yml'
 CRITIQUE_URL = 'https://github.com/craigm26/rtlab-runs/issues/new?template=critique.yml'
 RTLAB_URL = 'https://craigmerry.com/rtlab/'
 PLUGIN_URL = 'https://github.com/craigm26/antigravity-plugins'
@@ -64,7 +66,9 @@ def load_data():
     tracks_doc = json.loads((SITE / 'data' / 'tracks.json').read_text(encoding='utf-8'))
     board_doc = json.loads((SITE / 'data' / 'board.json').read_text(encoding='utf-8'))
     times_doc = json.loads((SITE / 'data' / 'times.json').read_text(encoding='utf-8'))
-    return tracks_doc, board_doc, times_doc
+    hyp_path = SITE / 'data' / 'hypotheses.json'
+    hyp_doc = json.loads(hyp_path.read_text(encoding='utf-8')) if hyp_path.is_file() else {}
+    return tracks_doc, board_doc, times_doc, hyp_doc
 
 
 def track_stats(board_doc, track_id):
@@ -188,10 +192,11 @@ def load_dryrun_spec(track):
 def shell(title, description, canonical_path, active_nav, body_html, *, extra_scripts=()):
     nav_items = [
         ('/tracks/', 'Tracks', 'tracks'),
+        ('/research/', 'Research', 'research'),
         ('/collaborate/', 'Collaborate', 'collaborate'),
-        ('/donate/', 'Donate Compute', 'donate'),
-        ('/board/', 'Live Board', 'board'),
-        ('/partners/', 'Partner Labs', 'partners'),
+        ('/donate/', 'Donate', 'donate'),
+        ('/board/', 'Board', 'board'),
+        ('/partners/', 'Partners', 'partners'),
         ('/mission/', 'Mission', 'mission'),
     ]
     nav_links = []
@@ -265,10 +270,11 @@ def shell(title, description, canonical_path, active_nav, body_html, *, extra_sc
     <h4>Participate</h4>
     <ul>
      <li><a href="/donate/">Donate Spare Compute</a></li>
+     <li><a href="/research/">Research Cycle &amp; Fast-Fail Hub</a></li>
      <li><a href="/collaborate/">Help Define Tracks &amp; Dry-Runs</a></li>
      <li><a href="/board/">Live Verification Board</a></li>
-     <li><a href="{DROPBOX_URL}" target="_blank" rel="noopener" data-dropbox-link>Upload Result (.tgz)</a></li>
-     <li><a href="{DEFINE_TRACK_URL}" target="_blank" rel="noopener">Review Kill Gates / Track Lead</a></li>
+     <li><a href="{DRYRUN_BENCH_URL}" target="_blank" rel="noopener">1-Click Dry-Run Bench (Colab)</a></li>
+     <li><a href="{REQUEST_VERIFY_URL}" target="_blank" rel="noopener">Request Verification (Labs)</a></li>
      <li><a href="/partners/">University &amp; HPC Partners</a></li>
     </ul>
    </div>
@@ -278,7 +284,7 @@ def shell(title, description, canonical_path, active_nav, body_html, *, extra_sc
      <li><a href="/mission/">Governance &amp; Honesty</a></li>
      <li><a href="{RTLAB_URL}" target="_blank" rel="noopener">RT Lab Physics Notebook</a></li>
      <li><a href="{RUNS_REPO}" target="_blank" rel="noopener">GitHub (rtlab-runs)</a></li>
-     <li><a href="/data/tracks.json">tracks.json</a> &middot; <a href="/llms.txt">llms.txt</a></li>
+     <li><a href="/data/tracks.json">tracks.json</a> &middot; <a href="/data/hypotheses.json">hypotheses.json</a> &middot; <a href="/llms.txt">llms.txt</a></li>
      <li><a href="{PLUGIN_URL}" target="_blank" rel="noopener">Antigravity RT Lab Plugin</a></li>
     </ul>
    </div>
@@ -324,6 +330,7 @@ def build_home(tracks_doc, board_doc):
   <p class="hero-lead"><strong>Matter for Humanity</strong> turns unused cloud CPU credits (including expiring <strong>Google AI Pro</strong>, <strong>Google AI Ultra</strong>, and <strong>Colab Pro</strong> units) and volunteer machines into independently double-checked Quantum ESPRESSO physics calculations &mdash; active today in room-temperature superconductivity (<strong>RT Lab</strong>), with a <strong>Clean Magnets</strong> pilot dry-run and three open research drafts actively seeking domain Track Leads.</p>
   <div class="hero-cta">
    <a class="btn btn-primary" href="/donate/">Donate Spare Compute (10 min)</a>
+   <a class="btn" href="/research/">Explore Research Cycle &amp; Tools</a>
    <a class="btn" href="/collaborate/">Help Define Tracks &amp; Dry-Runs</a>
    <a class="btn" href="/board/">View Live Run Board</a>
   </div>
@@ -1090,9 +1097,10 @@ def build_collaborate(tracks_doc, board_doc):
    <article class="card">
     <span class="badge badge-active">Hands-On Testing</span>
     <h3>3. Test a calibration dry-run &amp; report timings</h3>
-    <p class="muted">Run any of our 4 SHA-256-UPF-pinned dry-run benchmarks in <code>dryruns/</code> on Colab CPU or local Quantum ESPRESSO 7.4 and post your wall time, convergence notes, and output numbers so we can promote calibrated jobs to <code>jobs/</code>.</p>
+    <p class="muted">Run any of our 5 SHA-256-UPF-pinned dry-run benchmarks in 1 click via our <strong>Colab Dry-Run Bench</strong> (with Stage-0 preflight &amp; local judge diagnostics) or on local Quantum ESPRESSO 7.4 and post your timing and accuracy notes.</p>
     <div class="action-row" style="margin-top:auto">
-     <a class="btn btn-sm btn-primary" href="#dryrun-table">Jump to All 4 Dry-Run Benchmarks</a>
+     <a class="btn btn-sm btn-primary" href="{DRYRUN_BENCH_URL}" target="_blank" rel="noopener">Open 1-Click Dry-Run Bench (Colab)</a>
+     <a class="btn btn-sm" href="#dryrun-table">All 5 Specs</a>
     </div>
    </article>
    <article class="card">
@@ -1128,6 +1136,218 @@ def build_collaborate(tracks_doc, board_doc):
         'Help define kill gates, test calibration dry-run benchmarks, or co-lead Clean Magnets, Batteries, Clean Solar, and Climate Catalysts on Matter for Humanity.',
         '/collaborate/',
         'collaborate',
+        body,
+    )
+
+
+def build_research(tracks_doc, board_doc, hyp_doc):
+    stages = hyp_doc.get('funnel_stages') or []
+    stage_cards = []
+    for st in stages:
+        stage_cards.append(
+            f'<article class="card">'
+            f'<div class="track-top"><span class="badge badge-active">{H.escape(st["stage"])}</span>'
+            f'<span class="badge">{H.escape(st["wall_time"])}</span></div>'
+            f'<h3>{H.escape(st["name"])}</h3>'
+            f'<p class="muted">{H.escape(st["what_it_kills"])}</p>'
+            f'<p class="small" style="margin-top:auto"><strong>Tool:</strong> <code>{H.escape(st["tool"])}</code> &middot; <strong>Est. cost:</strong> {H.escape(st["cost_units"])}</p>'
+            f'</article>'
+        )
+
+    hyp_rows = []
+    for h in hyp_doc.get('hypotheses') or []:
+        p_txt = '1 bar (0 GPa)' if float(h.get('pressure_gpa', 0)) <= 0.01 else f'{float(h["pressure_gpa"]):g} GPa'
+        tags = ' '.join(f'<code>{H.escape(t)}</code>' for t in (h.get('failure_tags') or [])) or '<span class="small">none yet</span>'
+        jobs = ', '.join(f'<code>{H.escape(j)}</code>' for j in (h.get('linked_jobs') or [])) or '<span class="small">design / HPC</span>'
+        hyp_rows.append(
+            f'<tr>'
+            f'<td><strong>{H.escape(h["id"])}</strong><br><span class="badge">{H.escape(h["status"])}</span></td>'
+            f'<td><strong>{H.escape(h["title"])}</strong><br><span class="small">{H.escape(h["question"])}</span></td>'
+            f'<td class="small"><code>{H.escape(h["evidence_class"])}</code><br>{H.escape(p_txt)}</td>'
+            f'<td class="small">{jobs}<br>{tags}</td>'
+            f'<td class="small">{H.escape(h["next_step"])}</td>'
+            f'</tr>'
+        )
+
+    profile_cards = []
+    for pid, prof in (hyp_doc.get('gate_profiles') or {}).items():
+        rules_li = ''.join(f'<li>{H.escape(r)}</li>' for r in (prof.get('rules') or []))
+        bcls = 'badge-active' if prof.get('status') in ('reconciled', 'active-control') else 'badge-pilot'
+        profile_cards.append(
+            f'<article class="card">'
+            f'<div class="track-top"><span class="badge {bcls}">{H.escape(prof.get("status", "draft"))}</span>'
+            f'<code>{H.escape(pid)}</code></div>'
+            f'<h3>{H.escape(prof["name"])}</h3>'
+            f'<p class="small"><strong>Pressure scope:</strong> {H.escape(prof.get("pressure_scope", ""))}</p>'
+            f'<ul class="gap-list">{rules_li}</ul>'
+            f'</article>'
+        )
+
+    sscha_cards = []
+    for item in hyp_doc.get('sscha_watchlist') or []:
+        p_txt = '1 bar (0 GPa)' if float(item.get('pressure_gpa', 0)) <= 0.01 else f'{float(item["pressure_gpa"]):g} GPa'
+        sscha_cards.append(
+            f'<article class="card">'
+            f'<div class="track-top"><span class="badge badge-pilot">SSCHA Watchlist</span>'
+            f'<span class="badge">{H.escape(p_txt)}</span></div>'
+            f'<h3>{H.escape(item["material"])}</h3>'
+            f'<p class="small"><strong>Harmonic lowest mode:</strong> <code>{item["harmonic_lowest_cm1"]} cm&minus;1</code> &middot; <code>{H.escape(item["evidence_class"])}</code></p>'
+            f'<p class="muted">{H.escape(item["why_watchlisted"])}</p>'
+            f'<p class="small" style="margin-top:auto"><code>{H.escape(item["handoff_command"])}</code></p>'
+            f'</article>'
+        )
+
+    tax_rows = []
+    for ft in hyp_doc.get('failure_taxonomy') or []:
+        tax_rows.append(
+            f'<tr>'
+            f'<td><code>{H.escape(ft["code"])}</code></td>'
+            f'<td><strong>{H.escape(ft["label"])}</strong></td>'
+            f'<td><span class="badge">{H.escape(ft["stage_caught"])}</span></td>'
+            f'<td class="small">{H.escape(ft["description"])}</td>'
+            f'</tr>'
+        )
+
+    # Pull live zero-cost diagnostics directly from board.json
+    mg48_diag = None
+    mg48_runs = ((board_doc.get('jobs') or {}).get('mgb2-grid-48') or {}).get('runs') or []
+    if mg48_runs and mg48_runs[0].get('diagnostics'):
+        mg48_diag = mg48_runs[0]['diagnostics']
+    diag_callout = ''
+    if mg48_diag:
+        sc = mg48_diag.get('smearing_convergence') or {}
+        bc = mg48_diag.get('band_coupling') or {}
+        tc10 = (bc.get('allen_dynes_tc_k_by_mu') or {}).get('0.10', '?')
+        diag_callout = (
+            f'<aside class="covenant" style="margin-top:1.1rem">'
+            f'<p><strong>Live zero-cost diagnostic example (<code>mgb2-grid-48</code>, <code>board.json</code>):</strong> '
+            f'<code>judge.py</code> now automatically flags smearing spread across 0.015&ndash;0.040 Ry '
+            f'(<code>drift_pct={sc.get("drift_pct", "?")}%</code>, status <code>{H.escape(str(sc.get("status", "")))}</code>), '
+            f'splits coupling into low (&lt;60 meV: <code>{bc.get("lambda_low_lt60mev", "?")}</code>) vs mid (60&ndash;120 meV: '
+            f'<code>{bc.get("lambda_mid_60_120mev", "?")}</code>), and computes isotropic Allen&ndash;Dynes T<sub>c</sub> at '
+            f'&mu;* = 0.10 (<code>{tc10} K</code> vs 39 K measured at 1 bar, confirming the need for two-gap anisotropic EPW) at zero extra compute cost.</p>'
+            f'</aside>'
+        )
+
+    body = f'''
+<section class="page-head">
+ <div class="wrap">
+  <p class="kicker">Consolidated Scientific Methods Hub &middot; 4-Stage Fast-Fail Funnel &middot; Published Crystals Only</p>
+  <h1>How we search, test, and falsify materials hypotheses</h1>
+  <p class="hero-lead">Everything across Matter for Humanity and RT Lab in one place: our <strong>4-stage fast-fail screening pipeline</strong> (cutting wasted DFPT compute by 5&ndash;20&times;), our <strong>1-click Colab Dry-Run Bench</strong>, our structured <strong>Hypothesis &amp; Failure Taxonomy Ledger</strong>, the <strong>SSCHA Quantum-Stabilization Watchlist</strong>, and direct verification support for experimental labs.</p>
+  <div class="hero-cta">
+   <a class="btn btn-primary" href="{DRYRUN_BENCH_URL}" target="_blank" rel="noopener">Open 1-Click Dry-Run Bench (Colab)</a>
+   <a class="btn" href="{REQUEST_VERIFY_URL}" target="_blank" rel="noopener">Request a Verification Check (Experimentalists)</a>
+   <a class="btn" href="{RTLAB_URL}" target="_blank" rel="noopener">Open RT Lab Physics Notebook &amp; Atlas &rarr;</a>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="funnel" aria-labelledby="h-fun">
+ <div class="wrap">
+  <div class="band-head">
+   <h2 id="h-fun">The 4-stage fast-fail funnel (seconds before hours)</h2>
+   <p>Rather than sending raw crystals straight into 60-minute electron&ndash;phonon runs, every candidate passes cheap, deterministic kill gates first &mdash; saving volunteer Colab units for genuinely open questions.</p>
+  </div>
+  <div class="grid-2">{"".join(stage_cards)}</div>
+  <div class="grid-2" style="margin-top:1.1rem">
+   <div class="cmd-card">
+    <div class="cmd-head"><span>Stage 0 (&lt;1 s): PAW overlap, primitive cell, cost &amp; Cu K&alpha; XRD</span><button type="button" class="btn btn-sm" data-copy-target="cmd-s0">Copy</button></div>
+    <pre class="code-block"><code id="cmd-s0">python3 preflight.py dryruns/h3s-200gpa-dryrun.json --xrd</code></pre>
+   </div>
+   <div class="cmd-card">
+    <div class="cmd-head"><span>Stage 1 (2&ndash;5 min): Spin-polarized SCF, PDOS &amp; single-q soft-mode check</span><button type="button" class="btn btn-sm" data-copy-target="cmd-s1">Copy</button></div>
+    <pre class="code-block"><code id="cmd-s1">python3 run_prescreen.py dryruns/h3s-200gpa-dryrun.json ./prescreen-out</code></pre>
+   </div>
+   <div class="cmd-card">
+    <div class="cmd-head"><span>Stage 3 (Partner HPC): Generate EPW, SSCHA &amp; 293 K AIMD handoff pack</span><button type="button" class="btn btn-sm" data-copy-target="cmd-s3">Copy</button></div>
+    <pre class="code-block"><code id="cmd-s3">python3 tier3_handoff.py jobs/li2bh6-0gpa-q2.json ./handoff-out --methods sscha epw aimd</code></pre>
+   </div>
+   <div class="cmd-card">
+    <div class="cmd-head"><span>Weekly Preprint Triage Radar (human-reviewed arXiv briefs)</span><button type="button" class="btn btn-sm" data-copy-target="cmd-rad">Copy</button></div>
+    <pre class="code-block"><code id="cmd-rad">python3 tools/literature_radar.py --category cond-mat.supr-con --markdown</code></pre>
+   </div>
+  </div>
+  {diag_callout}
+ </div>
+</section>
+
+<section class="band band-alt" id="hypotheses" aria-labelledby="h-hyp">
+ <div class="wrap">
+  <div class="band-head">
+   <h2 id="h-hyp">Live hypothesis ledger &amp; mechanism gate profiles</h2>
+   <p>Synced from <code>hypotheses.json</code>. Every hypothesis declares its pressure, evidence class, failure tags, and exact next falsification step &mdash; expanding beyond generic bulk hydrides into non-hydride covalent &sigma;-band frameworks, strained ambient films, and four non-superconductor tracks.</p>
+  </div>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>ID / Status</th><th>Hypothesis &amp; Falsifiable Question</th><th>Evidence &amp; Pressure</th><th>Linked Specs / Tags</th><th>Next Step</th></tr></thead>
+    <tbody>{"".join(hyp_rows)}</tbody>
+   </table>
+  </div>
+  <div class="grid-2" style="margin-top:1.35rem">{"".join(profile_cards)}</div>
+ </div>
+</section>
+
+<section class="band" id="sscha-watchlist" aria-labelledby="h-sscha">
+ <div class="wrap">
+  <div class="band-head">
+   <h2 id="h-sscha">SSCHA quantum-stabilization watchlist &amp; failure taxonomy</h2>
+   <p>Standard high-throughput harmonic screens discard any crystal with a shallow imaginary mode &mdash; even though <em>Fm-3m</em> LaH<sub>10</sub> (250 K measured at 170 GPa) is harmonically unstable until quantum zero-point motion stabilizes it. We route shallow soft modes (<code>&minus;120..&minus;20 cm&minus;1</code>) to Partner HPC SSCHA packs while tagging every killed run with a structured failure code.</p>
+  </div>
+  <div class="grid-3">{"".join(sscha_cards)}</div>
+  <div class="table-wrap" style="margin-top:1.35rem">
+   <table>
+    <thead><tr><th>Kill Code</th><th>Failure Mode</th><th>Caught At</th><th>Why It Matters</th></tr></thead>
+    <tbody>{"".join(tax_rows)}</tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section class="band band-alt" id="resources" aria-labelledby="h-res">
+ <div class="wrap">
+  <div class="band-head">
+   <h2 id="h-res">Consolidated resource directory &amp; experimental lab support</h2>
+   <p>One front door for every notebook, dataset, audit note, and verification request across Matter for Humanity and RT Lab.</p>
+  </div>
+  <div class="grid-3">
+   <article class="card">
+    <span class="badge badge-active">For Experimentalists</span>
+    <h3>Phase ID, XRD/Raman &amp; hull verification</h3>
+    <p class="muted">Running DAC, thin-film, battery, or magnet synthesis? Request a published-structure Cu K&alpha; XRD simulation, PBE vs. PBEsol hull cross-check, or Tier 1/2/3 compute feasibility audit.</p>
+    <div class="action-row" style="margin-top:auto">
+     <a class="btn btn-sm btn-primary" href="{REQUEST_VERIFY_URL}" target="_blank" rel="noopener">Request Verification</a>
+     <a class="btn btn-sm" href="{RUNS_REPO}/blob/main/notes/2026-12-16-lasch-nature-2026.md" target="_blank" rel="noopener">La&ndash;Sc&ndash;H Audit</a>
+    </div>
+   </article>
+   <article class="card">
+    <span class="badge badge-pilot">1-Click Calibration</span>
+    <h3>5-Track Dry-Run Lab Bench</h3>
+    <p class="muted">Test all 5 pinned calibration benchmarks (H<sub>3</sub>S 200 GPa control, L1<sub>0</sub>-FeNi, &alpha;-NaFeO<sub>2</sub>, diamond Si, fcc Pt) in one Colab notebook with automatic preflight checks and local judge diagnostics.</p>
+    <div class="action-row" style="margin-top:auto">
+     <a class="btn btn-sm btn-primary" href="{DRYRUN_BENCH_URL}" target="_blank" rel="noopener">Open Dry-Run Bench</a>
+     <a class="btn btn-sm" href="/collaborate/#dryrun-table">Inspect All 5 Specs</a>
+    </div>
+   </article>
+   <article class="card">
+    <span class="badge">Deep Physics &amp; AI Tools</span>
+    <h3>RT Lab Atlas, Roadmap &amp; Antigravity Plugin</h3>
+    <p class="muted">Inspect RT Lab's interactive Eliashberg solver and 27,187-spectrum Alexandria Atlas, read the full EPW/SSCHA/SCDFT techniques roadmap, or run our adversarial <code>rtlab-skeptic</code> agent inside Antigravity.</p>
+    <div class="action-row" style="margin-top:auto">
+     <a class="btn btn-sm btn-primary" href="{RTLAB_URL}" target="_blank" rel="noopener">RT Lab Notebook &amp; Atlas</a>
+     <a class="btn btn-sm" href="{RUNS_REPO}/blob/main/notes/techniques-roadmap.md" target="_blank" rel="noopener">Techniques Roadmap</a>
+     <a class="btn btn-sm" href="{PLUGIN_URL}" target="_blank" rel="noopener">Antigravity Plugin</a>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+'''
+    return shell(
+        'Research Cycle, Fast-Fail Funnel & Methods Hub — Matter for Humanity',
+        'Consolidated research hub for Matter for Humanity and RT Lab: 4-stage fast-fail screening funnel, 1-click Dry-Run Bench, live hypothesis ledger, SSCHA watchlist, failure taxonomy, and experimentalist verification support.',
+        '/research/',
+        'research',
         body,
     )
 
@@ -1349,6 +1569,7 @@ def build_llms(tracks_doc):
 
 ## Pages
 - Home & 5-track mission selector: {ORIGIN}/
+- Consolidated Research Cycle, 4-Stage Fast-Fail Funnel, Hypothesis Ledger & Resource Hub: {ORIGIN}/research/
 - Collaborate, Track Lead roles & dry-run calibration matrix: {ORIGIN}/collaborate/
 - Donate spare compute (Colab 1-click, `rtlab-donate` CLI, Docker): {ORIGIN}/donate/
 - All research tracks (with draft goals, kill gates, physics gaps & dry-run QE inputs): {ORIGIN}/tracks/
@@ -1358,18 +1579,21 @@ def build_llms(tracks_doc):
 - Flagship RT Lab interactive physics notebook & 27,187-spectrum Atlas: {RTLAB_URL}
 
 ## Compute & Verification Infrastructure
-- Public runs repo (runners `run.py` + `run_property.py`, verifier `judge.py`, `dryruns/`, intake CI): {RUNS_REPO}
+- Public runs repo (runners `run.py`, `run_property.py`, `preflight.py`, `run_prescreen.py`, `tier3_handoff.py`, verifier `judge.py`, `hypotheses.json`, `dryruns/`, `tools/literature_radar.py`): {RUNS_REPO}
 - Live board JSON: https://raw.githubusercontent.com/craigm26/rtlab-runs/main/board.json
+- Structured hypotheses & failure taxonomy JSON: {ORIGIN}/data/hypotheses.json
 - 1-click Colab Auto-Donor notebook: {AUTO_DONOR_URL}
+- 1-click Colab 5-Track Calibration Dry-Run Bench notebook: {DRYRUN_BENCH_URL}
 - Upload dropbox: {DROPBOX_URL}
 - Track feedback / dry-run review / Track Lead form: {DEFINE_TRACK_URL}
+- Experimentalist verification / XRD / hull check request form: {REQUEST_VERIFY_URL}
 - Propose a published crystal job: {PROPOSE_URL}
 - Agents: draft proposals and critiques for human review; never submit unattended; published crystals only.
 '''
 
 
 def build_sitemap(tracks_doc):
-    urls = ['/', '/collaborate/', '/donate/', '/tracks/', '/board/', '/partners/', '/mission/']
+    urls = ['/', '/research/', '/collaborate/', '/donate/', '/tracks/', '/board/', '/partners/', '/mission/']
     for t in tracks_doc['tracks']:
         urls.append(f'/tracks/{t["id"]}/')
     entries = '\n'.join(f'  <url><loc>{ORIGIN}{u}</loc></url>' for u in urls)
@@ -1382,9 +1606,10 @@ def build_sitemap(tracks_doc):
 
 
 def generate_all():
-    tracks_doc, board_doc, _ = load_data()
+    tracks_doc, board_doc, _, hyp_doc = load_data()
     out = {
         'index.html': build_home(tracks_doc, board_doc),
+        'research/index.html': build_research(tracks_doc, board_doc, hyp_doc),
         'collaborate/index.html': build_collaborate(tracks_doc, board_doc),
         'donate/index.html': build_donate(tracks_doc),
         'tracks/index.html': build_tracks_index(tracks_doc, board_doc),

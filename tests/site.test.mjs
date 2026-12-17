@@ -26,6 +26,7 @@ test('build.py --check confirms all generated pages are fresh', () => {
 test('all expected routes, data snapshots, security headers, and Cloudflare Pages files exist', () => {
   const required = [
     'index.html',
+    'research/index.html',
     'collaborate/index.html',
     'donate/index.html',
     'tracks/index.html',
@@ -45,6 +46,7 @@ test('all expected routes, data snapshots, security headers, and Cloudflare Page
     'data/tracks.json',
     'data/board.json',
     'data/times.json',
+    'data/hypotheses.json',
     'data/dryruns/h3s-200gpa-dryrun.json',
     'data/dryruns/feni-l10-dryrun.json',
     'data/dryruns/nafeo2-pbe-dryrun.json',
@@ -112,6 +114,10 @@ test('no private candidate ids leak into any served file and tracks.json matches
   assert.ok(collabHtml.includes('h3s-200gpa-dryrun') && collabHtml.includes('feni-l10-dryrun') && collabHtml.includes('nafeo2-pbe-dryrun') && collabHtml.includes('si-diamond-dryrun') && collabHtml.includes('pt-fcc-dryrun'));
   const supHtml = readFileSync(path.join(SITE, 'tracks', 'superconductors', 'index.html'), 'utf8');
   assert.ok(supHtml.includes('h3s-200gpa-dryrun') && supHtml.includes('2026-12-16-lasch-nature-2026.md'));
+  const resHtml = readFileSync(path.join(SITE, 'research', 'index.html'), 'utf8');
+  for (const needle of ['preflight.py', 'run_prescreen.py', 'tier3_handoff.py', 'dryrun-bench.ipynb', 'covalent_framework_1bar', 'SSCHA Watchlist', 'request-verification.yml']) {
+    assert.ok(resHtml.includes(needle), `research/index.html missing ${needle}`);
+  }
   for (const f of walk(SITE).filter((p) => !p.endsWith('.woff2'))) {
     const text = readFileSync(f, 'utf8');
     const leaks = [...text.matchAll(/\b(c\d{3}|agm\d{5,})\b/g)].map((m) => m[1]);
